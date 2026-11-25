@@ -100,6 +100,7 @@ export default function LecturerQuestions() {
   );
   const navKeyRef = useRef<string | null>(null);
   const hasStartedUrlRestore = useRef(false);
+  const editOperationRef = useRef(0);
   const [isUrlReady, setIsUrlReady] = useState(false);
   const [topicPage, setTopicPage] = useState(1);
   const [chapterPage, setChapterPage] = useState(1);
@@ -275,7 +276,11 @@ export default function LecturerQuestions() {
     setSelectedQuestionIds(new Set());
   }, [currentChapter?.id, viewMode, searchTerm, typeFilter, formatFilter, questionPage]);
 
-  const applyUrlState = useCallback(async (params: URLSearchParams) => {
+  const applyUrlState = useCallback(async (
+    params: URLSearchParams,
+    isCurrent: () => boolean = () => true,
+  ) => {
+    if (!isCurrent()) return;
     const topicId = params.get("topic");
     if (!topicId) {
       setSelectedTopic(null);
@@ -292,7 +297,7 @@ export default function LecturerQuestions() {
       fetchAllPages<Chapter>(ENDPOINTS.CHAPTERS.BASE, { topic_id: topicId }),
     ]);
     const topic = allTopics.find((item) => item.id === topicId);
-    if (!topic) return;
+    if (!topic || !isCurrent()) return;
 
     const byId = new Map(topicChapters.map((item) => [item.id, item]));
     const stack: Chapter[] = [];
@@ -324,6 +329,8 @@ export default function LecturerQuestions() {
     hasStartedUrlRestore.current = true;
     const initialParams = new URLSearchParams(window.location.search);
     const editId = initialParams.get("edit");
+    const operation = editOperationRef.current;
+    const isCurrent = () => operation === editOperationRef.current;
 
     // Deep link `?edit=<questionId>`: jump to the question's chapter list, then open its edit dialog.
     const restore = async () => {
@@ -335,17 +342,21 @@ export default function LecturerQuestions() {
         const questionRes = await apiClient.get<Question>(
           ENDPOINTS.QUESTIONS.DETAIL(editId),
         );
+        if (!isCurrent()) return;
         const question = questionRes.data;
         const chapterRes = await apiClient.get<Chapter>(
           ENDPOINTS.CHAPTERS.DETAIL(question.chapter_id),
         );
+        if (!isCurrent()) return;
         await applyUrlState(
           new URLSearchParams({
             topic: chapterRes.data.topic_id,
             chapter: question.chapter_id,
             view: "questions",
           }),
+          isCurrent,
         );
+        if (!isCurrent()) return;
         setQuestionForm(getQuestionFormFromQuestion(question));
         setEditingQuestionId(question.id);
         setEditingQuestionFiles(question.files ?? []);
@@ -353,8 +364,9 @@ export default function LecturerQuestions() {
         setReplaceQuestionFiles(false);
         setIsQuestionDialogOpen(true);
       } catch {
+        if (!isCurrent()) return;
         toast.error(t("unableToLoadQuestionForUpdate"));
-        await applyUrlState(new URLSearchParams());
+        await applyUrlState(new URLSearchParams(), isCurrent);
       }
     };
 
@@ -498,6 +510,8 @@ export default function LecturerQuestions() {
   };
 
   const resetQuestionDialog = () => {
+    editOperationRef.current += 1;
+    setLoadingEditId(null);
     setQuestionForm(initialQuestionForm(currentChapter?.id));
     setSelectedFiles([]);
     setEditingQuestionId(null);
@@ -530,6 +544,8 @@ export default function LecturerQuestions() {
   };
 
   const openCreateQuestionDialog = () => {
+    editOperationRef.current += 1;
+    setLoadingEditId(null);
     setQuestionForm(initialQuestionForm(currentChapter?.id));
     setSelectedFiles([]);
     setEditingQuestionId(null);
@@ -832,11 +848,13 @@ export default function LecturerQuestions() {
 
 
   const openEditQuestionDialog = async (questionId: string) => {
+    const operation = ++editOperationRef.current;
     setLoadingEditId(questionId);
     try {
       const res = await apiClient.get<Question>(
         ENDPOINTS.QUESTIONS.DETAIL(questionId),
       );
+      if (operation !== editOperationRef.current) return;
       setQuestionForm(getQuestionFormFromQuestion(res.data));
       setEditingQuestionId(res.data.id);
       setEditingQuestionFiles(res.data.files ?? []);
@@ -844,9 +862,9 @@ export default function LecturerQuestions() {
       setReplaceQuestionFiles(false);
       setIsQuestionDialogOpen(true);
     } catch {
-      toast.error(t("unableToLoadQuestionForUpdate"));
+      if (operation === editOperationRef.current) toast.error(t("unableToLoadQuestionForUpdate"));
     } finally {
-      setLoadingEditId(null);
+      if (operation === editOperationRef.current) setLoadingEditId(null);
     }
   };
 

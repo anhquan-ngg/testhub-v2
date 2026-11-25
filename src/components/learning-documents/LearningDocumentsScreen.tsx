@@ -140,12 +140,13 @@ export function LearningDocumentsScreen() {
       : allVersions.length < versionTotal;
   const version = allVersions.find((v) => v.id === versionId);
   const status = version?.status;
+  const ocrStatus = version?.ocr_request?.status;
+  const pendingVersion = (v: DocumentVersion) =>
+    v.status === "QUEUED" || v.status === "PROCESSING" || v.ocr_request?.status === "PENDING" || v.indexes?.some(i => i.status === "QUEUED" || i.status === "INDEXING");
   const pending = (value: LearningDocument) =>
-    value.versions.some(
-      (v) => v.status === "QUEUED" || v.status === "PROCESSING" || v.ocr_request?.status === "PENDING" || v.indexes?.some(i => i.status === "QUEUED" || i.status === "INDEXING"),
-    );
+    value.versions.some(pendingVersion);
   const shouldPoll = Boolean(
-    (document && pending(document)) || history?.data.some(pending),
+    (document && pending(document)) || history?.data.some(pending) || extraVersions.some(pendingVersion),
   );
   const refresh = useCallback(() => setReloadKey((n) => n + 1), []);
 
@@ -188,6 +189,14 @@ export function LearningDocumentsScreen() {
         if (selectedId) {
           const current = await api.detail(selectedId, controller.signal);
           if (!controller.signal.aborted) setDocument(current);
+          if (versionId && !current.versions.some((item) => item.id === versionId)) {
+            const selectedVersion = await api.version(versionId, controller.signal);
+            if (!controller.signal.aborted) {
+              setExtraVersions((values) => values.map((item) =>
+                item.id === versionId ? selectedVersion : item,
+              ));
+            }
+          }
         }
       } catch (error) {
         if (
@@ -218,7 +227,7 @@ export function LearningDocumentsScreen() {
       controller.abort();
       if (timer) clearInterval(timer);
     };
-  }, [page, query, topicFilter, archivedFilter, selectedId, reloadKey, shouldPoll, t]);
+  }, [page, query, topicFilter, archivedFilter, selectedId, versionId, reloadKey, shouldPoll, t]);
   useEffect(() => {
     const timer = setTimeout(() => {
       setQuery(searchInput.trim());
@@ -255,7 +264,7 @@ export function LearningDocumentsScreen() {
         });
     }
     return () => controller.abort();
-  }, [selectedId, versionId, status, contentPage, reloadKey, t]);
+  }, [selectedId, versionId, status, ocrStatus, contentPage, reloadKey, t]);
 
   useEffect(() => {
     setDuplicates([]);

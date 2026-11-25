@@ -140,10 +140,12 @@ export function KnowledgePlanWorkspace({
   const [loadKey, setLoadKey] = useState(0);
   const [activeNode, setActiveNode] = useState<string | null>(null);
   const [history, setHistory] = useState<KnowledgePlan[]>([]);
-  const [busy, setBusy] = useState(false),
+  const [mutationBusy, setBusy] = useState(false),
+    [ocrPlanBusy, setOcrPlanBusy] = useState(false),
     [error, setError] = useState(false),
     [evidence, setEvidence] = useState<EvidenceGap[] | null>(null),
     [evidenceUnavailable, setEvidenceUnavailable] = useState(false);
+  const busy = mutationBusy || ocrPlanBusy;
   const lock = useRef(false),
     generationKey = useRef<{
       plan: string;
@@ -220,7 +222,7 @@ export function KnowledgePlanWorkspace({
     };
   }, [planId, reset, loadKey, onPlanChange]);
   const mutate = async (operation: () => Promise<void>) => {
-    if (lock.current) return;
+    if (lock.current || ocrPlanBusy) return;
     lock.current = true;
     setBusy(true);
     setError(false);
@@ -437,7 +439,7 @@ export function KnowledgePlanWorkspace({
                 {planErrorMessage(plan.error_code)}
               </p>
             )}
-            <PlanOcrRecovery key={plan.id} plan={plan} disabled={busy || disabled} dirty={isDirty} />
+            <PlanOcrRecovery key={plan.id} plan={plan} disabled={busy || disabled} dirty={isDirty} onCreatePlanBusyChange={setOcrPlanBusy} />
             {plan.matrix && plan.content_map && (
               <form
                 onSubmit={handleSubmit(

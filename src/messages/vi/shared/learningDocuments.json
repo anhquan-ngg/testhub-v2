@@ -151,7 +151,7 @@
   },
   "ocrSummary": {
     "title": "Kết quả OCR từng trang",
-    "counts": "{total} trang có trạng thái theo dõi - {added} trang bổ sung văn bản - {candidates} trang nghi cần OCR",
+    "counts": "{total, plural, =1 {# trang có trạng thái theo dõi} other {# trang có trạng thái theo dõi}} - {added, plural, =1 {# trang bổ sung văn bản} other {# trang bổ sung văn bản}} - {candidates, plural, =1 {# trang nghi cần OCR} other {# trang nghi cần OCR}}",
     "pages": "Xem kết quả từng trang / slide",
     "page": "Trang / slide {position}",
     "unknown": "Trạng thái chưa rõ - tải lại và kiểm tra",

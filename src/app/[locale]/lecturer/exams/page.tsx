@@ -118,6 +118,7 @@ function StudentManagementDialog({
   const [loadState, setLoadState] = useState<"loading" | "error" | "success">("loading");
   const [registrationPage, setRegistrationPage] = useState(1);
   const [registrationTotal, setRegistrationTotal] = useState(0);
+  const [registrationRefresh, setRegistrationRefresh] = useState(0);
   const registrationPageSize = 5;
   const registrationTotalPages = Math.max(1, Math.ceil(registrationTotal / registrationPageSize));
   const requestRef = useRef<AbortController | null>(null);
@@ -158,7 +159,7 @@ function StudentManagementDialog({
   useEffect(() => {
     void refetchRegistrations();
     return () => requestRef.current?.abort();
-  }, [refetchRegistrations]);
+  }, [refetchRegistrations, registrationRefresh]);
 
   const handleApprove = async (regId: string) => {
     try {
@@ -166,7 +167,7 @@ function StudentManagementDialog({
         registrationId: regId,
       });
       toast.success(t("studentsAccepted"));
-      void refetchRegistrations();
+      setRegistrationRefresh((current) => current + 1);
       onRegistrationsChanged();
     } catch {
       toast.error(t("errorWhenAcceptingStudents"));

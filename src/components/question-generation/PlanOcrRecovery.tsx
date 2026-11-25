@@ -15,10 +15,11 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { OcrSummary } from "@/components/learning-documents/OcrSummary";
 
 /** Explicit OCR recovery creates a separate version and, only on request, a separate plan. */
-export function PlanOcrRecovery({ plan, disabled, dirty }: {
+export function PlanOcrRecovery({ plan, disabled, dirty, onCreatePlanBusyChange }: {
   plan: KnowledgePlan;
   disabled: boolean;
   dirty: boolean;
+  onCreatePlanBusyChange: (busy: boolean) => void;
 }) {
   const t = useTranslations("shared.questionGeneration.plan.ocr");
   const params = useSearchParams();
@@ -39,8 +40,11 @@ export function PlanOcrRecovery({ plan, disabled, dirty }: {
 
   useEffect(() => {
     mounted.current = true;
-    return () => { mounted.current = false; };
-  }, []);
+    return () => {
+      mounted.current = false;
+      onCreatePlanBusyChange(false);
+    };
+  }, [onCreatePlanBusyChange]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,12 +69,23 @@ export function PlanOcrRecovery({ plan, disabled, dirty }: {
     return () => { controller.abort(); clearTimeout(timer); };
   }, [versionId, reload]);
 
-  const mutate = async (action: () => Promise<void>) => {
+  const mutate = async (action: () => Promise<void>, createsPlan = false) => {
     if (lock.current || disabled || dirty) return;
     lock.current = true;
     setBusy(true);
     setError(false);
-    try { await action(); } catch { if (mounted.current) setError(true); } finally { lock.current = false; if (mounted.current) setBusy(false); }
+    if (createsPlan) onCreatePlanBusyChange(true);
+    try {
+      await action();
+    } catch {
+      if (mounted.current) setError(true);
+    } finally {
+      lock.current = false;
+      if (mounted.current) {
+        setBusy(false);
+        if (createsPlan) onCreatePlanBusyChange(false);
+      }
+    }
   };
   const request = version?.ocr_request;
   const belongs = version?.id === versionId && request?.origin_plan_id === plan.id && request?.origin_revision === plan.revision;
@@ -144,7 +159,7 @@ export function PlanOcrRecovery({ plan, disabled, dirty }: {
                     if (!mounted.current) return;
                     // A stable business-version key survives reloads and ambiguous responses.
                     router.replace(`/lecturer/questions/generate?plan=${result.id}`);
-                  })}>{t("createPlan")}</Button>
+                  }, true)}>{t("createPlan")}</Button>
                   {!configs?.length && <p className="text-sm text-amber-800">{t("missingConfig")}</p>}
                 </>
               )}
