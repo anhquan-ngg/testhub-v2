@@ -32,6 +32,32 @@ export type FrozenPlan = {
     count: number;
   }[];
 };
+export type EvidencePreviewItem = {
+  slot: number;
+  item_id: string;
+  row_id: string;
+  node_id: string;
+  knowledge_title: string;
+  objective: string;
+  question_type: GenerationQuestionType;
+  question_format: QuestionFormat;
+  source_units: SourceUnit[];
+  status: string;
+  body_chars: number;
+  substantive_chars: number;
+  fact_count: number;
+  reason?: string | null;
+  excerpt?: string | null;
+};
+/** Read-only result for one saved revision; never an approval. */
+export type EvidencePreview = {
+  plan_id: string;
+  revision: number;
+  evidence_sufficient: boolean;
+  request_satisfied: boolean;
+  warnings: string[];
+  items: EvidencePreviewItem[];
+};
 export type PlanSourceProgress = {
   stage: "EXTRACTING" | "INDEXING" | "OUTLINING";
   completed_chunks: number;

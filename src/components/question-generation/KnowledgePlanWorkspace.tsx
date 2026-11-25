@@ -36,6 +36,7 @@ import { planMatrixSchema } from "./plan-validation";
 import { planStatusClass } from "./generation-style";
 import { PlanOcrRecovery } from "./PlanOcrRecovery";
 import { PlanSourceProgress } from "./PlanSourceProgress";
+import { PlanEvidencePreview } from "./PlanEvidencePreview";
 
 const unitKey = (unit: SourceUnit) => `${unit.kind}:${unit.position}`;
 const unitText = (units: SourceUnit[]) => units.map(unitKey).join(", ");
@@ -336,7 +337,7 @@ export function KnowledgePlanWorkspace({
             {!evidenceUnavailable && evidence.length === 0 && <p>{t("evidenceReasons.UNKNOWN")}</p>}
             <ul className="list-disc space-y-1 pl-5">
               {evidence.map((gap, index) => {
-                const reasons = ["THIN_TEXT", "NO_TEXT", "TITLE_ONLY", "OCR_INCOMPLETE", "INSUFFICIENT_DEPTH", "SOURCE_MISSING"] as const;
+                const reasons = ["THIN_TEXT", "NO_TEXT", "TITLE_ONLY", "OCR_INCOMPLETE", "INSUFFICIENT_DEPTH", "SOURCE_MISSING", "OBJECTIVE_MISMATCH"] as const;
                 const reason = reasons.find((value) => value === gap.reason) ?? "UNKNOWN";
                 const formats = levels.filter((format) => gap.formats.includes(format));
                 return (
@@ -889,6 +890,9 @@ export function KnowledgePlanWorkspace({
                 <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
                   {t("reviewWarning")}
                 </p>
+                {["REVIEW_REQUIRED", "APPROVED"].includes(plan.status) && (
+                  <PlanEvidencePreview key={`${plan.id}:${plan.revision}`} plan={plan} disabled={busy || disabled || isDirty} />
+                )}
                 {isDirty && (
                   <p className="rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-800">
                     {t("unsaved")}

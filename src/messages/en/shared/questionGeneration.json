@@ -25,7 +25,8 @@
       "OCR_INCOMPLETE": "Selected source pages still have incomplete OCR. Review per-page outcomes and supplement the saved source explicitly.",
       "INSUFFICIENT_DEPTH": "The source lacks sufficient factual depth for the requested cognitive format. Widen the source or revise the objective/format.",
       "SOURCE_MISSING": "Selected source content is missing. Restore access or choose available source pages.",
-      "UNKNOWN": "The evidence checker could not establish a safe result. Approval remains blocked. Reload, verify the selected source and retry approval explicitly; do not treat an unknown status as a pass."
+      "UNKNOWN": "The evidence checker could not establish a safe result. Approval remains blocked. Reload, verify the selected source and retry approval explicitly; do not treat an unknown status as a pass.",
+      "OBJECTIVE_MISMATCH": "The objective/topic does not appear in the selected source pages. Revise the source pages or the objective."
     },
     "evidenceItem": "{name} — {chars} characters of text",
     "revision": "Revision {revision}",
@@ -128,6 +129,51 @@
       "createPlan": "Create NEW plan from this version",
       "missingConfig": "This older plan has no saved question configuration. Reload it or explicitly select this version in the document workspace and configure a new proposal.",
       "recoverPlan": "Open saved plan and OCR recovery"
+    },
+    "evidencePreview": {
+      "title": "Per-question evidence check",
+      "hint": "Checks the saved revision with local rules before approval. It does not edit, approve, run OCR or generate questions, and calls no additional model.",
+      "run": "Check evidence",
+      "state": {
+        "unavailable": "The source could not be checked right now. The saved plan is unchanged; try again later. This does not mean the document lacks evidence.",
+        "stale": "The plan changed or is not ready for checking. Reload the plan and check again.",
+        "error": "Evidence could not be checked. Reload the page and try again."
+      },
+      "allOk": "All {count} questions have sufficient evidence under the local check.",
+      "someFailed": "{failed}/{count} questions fail. Resolve them before approving the plan.",
+      "source": "Source: {units}",
+      "metrics": "substantive characters {chars}, factual signals {facts}",
+      "excerpt": "Show source excerpt",
+      "limit": "This is a local text heuristic, not a semantic guarantee; generation can still refuse insufficient evidence.",
+      "status": {
+        "OK": "Passed",
+        "THIN_TEXT": "Too little text",
+        "NO_TEXT": "No text",
+        "TITLE_ONLY": "Titles only",
+        "OCR_INCOMPLETE": "OCR incomplete",
+        "INSUFFICIENT_DEPTH": "Insufficient depth",
+        "SOURCE_MISSING": "Source missing",
+        "OBJECTIVE_MISMATCH": "Objective mismatch",
+        "UNKNOWN": "Unknown"
+      },
+      "guidance": {
+        "OK": "",
+        "THIN_TEXT": "Add source pages with substantive content.",
+        "NO_TEXT": "No readable text; check the source or request OCR explicitly.",
+        "TITLE_ONLY": "Pages only have titles/agenda; choose pages with facts or examples.",
+        "OCR_INCOMPLETE": "OCR for the source pages is not finished.",
+        "INSUFFICIENT_DEPTH": "Not enough facts for this cognitive level; widen the source or lower the level.",
+        "SOURCE_MISSING": "A selected page/slide is missing.",
+        "OBJECTIVE_MISMATCH": "Objective and topic do not match the source pages; change the pages or the objective.",
+        "UNKNOWN": "Result unknown; do not treat it as a pass."
+      },
+      "warnings": {
+        "PLAN_TOP_LEVEL_COVERAGE_INCOMPLETE": "The matrix does not cover every top-level topic because fewer questions were requested than topics.",
+        "PLAN_LEAF_COVERAGE_INCOMPLETE": "Some sub-topics have no question; this is a limit of the requested count.",
+        "PLAN_SHARED_SOURCE_SCOPE": "Several questions share the same source scope and may overlap.",
+        "PLAN_MATRIX_CONFIG_MISMATCH": "The matrix no longer matches the requested type/cognitive quotas.",
+        "PLAN_HIGHER_COGNITION_REQUIRES_EVIDENCE": "Applying/Advanced levels need source examples or procedures, not just definitions."
+      }
     }
   },
   "title": "AI question generation",
