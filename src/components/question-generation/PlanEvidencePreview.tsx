@@ -50,6 +50,7 @@ export function PlanEvidencePreview({ plan, disabled }: { plan: KnowledgePlan; d
   };
 
   const failed = result?.items.filter((item) => item.status !== "OK") ?? [];
+  const passed = failed.length === 0 && result?.request_satisfied === true && result.evidence_sufficient;
   const warnings = (result?.warnings ?? []).filter((value): value is (typeof knownWarnings)[number] =>
     (knownWarnings as readonly string[]).includes(value),
   );
@@ -84,20 +85,22 @@ export function PlanEvidencePreview({ plan, disabled }: { plan: KnowledgePlan; d
         <div className="space-y-3" role="status">
           <p
             className={`flex items-start gap-2 rounded-md border px-3 py-2 text-sm ${
-              failed.length === 0 && result.request_satisfied
+              passed
                 ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                 : "border-amber-200 bg-amber-50 text-amber-900"
             }`}
           >
-            {failed.length === 0 && result.request_satisfied ? (
+            {passed ? (
               <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             ) : (
               <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             )}
             <span>
-              {failed.length === 0 && result.request_satisfied
+              {passed
                 ? t("allOk", { count: result.items.length })
-                : t("someFailed", { failed: failed.length, count: result.items.length })}
+                : failed.length > 0
+                  ? t("someFailed", { failed: failed.length, count: result.items.length })
+                  : t("notReady")}
             </span>
           </p>
           {warnings.length > 0 && (

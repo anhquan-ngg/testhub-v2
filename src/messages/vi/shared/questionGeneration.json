@@ -139,8 +139,9 @@
         "stale": "Kế hoạch đã thay đổi hoặc chưa sẵn sàng để kiểm tra. Hãy tải lại kế hoạch rồi kiểm tra lại.",
         "error": "Không thể kiểm tra bằng chứng. Hãy tải lại trang và thử lại."
       },
-      "allOk": "Cả {count} câu đều có đủ bằng chứng theo kiểm tra cục bộ.",
-      "someFailed": "{failed}/{count} câu chưa đạt. Hãy xử lý trước khi xác nhận kế hoạch.",
+      "allOk": "{count, plural, =1 {Câu hỏi có đủ bằng chứng theo kiểm tra cục bộ.} other {Cả # câu đều có đủ bằng chứng theo kiểm tra cục bộ.}}",
+      "someFailed": "{failed, plural, =1 {#/{count} câu chưa đạt. Hãy xử lý câu này trước khi xác nhận kế hoạch.} other {#/{count} câu chưa đạt. Hãy xử lý trước khi xác nhận kế hoạch.}}",
+      "notReady": "Kế hoạch chưa đáp ứng yêu cầu về bằng chứng hoặc cấu hình. Hãy xem lại trước khi xác nhận.",
       "source": "Nguồn: {units}",
       "metrics": "ký tự thực chất {chars}, tín hiệu dữ kiện {facts}",
       "excerpt": "Xem trích đoạn nguồn",

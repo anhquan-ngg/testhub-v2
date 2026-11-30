@@ -123,7 +123,9 @@ export function LearningDocumentsScreen() {
   const [quota, setQuota] = useState<DocumentQuota | null>(null);
   const [extraVersions, setExtraVersions] = useState<DocumentVersion[]>([]);
   const [versionTotal, setVersionTotal] = useState<number | null>(null);
+  const [nextVersionPage, setNextVersionPage] = useState<number | null>(null);
   const [versionsLoading, setVersionsLoading] = useState(false);
+  const versionPageRequest = useRef<AbortController | null>(null);
   const [duplicates, setDuplicates] = useState<DocumentDuplicate[]>([]);
   const [duplicateChecking, setDuplicateChecking] = useState(false);
   const selectedId = document?.id;
@@ -145,10 +147,28 @@ export function LearningDocumentsScreen() {
     v.status === "QUEUED" || v.status === "PROCESSING" || v.ocr_request?.status === "PENDING" || v.indexes?.some(i => i.status === "QUEUED" || i.status === "INDEXING");
   const pending = (value: LearningDocument) =>
     value.versions.some(pendingVersion);
+  const pendingExtraIds = extraVersions
+    .filter(pendingVersion)
+    .map((item) => item.id)
+    .join(",");
   const shouldPoll = Boolean(
-    (document && pending(document)) || history?.data.some(pending) || extraVersions.some(pendingVersion),
+    (selectedId && allVersions.some(pendingVersion)) || history?.data.some(pending),
   );
   const refresh = useCallback(() => setReloadKey((n) => n + 1), []);
+  const open = useCallback((value: LearningDocument | null) => {
+    versionPageRequest.current?.abort();
+    versionPageRequest.current = null;
+    setVersionsLoading(false);
+    setDocument(value);
+    setVersionId(value?.versions[0]?.id ?? "");
+    setContent(null);
+    setContentPage(1);
+    setExtraVersions([]);
+    setVersionTotal(null);
+    setNextVersionPage(null);
+  }, []);
+
+  useEffect(() => () => versionPageRequest.current?.abort(), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -188,15 +208,27 @@ export function LearningDocumentsScreen() {
         }
         if (selectedId) {
           const current = await api.detail(selectedId, controller.signal);
-          if (!controller.signal.aborted) setDocument(current);
-          if (versionId && !current.versions.some((item) => item.id === versionId)) {
-            const selectedVersion = await api.version(versionId, controller.signal);
-            if (!controller.signal.aborted) {
-              setExtraVersions((values) => values.map((item) =>
-                item.id === versionId ? selectedVersion : item,
-              ));
-            }
+          if (controller.signal.aborted) return;
+          setDocument(current);
+          const updated = new Map(current.versions.map((item) => [item.id, item]));
+          const ids = new Set(pendingExtraIds.split(",").filter(Boolean));
+          if (versionId) ids.add(versionId);
+          const missing = [...ids].filter((id) => !updated.has(id));
+          const results = await Promise.allSettled(
+            missing.map((id) => api.version(id, controller.signal)),
+          );
+          if (controller.signal.aborted) return;
+          for (const result of results) {
+            if (result.status === "fulfilled") updated.set(result.value.id, result.value);
           }
+          setExtraVersions((values) => {
+            const next = values.map((item) => updated.get(item.id) ?? item);
+            const selectedVersion = updated.get(versionId);
+            if (selectedVersion && !current.versions.some((item) => item.id === versionId) && !next.some((item) => item.id === versionId)) {
+              next.push(selectedVersion);
+            }
+            return next;
+          });
         }
       } catch (error) {
         if (
@@ -204,9 +236,7 @@ export function LearningDocumentsScreen() {
           axios.isAxiosError(error) &&
           error.response?.status === 404
         ) {
-          setDocument(null);
-          setVersionId("");
-          setContent(null);
+          open(null);
         }
         if (notify && !controller.signal.aborted) {
           setHistoryError(true);
@@ -227,7 +257,7 @@ export function LearningDocumentsScreen() {
       controller.abort();
       if (timer) clearInterval(timer);
     };
-  }, [page, query, topicFilter, archivedFilter, selectedId, versionId, reloadKey, shouldPoll, t]);
+  }, [page, query, topicFilter, archivedFilter, selectedId, versionId, reloadKey, shouldPoll, pendingExtraIds, open, t]);
   useEffect(() => {
     const timer = setTimeout(() => {
       setQuery(searchInput.trim());
@@ -303,28 +333,32 @@ export function LearningDocumentsScreen() {
     }
   };
 
-  const open = (value: LearningDocument) => {
-    setDocument(value);
-    setVersionId(value.versions[0]?.id ?? "");
-    setContent(null);
-    setContentPage(1);
-    setExtraVersions([]);
-    setVersionTotal(null);
-  };
   const loadMoreVersions = async () => {
-    if (!document || versionsLoading) return;
+    if (!document || versionPageRequest.current) return;
+    const request = new AbortController();
+    versionPageRequest.current = request;
     setVersionsLoading(true);
     try {
-      const next = await api.versions(
-        document.id,
-        Math.floor(allVersions.length / VERSION_PAGE_SIZE) + 1,
-      );
-      setExtraVersions((current) => [...current, ...next.data]);
+      const pageToLoad = nextVersionPage ?? Math.floor(document.versions.length / VERSION_PAGE_SIZE) + 1;
+      const next = await api.versions(document.id, pageToLoad, request.signal);
+      if (request.signal.aborted) return;
+      const summaryIds = new Set(document.versions.map((item) => item.id));
+      setExtraVersions((current) => {
+        const merged = new Map(current.map((item) => [item.id, item]));
+        for (const item of next.data) {
+          if (!summaryIds.has(item.id)) merged.set(item.id, item);
+        }
+        return [...merged.values()];
+      });
+      setNextVersionPage(pageToLoad + 1);
       setVersionTotal(next.total);
     } catch {
-      toast.error(t("failed"));
+      if (!request.signal.aborted) toast.error(t("failed"));
     } finally {
-      setVersionsLoading(false);
+      if (versionPageRequest.current === request) {
+        versionPageRequest.current = null;
+        setVersionsLoading(false);
+      }
     }
   };
   const changeFilter = (apply: () => void) => {
@@ -380,10 +414,8 @@ export function LearningDocumentsScreen() {
       else if (parsed.success)
         reservation = await api.create({ ...parsed.data, upload: input });
       if (!reservation) return;
-      setDocument(await api.detail(reservation.document_id));
+      open(await api.detail(reservation.document_id));
       setVersionId(reservation.version_id);
-      setContent(null);
-      setContentPage(1);
       await api.upload(reservation, file, input.mime_type);
       const done = await api.complete(
         reservation.document_id,
@@ -457,9 +489,7 @@ export function LearningDocumentsScreen() {
     setBusy(true);
     try {
       await api.revoke(document.id);
-      setDocument(null);
-      setContent(null);
-      setVersionId("");
+      open(null);
     } catch {
       toast.error(t("failed"));
     } finally {
@@ -846,9 +876,7 @@ export function LearningDocumentsScreen() {
                 refresh();
               }}
               onPurged={() => {
-                setDocument(null);
-                setContent(null);
-                setVersionId("");
+                open(null);
                 refresh();
               }}
             />

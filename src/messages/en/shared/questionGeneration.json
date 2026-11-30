@@ -139,8 +139,9 @@
         "stale": "The plan changed or is not ready for checking. Reload the plan and check again.",
         "error": "Evidence could not be checked. Reload the page and try again."
       },
-      "allOk": "All {count} questions have sufficient evidence under the local check.",
-      "someFailed": "{failed}/{count} questions fail. Resolve them before approving the plan.",
+      "allOk": "{count, plural, one {The question has sufficient evidence under the local check.} other {All # questions have sufficient evidence under the local check.}}",
+      "someFailed": "{failed, plural, one {# of {count, plural, one {# question} other {# questions}} failed. Resolve it before approving the plan.} other {# of {count} questions failed. Resolve them before approving the plan.}}",
+      "notReady": "The plan does not yet meet the evidence or request requirements. Review it before approving.",
       "source": "Source: {units}",
       "metrics": "substantive characters {chars}, factual signals {facts}",
       "excerpt": "Show source excerpt",

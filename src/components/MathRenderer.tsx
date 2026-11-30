@@ -19,50 +19,16 @@ export function MathRenderer({ content, className = "" }: MathRendererProps) {
     let lastIndex = 0;
     let key = 0;
 
-    // Create a copy to work with
-    let remainingText = content;
-
-    // First, extract and process display math ($$...$$)
-    const displayMathRegex = /\$\$(.+?)\$\$/g;
-    let displayMatch;
-    const displayMatches: { index: number; length: number; math: string }[] =
-      [];
-
-    while ((displayMatch = displayMathRegex.exec(content)) !== null) {
-      displayMatches.push({
-        index: displayMatch.index,
-        length: displayMatch[0].length,
-        math: displayMatch[1],
-      });
-    }
-
-    // Process inline math, excluding display math regions
-    const inlineMathRegex = /\$(.+?)\$/g;
-    let inlineMatch;
-    const inlineMatches: { index: number; length: number; math: string }[] = [];
-
-    while ((inlineMatch = inlineMathRegex.exec(content)) !== null) {
-      // Check if this inline match is inside a display match
-      const isInsideDisplay = displayMatches.some(
-        (dm) =>
-          inlineMatch!.index >= dm.index &&
-          inlineMatch!.index < dm.index + dm.length
-      );
-
-      if (!isInsideDisplay) {
-        inlineMatches.push({
-          index: inlineMatch.index,
-          length: inlineMatch[0].length,
-          math: inlineMatch[1],
-        });
-      }
-    }
-
-    // Combine and sort all matches
-    const allMatches = [
-      ...displayMatches.map((m) => ({ ...m, type: "display" as const })),
-      ...inlineMatches.map((m) => ({ ...m, type: "inline" as const })),
-    ].sort((a, b) => a.index - b.index);
+    // A numeric inline opener can also be a price. Don't pair it with
+    // the opener of a later formula or price (e.g. "$5 to $10").
+    const mathPattern =
+      /(?<![\\$])\$\$(.+?)\$\$|(?<![\\$])\$(?=\d)((?:\\\$|[^$\r\n])+?)(?<=\S)\$(?![\p{L}\d$\\({])|(?<![\\$])\$(?![\d$])((?:\\\$|[^$\r\n])+?)\$(?![\d$])/gu;
+    const allMatches = Array.from(content.matchAll(mathPattern), (match) => ({
+      index: match.index,
+      length: match[0].length,
+      math: match[1] ?? match[2] ?? match[3],
+      type: match[1] !== undefined ? "display" : "inline",
+    }));
 
     // Render parts
     allMatches.forEach((match) => {
@@ -79,7 +45,7 @@ export function MathRenderer({ content, className = "" }: MathRendererProps) {
         } else {
           parts.push(<InlineMath key={key++} math={match.math} />);
         }
-      } catch (e) {
+      } catch {
         // If rendering fails, show the original text
         const originalText = content.substring(
           match.index,
@@ -109,7 +75,7 @@ export function MathRenderer({ content, className = "" }: MathRendererProps) {
         {parts.length > 0 ? parts : content}
       </div>
     );
-  } catch (error) {
+  } catch {
     // Fallback to plain text if there's an error
     return <div className={className}>{content}</div>;
   }
