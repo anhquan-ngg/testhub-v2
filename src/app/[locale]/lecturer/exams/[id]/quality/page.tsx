@@ -38,6 +38,7 @@ import apiClient from "@/lib/api-client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { MathRenderer } from "@/components/MathRenderer";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -102,9 +103,6 @@ const FLAG_TONE: Record<ReviewFlag, string> = {
   LOW_DISCRIMINATION: "amber",
   NEGATIVE_DISCRIMINATION: "red",
 };
-
-const truncate = (text: string, max: number) =>
-  text.length > max ? `${text.slice(0, max)}…` : text;
 
 function ToneBadge({ tone, children }: { tone: string; children: React.ReactNode }) {
   return (
@@ -207,25 +205,29 @@ export default function ExamQualityPage() {
   const [hasError, setHasError] = useState(false);
   const [questionPage, setQuestionPage] = useState(1);
   const questionTableRef = useRef<HTMLDivElement>(null);
+  const requestIdRef = useRef(0);
 
   const load = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
     setIsLoading(true);
     setHasError(false);
     try {
       const res = await apiClient.get<ExamAnalytics>(
         ENDPOINTS.EXAMS.ANALYTICS(examId),
       );
+      if (requestId !== requestIdRef.current) return;
       setData(res.data);
       setQuestionPage(1);
     } catch {
-      setHasError(true);
+      if (requestId === requestIdRef.current) setHasError(true);
     } finally {
-      setIsLoading(false);
+      if (requestId === requestIdRef.current) setIsLoading(false);
     }
   }, [examId]);
 
   useEffect(() => {
     void load();
+    return () => { requestIdRef.current += 1; };
   }, [load]);
 
   if (isLoading) {
@@ -442,9 +444,10 @@ export default function ExamQualityPage() {
                           </ToneBadge>
                         ))}
                       </div>
-                      <p className="mt-2 break-words text-sm leading-6 text-neutral-800">
-                        {q.questionText}
-                      </p>
+                      <MathRenderer
+                        content={q.questionText}
+                        className="mt-2 min-w-0 overflow-x-auto break-words text-sm leading-6 text-neutral-800"
+                      />
                       <ul className="mt-2 mb-4 list-disc space-y-1 pl-5 text-xs leading-5 text-muted-foreground">
                         {q.flags.map((f) => (
                           <li key={f}>{t(`flagHints.${f}`)}</li>
@@ -508,8 +511,8 @@ export default function ExamQualityPage() {
                       className={q.needsReview ? "bg-amber-50/40" : undefined}
                     >
                       <TableCell className="text-muted-foreground">{formatter.number(questionStartIndex + i + 1)}</TableCell>
-                      <TableCell className="max-w-xs whitespace-normal" title={q.questionText}>
-                        {truncate(q.questionText, 90)}
+                      <TableCell className="max-w-xs whitespace-normal">
+                        <MathRenderer content={q.questionText} className="overflow-x-auto break-words" />
                       </TableCell>
                       <TableCell className="whitespace-normal text-neutral-600">
                         {q.chapterName ?? "-"}

@@ -25,7 +25,8 @@
       "OCR_INCOMPLETE": "OCR của các trang nguồn đã chọn chưa hoàn tất. Hãy xem kết quả từng trang và chủ động bổ sung nguồn đã lưu.",
       "INSUFFICIENT_DEPTH": "Nguồn chưa có đủ dữ kiện cho mức nhận thức yêu cầu. Hãy mở rộng nguồn hoặc sửa mục tiêu/mức nhận thức.",
       "SOURCE_MISSING": "Thiếu nội dung nguồn đã chọn. Hãy khôi phục quyền truy cập hoặc chọn trang nguồn còn khả dụng.",
-      "UNKNOWN": "Bộ kiểm tra chưa xác định được kết quả an toàn. Chưa thể xác nhận kế hoạch. Hãy tải lại, kiểm tra nguồn và chủ động xác nhận lại; không coi trạng thái chưa rõ là đạt."
+      "UNKNOWN": "Bộ kiểm tra chưa xác định được kết quả an toàn. Chưa thể xác nhận kế hoạch. Hãy tải lại, kiểm tra nguồn và chủ động xác nhận lại; không coi trạng thái chưa rõ là đạt.",
+      "OBJECTIVE_MISMATCH": "Mục tiêu/chủ đề chưa thấy xuất hiện trong các trang nguồn đã chọn. Hãy sửa trang nguồn hoặc mục tiêu."
     },
     "evidenceItem": "{name} — {chars} ký tự văn bản",
     "revision": "Phiên bản {revision}",
@@ -128,6 +129,51 @@
       "createPlan": "Tạo kế hoạch MỚI từ phiên bản này",
       "missingConfig": "Kế hoạch cũ chưa có cấu hình câu hỏi đã lưu. Hãy tải lại hoặc chủ động chọn phiên bản này trong kho tài liệu và cấu hình đề xuất mới.",
       "recoverPlan": "Mở kế hoạch đã lưu và khôi phục bằng OCR"
+    },
+    "evidencePreview": {
+      "title": "Kiểm tra bằng chứng theo từng câu",
+      "hint": "Kiểm tra bản đã lưu bằng bộ quy tắc cục bộ trước khi xác nhận. Không chỉnh sửa, xác nhận, OCR hay sinh câu hỏi, và không gọi thêm mô hình.",
+      "run": "Kiểm tra bằng chứng",
+      "state": {
+        "unavailable": "Chưa kiểm tra được nguồn lúc này. Kế hoạch đã lưu không đổi; hãy thử lại sau. Đây không phải kết luận rằng tài liệu thiếu bằng chứng.",
+        "stale": "Kế hoạch đã thay đổi hoặc chưa sẵn sàng để kiểm tra. Hãy tải lại kế hoạch rồi kiểm tra lại.",
+        "error": "Không thể kiểm tra bằng chứng. Hãy tải lại trang và thử lại."
+      },
+      "allOk": "Cả {count} câu đều có đủ bằng chứng theo kiểm tra cục bộ.",
+      "someFailed": "{failed}/{count} câu chưa đạt. Hãy xử lý trước khi xác nhận kế hoạch.",
+      "source": "Nguồn: {units}",
+      "metrics": "ký tự thực chất {chars}, tín hiệu dữ kiện {facts}",
+      "excerpt": "Xem trích đoạn nguồn",
+      "limit": "Kết quả chỉ là heuristic cục bộ về văn bản, không bảo đảm ngữ nghĩa; bước sinh câu hỏi vẫn có thể từ chối nếu thiếu bằng chứng.",
+      "status": {
+        "OK": "Đạt",
+        "THIN_TEXT": "Quá ít nội dung",
+        "NO_TEXT": "Không có văn bản",
+        "TITLE_ONLY": "Chỉ có tiêu đề",
+        "OCR_INCOMPLETE": "OCR chưa xong",
+        "INSUFFICIENT_DEPTH": "Chưa đủ chiều sâu",
+        "SOURCE_MISSING": "Thiếu nguồn",
+        "OBJECTIVE_MISMATCH": "Mục tiêu lệch nguồn",
+        "UNKNOWN": "Chưa xác định"
+      },
+      "guidance": {
+        "OK": "",
+        "THIN_TEXT": "Bổ sung trang nguồn có nội dung thực chất.",
+        "NO_TEXT": "Trang chưa có văn bản đọc được; hãy kiểm tra nguồn hoặc chủ động yêu cầu OCR.",
+        "TITLE_ONLY": "Các trang chỉ có tiêu đề/mục lục; hãy chọn trang có dữ kiện hoặc ví dụ.",
+        "OCR_INCOMPLETE": "OCR của trang nguồn chưa hoàn tất.",
+        "INSUFFICIENT_DEPTH": "Nguồn chưa đủ dữ kiện cho mức nhận thức này; hãy mở rộng nguồn hoặc hạ mức nhận thức.",
+        "SOURCE_MISSING": "Thiếu trang/slide nguồn đã chọn.",
+        "OBJECTIVE_MISMATCH": "Mục tiêu và chủ đề không khớp nội dung trang nguồn; hãy đổi trang nguồn hoặc sửa mục tiêu.",
+        "UNKNOWN": "Chưa xác định được kết quả; không coi là đạt."
+      },
+      "warnings": {
+        "PLAN_TOP_LEVEL_COVERAGE_INCOMPLETE": "Ma trận chưa phủ hết các nhóm kiến thức lớn do số câu yêu cầu ít hơn số nhóm.",
+        "PLAN_LEAF_COVERAGE_INCOMPLETE": "Một số chủ đề con chưa có câu hỏi; đây là giới hạn của số câu yêu cầu.",
+        "PLAN_SHARED_SOURCE_SCOPE": "Nhiều câu dùng chung cùng phạm vi trang nguồn nên có thể trùng nội dung.",
+        "PLAN_MATRIX_CONFIG_MISMATCH": "Ma trận không còn khớp loại câu/mức nhận thức đã yêu cầu.",
+        "PLAN_HIGHER_COGNITION_REQUIRES_EVIDENCE": "Mức Vận dụng/Nâng cao cần nguồn có ví dụ hoặc quy trình, không chỉ định nghĩa."
+      }
     }
   },
   "title": "Sinh câu hỏi bằng AI",

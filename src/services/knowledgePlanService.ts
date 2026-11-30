@@ -1,6 +1,7 @@
 import apiClient from "@/lib/api-client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import type {
+  EvidencePreview,
   KnowledgePlan,
   PlanMatrix,
   PlanNode,
@@ -54,6 +55,14 @@ export const knowledgePlanService = {
       await apiClient.post<KnowledgePlan>(`${base}/${plan.id}/rebuild-matrix`, {
         revision: plan.revision,
         nodes,
+      })
+    ).data;
+  },
+  /** Explicit read-only check of the saved revision; it cannot approve, edit or generate. */
+  async evidencePreview(plan: KnowledgePlan) {
+    return (
+      await apiClient.get<EvidencePreview>(`${base}/${plan.id}/evidence-preview`, {
+        params: { revision: plan.revision },
       })
     ).data;
   },

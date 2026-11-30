@@ -151,7 +151,7 @@
   },
   "ocrSummary": {
     "title": "Per-page OCR results",
-    "counts": "{total} pages with tracked status - {added} pages with added text - {candidates} detected candidates",
+    "counts": "{total, plural, one {# page with tracked status} other {# pages with tracked status}} - {added, plural, one {# page with added text} other {# pages with added text}} - {candidates, plural, one {# detected candidate} other {# detected candidates}}",
     "pages": "Show page / slide outcomes",
     "page": "Page / slide {position}",
     "unknown": "Unknown status - reload and review",
