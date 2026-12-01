@@ -548,10 +548,10 @@ export function QuestionImportWorkspace({
 
   return (
     <div className="min-w-0 space-y-4">
-      <Button variant="ghost" onClick={() => void handleCancel()} disabled={isBusy} className="gap-2 px-0 text-neutral-600 hover:bg-transparent hover:text-[#0066cc]">
+      <Button variant="ghost" onClick={() => void handleCancel()} disabled={isBusy} className="gap-2 px-0 text-neutral-600 hover:bg-transparent hover:text-brand-link">
         <ArrowLeft className="h-4 w-4" />{t("backToBank")}
       </Button>
-      <section className="min-w-0 rounded-xl border border-neutral-200 bg-white shadow-sm" aria-label={t("importQuestionBank")}>
+      <section className="min-w-0 rounded-xl border border-neutral-200 bg-card shadow-sm" aria-label={t("importQuestionBank")}>
       <div className="space-y-6 p-4 sm:p-6">
         {!questionImport && (
           <div className="space-y-5">
@@ -583,10 +583,10 @@ export function QuestionImportWorkspace({
                     setChapterId(FROM_FILE);
                   }}
                 >
-                  <SelectTrigger id="question-import-topic" className="w-full border-gray-300 bg-white">
+                  <SelectTrigger id="question-import-topic" className="w-full border-gray-300 bg-card">
                     <SelectValue placeholder={t("selectTopicToReceiveQuestions")} />
                   </SelectTrigger>
-                  <SelectContent className="border-gray-300 bg-white">
+                  <SelectContent className="border-gray-300 bg-card">
                     {(topics ?? []).map((topic) => (
                       <SelectItem key={topic.id} value={topic.id}>
                         {topic.name}
@@ -605,7 +605,7 @@ export function QuestionImportWorkspace({
                   type="file"
                   accept=".docx,.xlsx"
                   onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-                  className="border-gray-300 bg-white"
+                  className="border-gray-300 bg-card"
                 />
                 <p className="text-xs text-gray-500">
                   {t("maximum20MbSupportsEmbeddedImages")}</p>
@@ -617,10 +617,10 @@ export function QuestionImportWorkspace({
                   onValueChange={setChapterId}
                   disabled={!activeTopicId || isLoadingChapters || isBusy}
                 >
-                  <SelectTrigger id="question-import-chapter" className="w-full border-gray-300 bg-white">
+                  <SelectTrigger id="question-import-chapter" className="w-full border-gray-300 bg-card">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="border-gray-300 bg-white">
+                  <SelectContent className="border-gray-300 bg-card">
                     <SelectItem value={FROM_FILE}>
                       {t("notUsedOnlyReadsChapterColumn")}</SelectItem>
                     {sortedChapters.map((chapter) => (
@@ -644,13 +644,13 @@ export function QuestionImportWorkspace({
         {questionImport && questionImport.status !== "REVIEW_REQUIRED" && (
           <div className="flex min-h-44 flex-col items-center justify-center gap-3 py-8 text-center">
             {questionImport.status === "FAILED" ? (
-              <AlertCircle className="h-10 w-10 text-red-600" />
+              <AlertCircle className="h-10 w-10 text-danger-foreground" />
             ) : questionImport.status === "UPLOADING" && !isBusy ? (
-              <Upload className="h-10 w-10 text-[#0066cc]" />
+              <Upload className="h-10 w-10 text-brand-link" />
             ) : questionImport.status === "COMPLETED" ? (
               <CheckCircle2 className="h-10 w-10 text-emerald-600" />
             ) : (
-              <Loader2 className="h-10 w-10 animate-spin text-[#0066cc]" />
+              <Loader2 className="h-10 w-10 animate-spin text-brand-link" />
             )}
             <div className="font-medium">
               {statusLabels[questionImport.status]}
@@ -858,7 +858,7 @@ export function QuestionImportWorkspace({
                       <SelectTrigger>
                         <SelectValue placeholder={t("selectChapter")} />
                       </SelectTrigger>
-                      <SelectContent className="bg-white">
+                      <SelectContent className="bg-card">
                         <SelectItem value={NEW_CHAPTER}>
                           {t("enterTheNewChapterName")}</SelectItem>
                         {sortedChapters.map((chapter) => (
@@ -895,7 +895,7 @@ export function QuestionImportWorkspace({
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-white">
+                      <SelectContent className="bg-card">
                         <SelectItem value="SINGLE_CHOICE">
                           {t("oneAnswer")}</SelectItem>
                         <SelectItem value="MULTIPLE_CHOICE">
@@ -918,7 +918,7 @@ export function QuestionImportWorkspace({
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className="bg-white">
+                      <SelectContent className="bg-card">
                         <SelectItem value="KNOWLEDGE">{t("recognize")}</SelectItem>
                         <SelectItem value="UNDERSTANDING">
                           {t("understanding")}</SelectItem>

@@ -76,7 +76,7 @@ const DISCRIMINATION_COLOR: Record<DiscriminationLevel, string> = {
 
 const BADGE_CLASS: Record<string, string> = {
   green: "border-green-200 bg-green-50 text-green-700",
-  blue: "border-accent-200 bg-accent-100 text-accent-800",
+  blue: "border-accent-200 bg-accent-100 text-brand-800",
   amber: "border-amber-200 bg-amber-50 text-amber-700",
   red: "border-red-200 bg-red-50 text-red-700",
   gray: "border-gray-200 bg-gray-50 text-gray-600",
@@ -126,10 +126,10 @@ function StatCard({
   featured?: boolean;
 }) {
   return (
-    <Card className={`min-w-0 justify-between gap-5 rounded-2xl p-4 shadow-none sm:p-5 ${featured ? "border-accent-700 bg-accent-700 text-white" : "border-border bg-white"}`}>
+    <Card className={`min-w-0 justify-between gap-5 rounded-2xl p-4 shadow-none sm:p-5 ${featured ? "border-accent-700 bg-accent-700 text-white" : "border-border bg-card"}`}>
       <div className="flex items-start justify-between gap-2">
-        <p className={`min-w-0 break-words text-sm font-medium leading-5 ${featured ? "text-accent-100" : "text-muted-foreground"}`}>{label}</p>
-        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${featured ? "bg-white/10 text-white" : warning ? "bg-amber-50 text-amber-700" : "bg-accent-100 text-accent-700"}`}>
+        <p className={`min-w-0 break-words text-sm font-medium leading-5 ${featured ? "text-white/90" : "text-muted-foreground"}`}>{label}</p>
+        <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${featured ? "bg-white/10 text-white" : warning ? "bg-amber-50 text-amber-700" : "bg-accent-100 text-brand-700"}`}>
           <Icon className="size-4" aria-hidden="true" />
         </span>
       </div>
@@ -233,14 +233,14 @@ export default function ExamQualityPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[40vh] items-center justify-center" aria-busy="true">
-        <Loader2 className="h-6 w-6 animate-spin text-accent-600" aria-hidden="true" />
+        <Loader2 className="h-6 w-6 animate-spin text-brand-600" aria-hidden="true" />
       </div>
     );
   }
 
   if (hasError || !data) {
     return (
-      <Card className="mx-auto max-w-xl items-center gap-4 border-border bg-white p-6 text-center" role="alert">
+      <Card className="mx-auto max-w-xl items-center gap-4 border-border bg-card p-6 text-center" role="alert">
         <span className="flex size-10 items-center justify-center rounded-full bg-amber-50 text-amber-700">
           <AlertTriangle className="size-5" aria-hidden="true" />
         </span>
@@ -304,15 +304,15 @@ export default function ExamQualityPage() {
 
   return (
     <div className="min-w-0 space-y-6 pb-4">
-      <header className="relative isolate overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-white via-white to-accent-100/80 p-5 sm:p-7">
+      <header className="relative isolate overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-card via-card to-accent-100/80 p-5 sm:p-7">
         <ChartNoAxesCombined className="pointer-events-none absolute -right-8 -bottom-10 -z-10 size-56 text-accent-200/30" strokeWidth={1} aria-hidden="true" />
-        <Link href={`/lecturer/exams/${examId}/report`} className="inline-flex min-h-9 items-center gap-1.5 rounded-md text-xs font-medium text-muted-foreground transition-colors hover:text-accent-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <Link href={`/lecturer/exams/${examId}/report`} className="inline-flex min-h-9 items-center gap-1.5 rounded-md text-xs font-medium text-muted-foreground transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <ChevronLeft className="size-4" aria-hidden="true" />
           {t("backToReport")}
         </Link>
         <div className="mt-4 flex flex-col justify-between gap-5 xl:flex-row xl:items-end">
           <div className="min-w-0 max-w-2xl">
-            <p className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider text-accent-700 uppercase">
+            <p className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-700 uppercase">
               <span className="size-1.5 rounded-full bg-accent-600" aria-hidden="true" />
               {t("workspaceLabel")}
             </p>
@@ -321,7 +321,7 @@ export default function ExamQualityPage() {
             <p className="mt-1 text-sm leading-6 text-muted-foreground">{t("subtitle")}</p>
           </div>
           {hasSubmissions && (
-            <Button asChild variant="outline" className="w-full shrink-0 border-accent-200 bg-white text-accent-800 sm:w-fit">
+            <Button asChild variant="outline" className="w-full shrink-0 border-accent-200 bg-card text-brand-800 sm:w-fit">
               <a href="#question-details">
                 {t("viewDetails")}
                 <ArrowDownRight className="size-4" aria-hidden="true" />
@@ -332,8 +332,8 @@ export default function ExamQualityPage() {
       </header>
 
       {!hasSubmissions ? (
-        <Card className="items-center gap-3 border-dashed border-border bg-white p-8 text-center text-sm text-muted-foreground">
-          <BarChart3 className="size-8 text-accent-600" aria-hidden="true" />
+        <Card className="items-center gap-3 border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
+          <BarChart3 className="size-8 text-brand-600" aria-hidden="true" />
           {t("noData")}
         </Card>
       ) : (
@@ -359,7 +359,7 @@ export default function ExamQualityPage() {
           </section>
 
           <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(21rem,1fr)]">
-            <Card className="min-w-0 gap-5 overflow-hidden rounded-2xl border-border bg-white pb-0 shadow-none">
+            <Card className="min-w-0 gap-5 overflow-hidden rounded-2xl border-border bg-card pb-0 shadow-none">
               <CardHeader className="px-4 sm:px-6">
                 <CardTitle role="heading" aria-level={2} className="text-base text-neutral-900">{t("charts.scoreDistribution")}</CardTitle>
                 <p className="text-xs leading-5 text-muted-foreground">{t("charts.scoreDistributionHint")}</p>
@@ -389,7 +389,7 @@ export default function ExamQualityPage() {
                 ].map(({ label, value, icon: Icon }) => (
                   <div key={label} className="min-w-0 px-4 py-4 sm:px-5">
                     <dt className="flex items-start gap-1.5 text-xs leading-5 text-muted-foreground">
-                      <Icon className="mt-0.5 size-3.5 shrink-0 text-accent-600" aria-hidden="true" />
+                      <Icon className="mt-0.5 size-3.5 shrink-0 text-brand-600" aria-hidden="true" />
                       {label}
                     </dt>
                     <dd className="mt-1 text-lg font-semibold tracking-tight text-neutral-900 tabular-nums">{value}</dd>
@@ -398,7 +398,7 @@ export default function ExamQualityPage() {
               </dl>
             </Card>
 
-            <Card className="min-w-0 justify-center gap-0 divide-y divide-border rounded-2xl border-border bg-white py-0 shadow-none">
+            <Card className="min-w-0 justify-center gap-0 divide-y divide-border rounded-2xl border-border bg-card py-0 shadow-none">
               <section className="min-w-0 space-y-3 p-5 sm:p-6" aria-labelledby="difficulty-mix-title">
                 <h2 id="difficulty-mix-title" className="text-base font-semibold text-neutral-900">{t("charts.difficultyMix")}</h2>
                 <MixPie data={difficultyMix} colors={DIFFICULTY_COLOR} totalLabel={t("questionUnit")} />
@@ -410,7 +410,7 @@ export default function ExamQualityPage() {
             </Card>
           </div>
 
-          <Card className="gap-5 rounded-2xl border-border bg-white shadow-none">
+          <Card className="gap-5 rounded-2xl border-border bg-card shadow-none">
             <CardHeader className="px-4 sm:px-6">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`flex size-9 items-center justify-center rounded-xl ${reviewQuestions.length > 0 ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
@@ -432,7 +432,7 @@ export default function ExamQualityPage() {
                   {reviewQuestions.map((q) => (
                     <li
                       key={q.questionId}
-                      className="flex min-w-0 flex-col rounded-xl border border-border border-l-[3px] border-l-amber-400 bg-white p-4 sm:p-5"
+                      className="flex min-w-0 flex-col rounded-xl border border-border border-l-[3px] border-l-amber-400 bg-card p-4 sm:p-5"
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-md bg-neutral-100 px-1.5 text-xs font-semibold text-neutral-700 tabular-nums">
@@ -464,7 +464,7 @@ export default function ExamQualityPage() {
                             <dd className="mt-1 font-semibold text-neutral-900 tabular-nums">{formatNumber(q.discriminationIndex)}</dd>
                           </div>
                         </dl>
-                        <Button asChild variant="outline" size="sm" className="border-border bg-white text-accent-800">
+                        <Button asChild variant="outline" size="sm" className="border-border bg-card text-brand-800">
                           <Link href={`/lecturer/questions?edit=${encodeURIComponent(q.questionId)}`}>
                             <Pencil className="size-3.5" aria-hidden="true" />
                             {t("review.editQuestion")}
@@ -479,7 +479,7 @@ export default function ExamQualityPage() {
             </CardContent>
           </Card>
 
-          <Card id="question-details" className="min-w-0 scroll-mt-24 gap-4 overflow-hidden rounded-2xl border-border bg-white shadow-none">
+          <Card id="question-details" className="min-w-0 scroll-mt-24 gap-4 overflow-hidden rounded-2xl border-border bg-card shadow-none">
             <CardHeader className="px-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle role="heading" aria-level={2} className="text-base text-neutral-900">{t("table.title")}</CardTitle>
@@ -602,13 +602,13 @@ export default function ExamQualityPage() {
           </Card>
 
           <aside className="rounded-2xl border border-accent-200 bg-accent-100/40 p-5 sm:p-6" aria-labelledby="metric-guide-title">
-            <h2 id="metric-guide-title" className="mb-4 flex items-center gap-2 text-sm font-semibold text-accent-800">
+            <h2 id="metric-guide-title" className="mb-4 flex items-center gap-2 text-sm font-semibold text-brand-800">
               <Info className="size-4 shrink-0" aria-hidden="true" />
               {t("legend.title")}
             </h2>
             <div className="grid gap-4 text-xs leading-6 text-neutral-600 lg:grid-cols-2">
-              <p className="flex items-start gap-3"><span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-white font-semibold text-accent-800" aria-hidden="true">P</span>{t("legend.p")}</p>
-              <p className="flex items-start gap-3"><span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-white font-semibold text-accent-800" aria-hidden="true">D</span>{t("legend.d")}</p>
+              <p className="flex items-start gap-3"><span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-card font-semibold text-brand-800" aria-hidden="true">P</span>{t("legend.p")}</p>
+              <p className="flex items-start gap-3"><span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-card font-semibold text-brand-800" aria-hidden="true">D</span>{t("legend.d")}</p>
             </div>
           </aside>
         </>

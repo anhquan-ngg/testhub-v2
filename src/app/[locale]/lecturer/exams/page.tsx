@@ -224,7 +224,7 @@ function StudentManagementDialog({
   };
 
   return (
-    <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-white border-gray-300 sm:max-w-2xl">
+    <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card border-gray-300 sm:max-w-2xl">
       <DialogHeader>
         <DialogTitle>{t("studentManagement")}</DialogTitle>
         <DialogDescription className="min-w-0 break-words">
@@ -240,7 +240,7 @@ function StudentManagementDialog({
             <Input
               id="email"
               placeholder={t("enterStudentEmailToAddDirectly")}
-              className="bg-white border-gray-300"
+              className="bg-card border-gray-300"
               value={studentEmail}
               onChange={(e) => setStudentEmail(e.target.value)}
             />
@@ -248,7 +248,7 @@ function StudentManagementDialog({
           <Button
             onClick={handleManualAdd}
             disabled={isAdding}
-            className="shrink-0 bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+            className="shrink-0 bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
           >
             {isAdding ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -309,7 +309,7 @@ function StudentManagementDialog({
                           <Button
                             variant="outline"
                             size="sm"
-                            className="text-green-600 border-green-200 hover:bg-green-50 hover:cursor-pointer"
+                            className="text-green-700 border-green-200 hover:bg-green-50 hover:cursor-pointer"
                             onClick={() => handleApprove(reg.id)}
                           >
                             {t("browse")}</Button>
@@ -317,7 +317,7 @@ function StudentManagementDialog({
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-red-600 hover:text-red-700 hover:cursor-pointer"
+                          className="text-danger-foreground hover:text-red-700 hover:cursor-pointer"
                           disabled={isDeleting}
                           onClick={() => setRegistrationToDelete(reg)}
                         >
@@ -518,13 +518,13 @@ export default function LecturerExams() {
         </div>
         <Button
           onClick={() => router.push(createHref)}
-          className="bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+          className="bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
         >
           <Plus className="h-4 w-4 mr-2" />
           {t("addTest")}</Button>
       </div>
 
-      <Card className="bg-white border-gray-300 shadow-sm space-y-4">
+      <Card className="bg-card border-gray-300 shadow-sm space-y-4">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
@@ -538,7 +538,7 @@ export default function LecturerExams() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder={t("searchForExam")}
-                className="pl-10 bg-white border-gray-300"
+                className="pl-10 bg-card border-gray-300"
                 value={searchTerm}
                 aria-label={t("searchForExam")}
                 onChange={(e) => updateListUrl(e.target.value, 1, true)}
@@ -546,7 +546,7 @@ export default function LecturerExams() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-white">
+          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-card">
           <Table>
             <TableHeader>
               <TableRow className="border-gray-300 bg-gray-50">
@@ -613,7 +613,7 @@ export default function LecturerExams() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="text-[#0066cc] hover:text-[#0066cc] font-medium hover:cursor-pointer"
+                            className="text-brand-link hover:text-brand-link font-medium hover:cursor-pointer"
                             {...iconLabelProps(
                               `${iconLabels.manageParticipants} (${exam._count?.registrations ?? exam.registrations?.length ?? 0})`,
                             )}
@@ -680,7 +680,7 @@ export default function LecturerExams() {
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </Button>
                           </AlertDialogTrigger>
-                          <AlertDialogContent className="bg-white border-gray-300">
+                          <AlertDialogContent className="bg-card border-gray-300">
                             <AlertDialogHeader>
                               <AlertDialogTitle>{t("confirmDeletion")}</AlertDialogTitle>
                               <AlertDialogDescription>
@@ -690,7 +690,7 @@ export default function LecturerExams() {
                               <AlertDialogCancel className="hover:cursor-pointer">
                                 {t("cancel")}</AlertDialogCancel>
                               <AlertDialogAction
-                                className="bg-red-600 hover:bg-red-700 text-white hover:cursor-pointer"
+                                className="bg-red-600 hover:bg-danger-hover text-white hover:cursor-pointer"
                                 onClick={() => handleDeleteExam(exam.id)}
                               >
                                 {t("delete")}</AlertDialogAction>
@@ -727,7 +727,7 @@ export default function LecturerExams() {
                       {!searchTerm && (
                         <Button
                           onClick={() => router.push(createHref)}
-                          className="bg-[#0066cc] hover:bg-[#0052a3] text-white mt-2"
+                          className="bg-brand-action hover:bg-brand-hover text-white mt-2"
                         >
                           <Plus className="h-4 w-4 mr-2" />
                           {t("createATestNow")}</Button>

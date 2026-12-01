@@ -54,7 +54,7 @@ export function MathRenderer({ content, className = "" }: MathRendererProps) {
         parts.push(
           <span
             key={key++}
-            className="text-red-500"
+            className="text-danger-foreground"
             title={t("renderError")}
           >
             {originalText}

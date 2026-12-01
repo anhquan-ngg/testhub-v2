@@ -138,7 +138,7 @@ export function PrintExamDialog({ exam }: { exam: PrintableExam }) {
           <Printer className="h-4 w-4" aria-hidden="true" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-white border-gray-300 sm:max-w-md">
+      <DialogContent className="bg-card border-gray-300 sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("printExamQuestions")}</DialogTitle>
           <DialogDescription>
@@ -163,7 +163,7 @@ export function PrintExamDialog({ exam }: { exam: PrintableExam }) {
                   htmlFor={`variant-count-${count}`}
                   className={`flex flex-col items-center gap-1 rounded-lg border p-3 hover:cursor-pointer transition-colors ${
                     variantCount === count
-                      ? "border-[#0066cc] bg-blue-50 text-[#0066cc]"
+                      ? "border-brand-link bg-blue-50 text-brand-link"
                       : "border-gray-300 hover:bg-gray-50"
                   }`}
                 >
@@ -202,7 +202,7 @@ export function PrintExamDialog({ exam }: { exam: PrintableExam }) {
           <Button
             onClick={handleGenerate}
             disabled={isGenerating}
-            className="bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+            className="bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
           >
             {isGenerating ? (
               <>

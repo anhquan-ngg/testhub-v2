@@ -7,7 +7,9 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import Providers from "@/components/providers/Providers";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { THEME_BOOTSTRAP } from "@/lib/theme";
 
 const inter = Inter({
   variable: "--font-body",
@@ -40,12 +42,17 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
+      </head>
       <body className={`${inter.variable} antialiased`}>
-        <NextIntlClientProvider>
-          <Providers>{children}</Providers>
-          <Toaster position="bottom-right" />
-        </NextIntlClientProvider>
+        <ThemeProvider>
+          <NextIntlClientProvider>
+            <Providers>{children}</Providers>
+            <Toaster position="bottom-right" />
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

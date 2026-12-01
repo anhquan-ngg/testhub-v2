@@ -373,7 +373,7 @@ export default function ExamReportPage() {
             variant="outline"
             size="icon"
             onClick={() => router.back()}
-            className="bg-white border-gray-300 hover:cursor-pointer"
+            className="bg-card border-gray-300 hover:cursor-pointer"
             {...iconLabelProps(iconLabels.back)}
           >
             <ChevronLeft className="h-4 w-4 text-gray-700" aria-hidden="true" />
@@ -390,7 +390,7 @@ export default function ExamReportPage() {
         </div>
         <div className="flex gap-2">
           {!isAdmin && (
-            <Button asChild variant="outline" className="bg-white">
+            <Button asChild variant="outline" className="bg-card">
               <Link href={`/lecturer/exams/${examId}/quality`}>
                 <BarChart3 className="h-4 w-4" aria-hidden="true" />
                 {quality("viewLink")}
@@ -400,7 +400,7 @@ export default function ExamReportPage() {
           <Button
             onClick={handlePrintReport}
             disabled={isPrinting || isLoadingSubmissions || reportError || reportIncomplete || hasUnscoredSubmissions || totalSubmissions === 0}
-            className="flex cursor-pointer items-center gap-1.5 bg-[#0066cc] text-white hover:bg-[#0052a3]"
+            className="flex cursor-pointer items-center gap-1.5 bg-brand-action text-white hover:bg-brand-hover"
           >
             <Printer className="h-4 w-4" />
             {isPrinting ? t("preparing") : t("printReport")}
@@ -437,7 +437,7 @@ export default function ExamReportPage() {
       <AlertDialog open={retryStudent !== null} onOpenChange={(open) => {
         if (!open && !grantingRetry.current) setRetryStudent(null);
       }}>
-        <AlertDialogContent className="bg-white" aria-busy={grantingRetryId !== null}>
+        <AlertDialogContent className="bg-card" aria-busy={grantingRetryId !== null}>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("confirmRetake")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -461,7 +461,7 @@ export default function ExamReportPage() {
         </AlertDialogContent>
       </AlertDialog>
 
-      <Card className="bg-white border-gray-300 shadow-sm overflow-hidden">
+      <Card className="bg-card border-gray-300 shadow-sm overflow-hidden">
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-lg">
@@ -479,11 +479,11 @@ export default function ExamReportPage() {
                 <TableHead>{t("point")}</TableHead>
                 <TableHead>{t("time")}</TableHead>
                 <TableHead>{t("rating")}</TableHead>
-                <TableHead className="text-green-600">
+                <TableHead className="text-green-700">
                   <div className="flex items-center justify-center gap-1">
                     <CheckCircle2 className="h-3 w-3" /> {t("correct")}</div>
                 </TableHead>
-                <TableHead className="text-red-600">
+                <TableHead className="text-danger-foreground">
                   <div className="flex items-center justify-center gap-1">
                     <XCircle className="h-3 w-3" /> {t("incorrect")}
                   </div>
@@ -534,10 +534,10 @@ export default function ExamReportPage() {
                           {getRatingText(hasScore ? sub.rating : null)}
                         </Badge>
                       </TableCell>
-                      <TableCell className="font-semibold text-green-600 text-center">
+                      <TableCell className="font-semibold text-green-700 text-center">
                         {stats?.correct ?? t("notAvailable")}
                       </TableCell>
-                      <TableCell className="font-semibold text-red-600 text-center">
+                      <TableCell className="font-semibold text-danger-foreground text-center">
                         {stats?.incorrect ?? t("notAvailable")}
                       </TableCell>
                       <TableCell className="font-semibold text-gray-500 text-center">
@@ -602,7 +602,7 @@ export default function ExamReportPage() {
                                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                                 </Button>
                               </AlertDialogTrigger>
-                              <AlertDialogContent className="bg-white">
+                              <AlertDialogContent className="bg-card">
                                 <AlertDialogHeader>
                                   <AlertDialogTitle>
                                     {t("confirmDeletion")}</AlertDialogTitle>
@@ -613,7 +613,7 @@ export default function ExamReportPage() {
                                   <AlertDialogCancel className="hover:cursor-pointer">
                                     {t("cancel")}</AlertDialogCancel>
                                   <AlertDialogAction
-                                    className="bg-red-600 text-white hover:bg-red-700 hover:cursor-pointer"
+                                    className="bg-red-600 text-white hover:bg-danger-hover hover:cursor-pointer"
                                     onClick={() =>
                                       void handleDeleteSubmission(sub.id)
                                     }

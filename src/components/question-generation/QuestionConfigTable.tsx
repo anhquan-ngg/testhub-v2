@@ -156,7 +156,7 @@ export function QuestionConfigTable({ rows, disabled, onChange }: Props) {
           type="button"
           variant="outline"
           size="sm"
-          className="cursor-pointer gap-1.5 border-gray-300 bg-white"
+          className="cursor-pointer gap-1.5 border-gray-300 bg-card"
           disabled={disabled || rows.length >= MAX_GENERATION_CONFIGS}
           onClick={() => onChange([...rows, newQuestionConfigRow()])}
         >

@@ -20,13 +20,13 @@ export function QuestionDetailDialog({
   const t = useTranslations("lecturer.questions");
   return (
     <Dialog open={Boolean(question)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] w-[calc(100vw-2rem)] sm:max-w-3xl overflow-y-auto overflow-x-hidden bg-white border-gray-300">
+      <DialogContent className="max-h-[85vh] w-[calc(100vw-2rem)] sm:max-w-3xl overflow-y-auto overflow-x-hidden bg-card border-gray-300">
         <DialogHeader>
           <DialogTitle>{t("questionDetails")}</DialogTitle>
         </DialogHeader>
         {question && (
           <div className="min-w-0 space-y-4">
-            <div className="min-w-0 overflow-hidden rounded-md border border-gray-300 bg-white p-3">
+            <div className="min-w-0 overflow-hidden rounded-md border border-gray-300 bg-card p-3">
               <MathRenderer content={question.question_text} />
             </div>
             <div className="grid gap-3 grid-rows-3">
@@ -56,7 +56,7 @@ export function QuestionDetailDialog({
                   {parseQuestionOptions(question).map((option, index) => (
                     <div
                       key={`${question.id}-${index}`}
-                      className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm"
+                      className="rounded-md border border-gray-300 bg-card px-3 py-2 text-sm"
                     >
                       {option.label ?? optionLabels[index]}. {option.text}
                     </div>

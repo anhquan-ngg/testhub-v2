@@ -60,11 +60,11 @@ export function QuestionImportScreen({ defaultTopicId, defaultChapterId }: Props
         <p className="mt-1 text-sm text-neutral-500">{t("useAFixedTemplateCheckFor")}</p>
       </header>
       {loading ? (
-        <div role="status" className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white p-12 text-sm text-neutral-500">
+        <div role="status" className="flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-card p-12 text-sm text-neutral-500">
           <Loader2 className="h-5 w-5 animate-spin" />{t("loadingTopics")}
         </div>
       ) : failed || !topics.length ? (
-        <div className="space-y-4 rounded-xl border border-neutral-200 bg-white p-6">
+        <div className="space-y-4 rounded-xl border border-neutral-200 bg-card p-6">
           <p role={failed ? "alert" : "status"} className="flex items-center gap-2 text-sm text-neutral-600">
             <AlertCircle className="h-5 w-5 shrink-0 text-amber-600" />
             {failed ? t(failed === "chapters" ? "unableToLoadChapterList" : "unableToLoadTopics") : t("createTopicFirst")}

@@ -143,7 +143,7 @@ export function MathInput({
           }
         } catch (e) {
           parts.push(
-            <span key={key++} className="text-red-500" title={t("renderError")}>
+            <span key={key++} className="text-danger-foreground" title={t("renderError")}>
               {processedValue.substring(
                 match.index,
                 match.index + match.length
@@ -164,7 +164,7 @@ export function MathInput({
 
       return parts.length > 0 ? parts : processedValue;
     } catch (error) {
-      return <div className="text-red-500">{t("renderErrorMessage", { message: String(error) })}</div>;
+      return <div className="text-danger-foreground">{t("renderErrorMessage", { message: String(error) })}</div>;
     }
   };
 
@@ -183,7 +183,7 @@ export function MathInput({
           variant="outline"
           size="sm"
           onClick={() => setShowSymbols(!showSymbols)}
-          className="text-white border-none bg-[#0066cc] hover:bg-[#0052a3] whitespace-nowrap h-10 px-3"
+          className="text-white border-none bg-brand-action hover:bg-brand-hover whitespace-nowrap h-10 px-3"
         >
           {t("symbol")}</Button>
       </div>
@@ -207,7 +207,7 @@ export function MathInput({
       )}
 
       {value && (
-        <div className="p-4 bg-white rounded border border-gray-300 shadow-sm">
+        <div className="p-4 bg-card rounded border border-gray-300 shadow-sm">
           <div className="text-xs font-medium text-gray-700 mb-2">{t("preview")}</div>
           <div className="text-base leading-relaxed">{renderPreview()}</div>
         </div>

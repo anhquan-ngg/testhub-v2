@@ -31,9 +31,9 @@ export function PlanCoverage({
   return (
     <details className="group min-w-0 rounded-xl border border-border bg-card text-sm shadow-sm">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-4 py-2 font-semibold text-foreground hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-        <ClipboardCheck className="size-4 shrink-0 text-accent-700" aria-hidden="true" />
+        <ClipboardCheck className="size-4 shrink-0 text-brand-700" aria-hidden="true" />
         <span className="min-w-0 flex-1">{t("coverage")}</span>
-        <ChevronDown className="size-4 shrink-0 text-accent-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
+        <ChevronDown className="size-4 shrink-0 text-brand-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
       <ul className="space-y-2 border-t border-border p-3 sm:p-4" role="list">
         {plan.items.map((cell) => {

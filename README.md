@@ -6,6 +6,12 @@ TestHub is the web interface for an online examination system, with separate exp
 
 The interface supports Vietnamese (`vi`, the default) and English (`en`). Routes always include a locale prefix, such as `/vi/login` or `/en/lecturer`. English interface labels do **not** imply English AI output: question-generation prompts currently request Vietnamese questions.
 
+## Color theme
+
+The root theme provider uses `next-themes`. A first visit defaults to Light even when the OS prefers dark. The Headbar, public home, and sign-in/sign-up controls offer Light, Dark, and System. Explicit choices persist under `testhub-theme`; only System follows live OS changes. `useTheme()` exposes the saved `theme` preference and `resolvedTheme` (`light` or `dark`). Both may be unavailable during server rendering; use CSS variants for visuals rather than branching on them in server-visible markup.
+
+Use semantic Tailwind utilities such as `bg-background`, `bg-card`, `bg-popover`, `text-foreground`, `text-muted-foreground`, `border-border`, and `ring-ring`. Define light and dark values in `src/app/globals.css` and expose new tokens through `@theme inline`. Existing utility-based views share a compatibility palette. Pair solid colors with explicit on-color text, and use CSS variables for chart axes, grids, tooltips and series. The theme affects the web UI, not server-generated PDF or Word documents.
+
 ## Key Features
 
 | Role | Main responsibilities |

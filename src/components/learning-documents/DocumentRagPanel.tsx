@@ -56,21 +56,21 @@ export function DocumentRagPanel({
     <section aria-labelledby={`rag-title-${version.id}`} className="space-y-5 rounded-xl border border-blue-100 bg-blue-50/30 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-2 text-gray-900">
-          <Database className="size-5 shrink-0 text-[#0066cc]" aria-hidden="true" />
+          <Database className="size-5 shrink-0 text-brand-link" aria-hidden="true" />
           <h3 id={`rag-title-${version.id}`} className="text-sm font-semibold">{t("rag.title")}</h3>
         </div>
-        <Badge variant="outline" className="border-blue-200 bg-white text-[#0066cc]">{t("workspace.selectedVersionOnly")}</Badge>
+        <Badge variant="outline" className="border-blue-200 bg-card text-brand-link">{t("workspace.selectedVersionOnly")}</Badge>
       </div>
       <p className="flex items-start gap-2 text-xs leading-6 text-gray-600">
-        <Info className="mt-1 size-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
+        <Info className="mt-1 size-4 shrink-0 text-brand-link" aria-hidden="true" />
         {t("rag.disclosure")}
       </p>
       <div className="grid min-w-0 gap-5 lg:grid-cols-2">
-        <div className="min-w-0 space-y-3 rounded-xl border border-gray-200 bg-white p-4">
+        <div className="min-w-0 space-y-3 rounded-xl border border-gray-200 bg-card p-4">
           <h4 className="text-sm font-medium text-gray-800">{t("workspace.indexTitle")}</h4>
           <p className="text-xs leading-5 text-gray-500">{t("workspace.indexHint")}</p>
           <Button
-            className="h-auto min-h-9 max-w-full whitespace-normal border-blue-200 text-[#0066cc] hover:bg-blue-50"
+            className="h-auto min-h-9 max-w-full whitespace-normal border-blue-200 text-brand-link hover:bg-blue-50"
             variant="outline"
             disabled={disabled || busy || pending}
             onClick={() => { void run(() => api.index(documentId, version.id)); }}
@@ -84,12 +84,12 @@ export function DocumentRagPanel({
                 <span className="tabular-nums">{index.completed_chunks}/{index.chunk_count}</span>
               </div>
               <progress
-                className="h-1.5 w-full overflow-hidden rounded-full accent-[#0066cc] [&::-moz-progress-bar]:bg-[#0066cc] [&::-webkit-progress-bar]:bg-gray-100 [&::-webkit-progress-value]:bg-[#0066cc]"
+                className="h-1.5 w-full overflow-hidden rounded-full accent-brand-action [&::-moz-progress-bar]:bg-brand-action [&::-webkit-progress-bar]:bg-gray-100 [&::-webkit-progress-value]:bg-brand-action"
                 aria-label={t(`rag.status.${index.status}`)}
                 max={Math.max(1, index.chunk_count)}
                 value={index.completed_chunks}
               />
-              {index.error_code && <p role="alert" className="break-words text-red-600">{index.error_code === "RAG_EMBEDDING_QUOTA_EXHAUSTED" ? t("embeddingQuotaExhausted") : t("errorCode", { code: index.error_code })}</p>}
+              {index.error_code && <p role="alert" className="break-words text-danger-foreground">{index.error_code === "RAG_EMBEDDING_QUOTA_EXHAUSTED" ? t("embeddingQuotaExhausted") : t("errorCode", { code: index.error_code })}</p>}
               {index.status === "FAILED" && (
                 <Button
                   className="h-auto min-h-9 max-w-full whitespace-normal"
@@ -105,7 +105,7 @@ export function DocumentRagPanel({
           ))}
         </div>
         <form
-          className="min-w-0 space-y-3 rounded-xl border border-gray-200 bg-white p-4"
+          className="min-w-0 space-y-3 rounded-xl border border-gray-200 bg-card p-4"
           onSubmit={(event) => {
             event.preventDefault();
             if (!query.trim() || new TextEncoder().encode(query.trim()).length > 1800) {
@@ -124,7 +124,7 @@ export function DocumentRagPanel({
           <Label className="text-sm font-medium text-gray-800" htmlFor={`retrieval-${version.id}`}>{t("rag.query")}</Label>
           <p id={`retrieval-hint-${version.id}`} className="text-xs leading-5 text-gray-500">{t("workspace.queryHint")}</p>
           <Input
-            className="border-gray-200 bg-white"
+            className="border-gray-200 bg-card"
             id={`retrieval-${version.id}`}
             aria-describedby={`retrieval-hint-${version.id}`}
             placeholder={t("workspace.queryPlaceholder")}
@@ -134,7 +134,7 @@ export function DocumentRagPanel({
             onChange={(event) => { setQuery(event.target.value); setResult(null); }}
           />
           <Button
-            className="h-auto min-h-9 max-w-full whitespace-normal bg-[#0066cc] hover:bg-[#0052a3]"
+            className="h-auto min-h-9 max-w-full whitespace-normal bg-brand-action hover:bg-brand-hover"
             type="submit"
             disabled={busy || disabled || !indexes.some((index) => index.status === "READY") || !query.trim()}
           >
@@ -148,9 +148,9 @@ export function DocumentRagPanel({
           <p role="status" className="rounded-lg border border-amber-100 bg-amber-50 p-3 text-xs leading-6 text-amber-800">{t("rag.unassessed")}</p>
           {result.chunks.length === 0 && <p className="py-3 text-sm text-gray-500">{t("workspace.noResults")}</p>}
           {result.chunks.map((chunk) => (
-            <article key={chunk.chunk_id} className="space-y-3 rounded-xl border border-gray-200 bg-white p-4">
+            <article key={chunk.chunk_id} className="space-y-3 rounded-xl border border-gray-200 bg-card p-4">
               <h4 className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-gray-600">
-                <span className="text-[#0066cc]">{t(`kind.${chunk.kind}`, { position: chunk.position })}</span>
+                <span className="text-brand-link">{t(`kind.${chunk.kind}`, { position: chunk.position })}</span>
                 <span>{t("rag.similarity", { score: chunk.similarity.toFixed(3) })}</span>
               </h4>
               <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-7 text-gray-700 [overflow-wrap:anywhere]">{chunk.text}</pre>

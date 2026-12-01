@@ -129,7 +129,7 @@ export default function ExamsPage() {
         <p className="mt-1 text-sm text-neutral-500">{t("seeAListOfAllTests")}</p>
       </div>
 
-      <Card className="border-gray-300 bg-white shadow-sm">
+      <Card className="border-gray-300 bg-card shadow-sm">
         <CardHeader>
           <CardTitle className="text-lg font-semibold text-neutral-900">
             {t("listOfAllExams")}
@@ -141,7 +141,7 @@ export default function ExamsPage() {
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <Input
                 placeholder={t("searchForExam")}
-                className="border-gray-300 bg-white pl-10"
+                className="border-gray-300 bg-card pl-10"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -149,7 +149,7 @@ export default function ExamsPage() {
           </div>
 
           {isLoading && <div className="flex justify-center py-4"><Spinner /></div>}
-          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-white">
+          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-card">
           <Table>
             <TableHeader>
               <TableRow className="border-gray-300 bg-gray-50">
@@ -205,13 +205,13 @@ export default function ExamsPage() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="text-[#0066cc] hover:text-[#0066cc]"
+                          className="text-brand-link hover:text-brand-link"
                         >
                           <Users className="h-4 w-4 mr-2" />
                           {exam.students || 0}
                         </Button>
                       </DialogTrigger>
-                      <DialogContent className="bg-white border-gray-300">
+                      <DialogContent className="bg-card border-gray-300">
                         <DialogHeader>
                           <DialogTitle>Danh sách sinh viên</DialogTitle>
                           <DialogDescription>
@@ -280,7 +280,7 @@ export default function ExamsPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 disabled={currentPage === 1}
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -294,7 +294,7 @@ export default function ExamsPage() {
                 onClick={() =>
                   setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                 }
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 disabled={currentPage === totalPages}
               >
                 {t("next")}

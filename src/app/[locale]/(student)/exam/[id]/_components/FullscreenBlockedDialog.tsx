@@ -38,7 +38,7 @@ export function FullscreenBlockedDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <AlertCircle
-              className={`h-5 w-5 ${hasExitedFullscreen ? "text-red-600" : "text-[#0066cc]"}`}
+              className={`h-5 w-5 ${hasExitedFullscreen ? "text-danger-foreground" : "text-brand-link"}`}
             />
             {hasExitedFullscreen
               ? t("fullscreenExitedTitle")
@@ -56,7 +56,7 @@ export function FullscreenBlockedDialog({
         </p>
         <DialogFooter>
           <Button
-            className="bg-[#0066cc] text-white hover:bg-[#0052a3]"
+            className="bg-brand-action text-white hover:bg-brand-hover"
             onClick={onResume}
           >
             <Maximize className="mr-2 h-4 w-4" />

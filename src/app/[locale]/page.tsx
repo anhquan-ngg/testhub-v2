@@ -20,12 +20,13 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 
 function BrandLogo() {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label="Testhub">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b63ce] text-sm font-black text-white shadow-sm shadow-blue-600/25">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-landing-action text-sm font-black text-white shadow-sm shadow-blue-600/25">
         T
       </span>
       <span className="text-lg font-extrabold tracking-normal text-slate-950">
@@ -46,7 +47,7 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="text-sm font-bold uppercase tracking-normal text-[#0b63ce]">
+      <p className="text-sm font-bold uppercase tracking-normal text-landing-link">
         {eyebrow}
       </p>
       <h2 className="mt-4 text-3xl font-black leading-tight tracking-normal text-slate-950 md:text-5xl">
@@ -66,7 +67,7 @@ function Header() {
     { label: t("nav.about"), href: "#about" },
   ];
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-card/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo />
 
@@ -75,7 +76,7 @@ function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-slate-600 transition hover:text-[#0b63ce]"
+              className="text-sm font-semibold text-slate-600 transition hover:text-landing-link"
             >
               {item.label}
             </a>
@@ -84,16 +85,17 @@ function Header() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <LanguageSwitcher />
+          <ThemeSwitcher />
           <Button
             asChild
             variant="ghost"
-            className="rounded-xl px-5 font-bold text-slate-700 hover:bg-blue-50 hover:text-[#0b63ce]"
+            className="rounded-xl px-5 font-bold text-slate-700 hover:bg-blue-50 hover:text-landing-link"
           >
             <Link href="/login">{t("nav.login")}</Link>
           </Button>
           <Button
             asChild
-            className="rounded-xl bg-[#0b63ce] px-5 font-bold text-white shadow-sm shadow-blue-600/20 hover:bg-[#0858bb]"
+            className="rounded-xl bg-landing-action px-5 font-bold text-white shadow-sm shadow-blue-600/20 hover:bg-landing-hover"
           >
             <Link href="/signup">{t("nav.signup")}</Link>
           </Button>
@@ -101,17 +103,18 @@ function Header() {
 
         <div className="flex items-center gap-2 lg:hidden">
           <LanguageSwitcher />
+          <ThemeSwitcher />
           <details className="group relative">
-            <summary aria-label={t("nav.menu")} className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm [&::-webkit-details-marker]:hidden">
+            <summary aria-label={t("nav.menu")} className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-card text-slate-700 shadow-sm [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5" />
             </summary>
-            <div className="absolute right-0 mt-3 w-72 rounded-2xl border border-slate-200 bg-white p-3 shadow-md">
+            <div className="absolute right-0 mt-3 w-72 rounded-2xl border border-slate-200 bg-card p-3 shadow-md">
               <nav className="grid gap-1">
                 {navItems.map((item) => (
                   <a
                     key={item.href}
                     href={item.href}
-                    className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#0b63ce]"
+                    className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-landing-link"
                   >
                     {item.label}
                   </a>
@@ -127,7 +130,7 @@ function Header() {
                 </Button>
                 <Button
                   asChild
-                  className="rounded-xl bg-[#0b63ce] font-bold text-white hover:bg-[#0858bb]"
+                  className="rounded-xl bg-landing-action font-bold text-white hover:bg-landing-hover"
                 >
                   <Link href="/signup">{t("nav.signup")}</Link>
                 </Button>
@@ -145,15 +148,15 @@ function DashboardMockup() {
   return (
     <div className="relative">
       <div className="absolute -inset-6 rounded-[32px] bg-[radial-gradient(circle_at_50%_35%,rgba(11,99,206,0.26),transparent_62%)] blur-2xl" />
-      <div className="relative rounded-2xl bg-gradient-to-br from-white via-white to-blue-50 p-px shadow-md shadow-blue-900/10">
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="relative rounded-2xl bg-gradient-to-br from-card via-card to-blue-50 p-px shadow-md shadow-blue-900/10">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-card">
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/80 px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 rounded-full bg-rose-400" />
               <span className="h-3 w-3 rounded-full bg-amber-400" />
               <span className="h-3 w-3 rounded-full bg-emerald-400" />
             </div>
-            <div className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-500">
+            <div className="rounded-full border border-slate-200 bg-card px-3 py-1 text-xs font-bold text-slate-500">
               {t("mockup.preview")}
             </div>
           </div>
@@ -161,12 +164,12 @@ function DashboardMockup() {
           <div className="grid gap-0 lg:grid-cols-[230px_1fr]">
             <aside className="hidden border-r border-slate-200 bg-slate-50/60 p-4 lg:block">
               <div className="mb-5 flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 p-3">
-                <ShieldCheck className="h-5 w-5 text-[#0b63ce]" />
+                <ShieldCheck className="h-5 w-5 text-landing-link" />
                 <div>
                   <p className="text-xs font-black text-slate-950">
                     {t("mockup.room")}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-700">
                     {t("mockup.monitored")}
                   </p>
                 </div>
@@ -181,8 +184,8 @@ function DashboardMockup() {
                   key={item}
                   className={`mb-2 rounded-xl px-3 py-2 text-sm font-semibold ${
                     index === 0
-                      ? "bg-[#0b63ce] text-white"
-                      : "text-slate-600 hover:bg-white"
+                      ? "bg-landing-action text-white"
+                      : "text-slate-600 hover:bg-card"
                   }`}
                 >
                   {item}
@@ -193,7 +196,7 @@ function DashboardMockup() {
             <div className="p-4 sm:p-6">
               <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="text-xs font-bold uppercase text-[#0b63ce]">
+                  <p className="text-xs font-bold uppercase text-landing-link">
                     {t("mockup.ongoing")}
                   </p>
                   <h3 className="mt-1 text-xl font-black text-slate-950">
@@ -212,7 +215,7 @@ function DashboardMockup() {
                     label: t("mockup.online"),
                     value: "48",
                     icon: Timer,
-                    accent: "border-blue-100 bg-blue-50 text-[#0b63ce]",
+                    accent: "border-blue-100 bg-blue-50 text-landing-link",
                   },
                   {
                     label: t("mockup.submitted"),
@@ -229,7 +232,7 @@ function DashboardMockup() {
                 ].map(({ label, value, icon: Icon, accent }) => (
                   <div
                     key={label}
-                    className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+                    className="min-w-0 rounded-xl border border-slate-200 bg-card p-3 shadow-sm"
                   >
                     <dt className="flex flex-col items-start gap-3">
                       <span className={`flex h-8 w-8 items-center justify-center rounded-lg border ${accent}`}>
@@ -247,12 +250,12 @@ function DashboardMockup() {
               </dl>
 
               <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
                   <div className="mb-4 flex items-center justify-between">
                     <p className="text-sm font-black text-slate-950">
                       {t("mockup.status")}
                     </p>
-                    <BarChart3 className="h-4 w-4 text-[#0b63ce]" />
+                    <BarChart3 className="h-4 w-4 text-landing-link" />
                   </div>
                   <div className="space-y-4">
                     {[
@@ -276,7 +279,7 @@ function DashboardMockup() {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="rounded-xl border border-slate-200 bg-card p-4 shadow-sm">
                   <div className="mb-4 flex items-center justify-between">
                     <p className="text-sm font-black text-slate-950">
                       {t("mockup.newAlerts")}
@@ -318,7 +321,7 @@ function FeatureVisual({ type }: { type: "library" | "schedule" | "security" | "
         {[52, 78, 44, 92, 68, 84, 58].map((height, index) => (
           <span
             key={index}
-            className="flex-1 rounded-t-xl bg-gradient-to-t from-[#0b63ce] to-sky-300"
+            className="flex-1 rounded-t-xl bg-gradient-to-t from-landing-action to-sky-300"
             style={{ height: `${height}%` }}
           />
         ))}
@@ -333,7 +336,7 @@ function FeatureVisual({ type }: { type: "library" | "schedule" | "security" | "
     return (
       <div className="mt-8 flex flex-wrap gap-3">
         {labels.map((label) => (
-          <span key={label} className="rounded-xl border border-blue-100 bg-white/75 px-4 py-3 text-sm font-bold text-slate-700">
+          <span key={label} className="rounded-xl border border-blue-100 bg-card/75 px-4 py-3 text-sm font-bold text-slate-700">
             {label}
           </span>
         ))}
@@ -348,9 +351,9 @@ function FeatureVisual({ type }: { type: "library" | "schedule" | "security" | "
           (item) => (
             <div
               key={item}
-              className="rounded-xl border border-blue-100 bg-white/75 p-3 text-center text-xs font-bold text-slate-600"
+              className="rounded-xl border border-blue-100 bg-card/75 p-3 text-center text-xs font-bold text-slate-600"
             >
-              <LockKeyhole className="mx-auto mb-2 h-4 w-4 text-[#0b63ce]" />
+              <LockKeyhole className="mx-auto mb-2 h-4 w-4 text-landing-link" />
               {item}
             </div>
           ),
@@ -369,10 +372,10 @@ function FeatureVisual({ type }: { type: "library" | "schedule" | "security" | "
         ].map((item) => (
           <div
             key={item}
-            className="flex items-center justify-between rounded-xl border border-blue-100 bg-white/75 px-4 py-3"
+            className="flex items-center justify-between rounded-xl border border-blue-100 bg-card/75 px-4 py-3"
           >
             <span className="text-sm font-bold text-slate-700">{item}</span>
-            <Timer className="h-4 w-4 text-[#0b63ce]" />
+            <Timer className="h-4 w-4 text-landing-link" />
           </div>
         ))}
       </div>
@@ -389,7 +392,7 @@ function FeatureVisual({ type }: { type: "library" | "schedule" | "security" | "
       ].map((item) => (
         <div
           key={item}
-          className="rounded-xl border border-blue-100 bg-white/75 px-4 py-3 text-sm font-bold text-slate-700"
+          className="rounded-xl border border-blue-100 bg-card/75 px-4 py-3 text-sm font-bold text-slate-700"
         >
           {item}
         </div>
@@ -483,22 +486,22 @@ export default function Home() {
     },
   ];
   return (
-    <main className="min-h-screen bg-[#bdd9ea] text-slate-950">
+    <main className="min-h-screen bg-landing-bg text-slate-950">
       <Header />
 
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(189,217,234,0.7)_46%,rgba(189,217,234,1))]" />
+        <div className="absolute inset-0 bg-linear-to-b from-card/80 via-landing-bg/70 to-landing-bg" />
         <div className="absolute left-1/2 top-16 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-400/20 blur-3xl" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-20 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:px-8 lg:pb-28 lg:pt-28">
           <div>
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white/80 px-4 py-2 text-sm font-bold text-[#0b63ce] shadow-sm">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-card/80 px-4 py-2 text-sm font-bold text-landing-link shadow-sm">
               <Sparkles className="h-4 w-4" />
               {t("hero.eyebrow")}
             </div>
 
             <h1 className="max-w-4xl text-5xl font-black leading-[1.12] tracking-normal text-slate-950 md:text-7xl md:leading-[1.08]">
               {t("hero.title")}
-              <span className="block pb-2 bg-gradient-to-r from-[#0b63ce] to-[#04a3d8] bg-clip-text text-transparent">
+              <span className="block pb-2 bg-gradient-to-r from-landing-action to-landing-highlight bg-clip-text text-transparent">
                 {t("hero.highlight")}
               </span>
             </h1>
@@ -510,7 +513,7 @@ export default function Home() {
               <Button
                 asChild
                 size="lg"
-                className="h-12 rounded-xl bg-[#0b63ce] px-6 font-bold text-white shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-[#0858bb]"
+                className="h-12 rounded-xl bg-landing-action px-6 font-bold text-white shadow-md shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-landing-hover"
               >
                 <Link href="/signup">
                   {t("hero.start")} <ArrowRight className="h-4 w-4" />
@@ -520,7 +523,7 @@ export default function Home() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-12 rounded-xl border-slate-200 bg-white/85 px-6 font-bold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-[#0b63ce]"
+                className="h-12 rounded-xl border-slate-200 bg-card/85 px-6 font-bold text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-landing-link"
               >
                 <a href="#features">
                   <BookOpen className="h-4 w-4" /> {t("hero.explore")}
@@ -532,7 +535,7 @@ export default function Home() {
               {highlights.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-slate-200 bg-white/70 p-4 shadow-sm backdrop-blur"
+                  className="rounded-2xl border border-slate-200 bg-card/70 p-4 shadow-sm backdrop-blur"
                 >
                   <p className="text-2xl font-black text-slate-950">
                     {stat.value}
@@ -560,8 +563,8 @@ export default function Home() {
           {roles.map((role) => {
             const Icon = role.icon;
             return (
-              <article key={role.title} className="rounded-2xl border border-slate-200 bg-white/75 p-6 shadow-sm">
-                <Icon className="h-7 w-7 text-[#0b63ce]" />
+              <article key={role.title} className="rounded-2xl border border-slate-200 bg-card/75 p-6 shadow-sm">
+                <Icon className="h-7 w-7 text-landing-link" />
                 <h3 className="mt-5 text-xl font-black text-slate-950">{role.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{role.description}</p>
               </article>
@@ -589,8 +592,8 @@ export default function Home() {
                 key={feature.title}
                 className={`group rounded-2xl border border-slate-200 bg-gradient-to-br ${feature.accent} p-px shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md ${feature.className}`}
               >
-                <div className="h-full rounded-2xl bg-white/82 p-6 backdrop-blur">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0b63ce] text-white shadow-sm shadow-blue-600/20">
+                <div className="h-full rounded-2xl bg-card/82 p-6 backdrop-blur">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-landing-action text-white shadow-sm shadow-blue-600/20">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-6 text-2xl font-black tracking-normal text-slate-950">
@@ -621,13 +624,13 @@ export default function Home() {
             return (
               <article
                 key={step.title}
-                className="relative rounded-2xl border border-slate-200 bg-white/78 p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"
+                className="relative rounded-2xl border border-slate-200 bg-card/78 p-6 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-black text-[#0b63ce]">
+                  <span className="text-sm font-black text-landing-link">
                     0{index + 1}
                   </span>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#0b63ce]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-landing-link">
                     <Icon className="h-5 w-5" />
                   </div>
                 </div>
@@ -647,23 +650,23 @@ export default function Home() {
         id="get-started"
         className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8"
       >
-        <div className="rounded-2xl border border-blue-200 bg-[#0b63ce] p-8 text-white shadow-md shadow-blue-900/10 md:p-12">
+        <div className="rounded-2xl border border-blue-200 bg-landing-action p-8 text-white shadow-md shadow-blue-900/10 md:p-12">
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <p className="text-sm font-bold uppercase text-blue-100">
+              <p className="text-sm font-bold uppercase text-on-brand-muted">
                 {t("cta.eyebrow")}
               </p>
               <h2 className="mt-3 text-3xl font-black tracking-normal md:text-4xl">
                 {t("cta.title")}
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-blue-100">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-on-brand-muted">
                 {t("cta.description")}
               </p>
             </div>
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-xl bg-white px-6 font-black text-[#0b63ce] hover:bg-blue-50"
+              className="h-12 rounded-xl bg-card px-6 font-black text-landing-link hover:bg-blue-50"
             >
               <Link href="/signup">
                 {t("nav.signup")} <ArrowRight className="h-4 w-4" />
@@ -673,7 +676,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer id="about" className="mt-16 scroll-mt-24 border-t border-slate-200 bg-white/86">
+      <footer id="about" className="mt-16 scroll-mt-24 border-t border-slate-200 bg-card/86">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
           <div>
             <BrandLogo />
@@ -688,7 +691,7 @@ export default function Home() {
                 { label: t("nav.roles"), href: "#roles" },
               ].map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-sm font-medium text-slate-600 hover:text-[#0b63ce]">{link.label}</a>
+                  <a href={link.href} className="text-sm font-medium text-slate-600 hover:text-landing-link">{link.label}</a>
                 </li>
               ))}
             </ul>
@@ -696,8 +699,8 @@ export default function Home() {
           <div>
             <h3 className="font-black text-slate-950">{t("footer.access")}</h3>
             <ul className="mt-5 space-y-3">
-              <li><Link href="/login" className="text-sm font-medium text-slate-600 hover:text-[#0b63ce]">{t("nav.login")}</Link></li>
-              <li><Link href="/signup" className="text-sm font-medium text-slate-600 hover:text-[#0b63ce]">{t("nav.signup")}</Link></li>
+              <li><Link href="/login" className="text-sm font-medium text-slate-600 hover:text-landing-link">{t("nav.login")}</Link></li>
+              <li><Link href="/signup" className="text-sm font-medium text-slate-600 hover:text-landing-link">{t("nav.signup")}</Link></li>
             </ul>
             <p className="mt-5 text-sm leading-6 text-slate-600">{t("footer.roleNote")}</p>
           </div>

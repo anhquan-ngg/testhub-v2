@@ -145,7 +145,7 @@ export default function AdminResultDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="p-8 text-center bg-white rounded-lg border border-gray-300">
+      <div className="p-8 text-center bg-card rounded-lg border border-gray-300">
         <p className="text-gray-600">{t("loading")}</p>
       </div>
     );
@@ -153,8 +153,8 @@ export default function AdminResultDetailPage() {
 
   if (error || !submission) {
     return (
-      <div className="p-8 text-center bg-white rounded-lg border border-gray-300">
-        <p className="text-red-600 text-lg">{t("thisSubmissionWasNotFound")}</p>
+      <div className="p-8 text-center bg-card rounded-lg border border-gray-300">
+        <p className="text-danger-foreground text-lg">{t("thisSubmissionWasNotFound")}</p>
         <Button onClick={() => router.back()} className="mt-4">
           {t("comeBack")}</Button>
       </div>
@@ -179,14 +179,14 @@ export default function AdminResultDetailPage() {
         <Button
           onClick={() => router.back()}
           variant="outline"
-          className="flex items-center gap-2 bg-white border-gray-300 hover:cursor-pointer"
+          className="flex items-center gap-2 bg-card border-gray-300 hover:cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {t("returnToReport")}</Button>
         <Button
           onClick={handlePrint}
           disabled={isPrinting}
-          className=" flex items-center gap-2 bg-[#0066cc] hover:bg-[#0052a3] text-white border-none hover:cursor-pointer"
+          className=" flex items-center gap-2 bg-brand-action hover:bg-brand-hover text-white border-none hover:cursor-pointer"
         >
           <Printer className="w-4 h-4" />
           {isPrinting ? t("preparingPrint") : t("printDetailedResults")}
@@ -194,8 +194,8 @@ export default function AdminResultDetailPage() {
       </div>
 
       {/* Student & Exam Info Header */}
-      <Card className="overflow-hidden border-gray-300 bg-white shadow-sm">
-        <div className="bg-[#0066cc] p-6 text-white">
+      <Card className="overflow-hidden border-gray-300 bg-card shadow-sm">
+        <div className="bg-brand-action p-6 text-white">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
@@ -206,7 +206,7 @@ export default function AdminResultDetailPage() {
                   <h2 className="text-2xl font-bold">
                     {submission.student?.full_name}
                   </h2>
-                  <div className="flex items-center gap-2 text-blue-100 text-sm">
+                  <div className="flex items-center gap-2 text-on-brand-muted text-sm">
                     <Mail className="w-3.5 h-3.5" />
                     {submission.student?.email}
                   </div>
@@ -215,7 +215,7 @@ export default function AdminResultDetailPage() {
 
               <div className="flex flex-wrap gap-4 pt-2">
                 <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
-                  <FileText className="w-4 h-4 text-blue-200" />
+                  <FileText className="w-4 h-4 text-on-brand-muted" />
                   <span className="text-sm">
                     {t("exam")}{" "}
                     <span className="font-semibold text-white">
@@ -224,7 +224,7 @@ export default function AdminResultDetailPage() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
-                  <GraduationCap className="w-4 h-4 text-blue-200" />
+                  <GraduationCap className="w-4 h-4 text-on-brand-muted" />
                   <span className="text-sm">
                     {t("rating")}{" "}
                     <Badge
@@ -239,7 +239,7 @@ export default function AdminResultDetailPage() {
             </div>
 
             <div className="bg-white/10 p-6 rounded-2xl border border-white/20 text-center min-w-[140px]">
-              <div className="text-blue-200 text-sm font-medium mb-1 uppercase tracking-wider">
+              <div className="text-on-brand-muted text-sm font-medium mb-1 uppercase tracking-wider">
                 {t("totalScore")}</div>
               <div className="text-5xl font-black">
                 {submission.total_score !== null
@@ -292,7 +292,7 @@ export default function AdminResultDetailPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-neutral-900">
-            <CheckCircle className="w-5 h-5 text-[#0066cc]" />
+            <CheckCircle className="w-5 h-5 text-brand-link" />
             {t("detailedAnswer")}</h2>
         </div>
 
@@ -338,7 +338,7 @@ export default function AdminResultDetailPage() {
                       </Badge>
                     )}
                   </div>
-                  <div className="bg-white px-3 py-1 rounded-full border border-gray-300 shadow-sm">
+                  <div className="bg-card px-3 py-1 rounded-full border border-gray-300 shadow-sm">
                     <span className="text-sm font-bold text-gray-700">
                       {(
                         calculateScorePerQuestion(submission) * sq.score
@@ -351,7 +351,7 @@ export default function AdminResultDetailPage() {
                 </div>
                 {sq.question.image_url && (
                   <div className="mb-6 flex justify-center w-full">
-                    <div className="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm max-w-fit flex justify-center">
+                    <div className="bg-card rounded-2xl border border-gray-100 p-3 shadow-sm max-w-fit flex justify-center">
                       <img
                         src={
                           resolvedImages[sq.question.id] ||
@@ -394,7 +394,7 @@ export default function AdminResultDetailPage() {
                       const isCorrect = option.isCorrect === true;
 
                       let borderClass = "border-gray-200";
-                      let bgClass = "bg-white";
+                      let bgClass = "bg-card";
                       let textColor = "text-gray-700";
                       let checkIcon = null;
 

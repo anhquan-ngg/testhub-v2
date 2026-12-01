@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================
    TESTHUB design tokens
@@ -39,6 +40,7 @@
 }
 
 :root {
+  color-scheme: light;
   --radius: 0.6rem;
 
   /* Semantic tokens consumed by shadcn/ui primitives (Button,
@@ -59,12 +61,242 @@
   --accent: var(--color-accent-100);
   --accent-foreground: var(--color-accent-800);
   --destructive: #dc2626;
+  --danger-foreground: #b91c1c;
   --border: var(--color-neutral-200);
   --input: var(--color-neutral-200);
   --ring: var(--color-accent-500);
+  --brand-action: #0066cc;
+  --brand-hover: #0052a3;
+  --brand-link: #0066cc;
+  --landing-action: #0b63ce;
+  --landing-hover: #0858bb;
+  --landing-link: #0b63ce;
+  --landing-bg: #bdd9ea;
+  --landing-highlight: #04a3d8;
+  --auth-start: #a8c5e6;
+  --auth-end: #d4e4f7;
+  --chart-series-a: #8b5cf6;
+  --chart-series-b: #0ea5e9;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #131c2a;
+  --card: #1a2636;
+  --popover: #202d40;
+  --foreground: #eef3fb;
+  --card-foreground: var(--foreground);
+  --popover-foreground: var(--foreground);
+  --secondary: #263449;
+  --secondary-foreground: var(--foreground);
+  --muted: #263449;
+  --muted-foreground: #a6b5c9;
+  --accent: #233a53;
+  --accent-foreground: #c7e2ff;
+  --border: #37485e;
+  --input: #42546e;
+  --ring: #8bbcff;
+  --primary: #416c99;
+  --brand-600: #9ec5eb;
+  --brand-700: #acd1f6;
+  --brand-800: #c7e2ff;
+  --brand-900: #e0efff;
+  --destructive: #ad303c;
+  --danger-foreground: #ffadb4;
+  --brand-action: #225eaa;
+  --brand-hover: #2b6aba;
+  --brand-link: #9ccbff;
+  --landing-action: #225eaa;
+  --landing-hover: #2b6aba;
+  --landing-link: #9ccbff;
+  --landing-bg: #131f30;
+  --landing-highlight: #6bcee9;
+  --auth-start: #253d58;
+  --auth-end: #131f30;
+  --chart-series-a: #b99aff;
+  --chart-series-b: #61c9f0;
+
+  /* Compatibility palette for existing utility-based views. Keep tinted
+     surfaces subdued and use dedicated on-color ink for solid fills. */
+  --color-accent-100: #233a53;
+  --color-accent-200: #33516d;
+  --color-accent-300: #456786;
+  --color-accent-400: #658db1;
+  --color-accent-500: #8bbcff;
+  --color-neutral-50: #202d40;
+  --color-neutral-100: #131c2a;
+  --color-neutral-200: #37485e;
+  --color-neutral-300: #52647a;
+  --color-neutral-400: #a0b0c6;
+  --color-neutral-500: #a6b5c9;
+  --color-neutral-600: #b3c1d4;
+  --color-neutral-700: #c7d3e2;
+  --color-neutral-800: #dde6f3;
+  --color-neutral-900: #eef3fb;
+  --color-gray-50: #202d40;
+  --color-gray-100: #263449;
+  --color-gray-200: #37485e;
+  --color-gray-300: #52647a;
+  --color-gray-400: #a0b0c6;
+  --color-gray-500: #a6b5c9;
+  --color-gray-600: #b3c1d4;
+  --color-gray-700: #c7d3e2;
+  --color-gray-800: #dde6f3;
+  --color-gray-900: #eef3fb;
+  --color-gray-950: #f5f8fc;
+  --color-slate-50: #202d40;
+  --color-slate-100: #263449;
+  --color-slate-200: #37485e;
+  --color-slate-300: #52647a;
+  --color-slate-400: #a0b0c6;
+  --color-slate-500: #a6b5c9;
+  --color-slate-600: #b3c1d4;
+  --color-slate-700: #c7d3e2;
+  --color-slate-800: #dde6f3;
+  --color-slate-900: #eef3fb;
+  --color-slate-950: #f5f8fc;
+  --color-amber-50: hsl(39 20% 24%);
+  --color-amber-100: hsl(39 25% 29%);
+  --color-amber-200: hsl(39 30% 48%);
+  --color-amber-300: hsl(39 45% 62%);
+  --color-amber-700: hsl(39 80% 82%);
+  --color-amber-800: hsl(39 82% 82%);
+  --color-amber-900: hsl(39 83% 88%);
+  --color-amber-950: hsl(39 85% 92%);
+  --color-blue-50: hsl(217 20% 24%);
+  --color-blue-100: hsl(217 25% 29%);
+  --color-blue-200: hsl(217 30% 48%);
+  --color-blue-300: hsl(217 45% 62%);
+  --color-blue-700: hsl(217 80% 82%);
+  --color-blue-800: hsl(217 82% 82%);
+  --color-blue-900: hsl(217 83% 88%);
+  --color-blue-950: hsl(217 85% 92%);
+  --color-cyan-50: hsl(188 20% 24%);
+  --color-cyan-100: hsl(188 25% 29%);
+  --color-cyan-200: hsl(188 30% 48%);
+  --color-cyan-300: hsl(188 45% 62%);
+  --color-cyan-700: hsl(188 80% 82%);
+  --color-cyan-800: hsl(188 82% 82%);
+  --color-cyan-900: hsl(188 83% 88%);
+  --color-cyan-950: hsl(188 85% 92%);
+  --color-emerald-50: hsl(156 20% 24%);
+  --color-emerald-100: hsl(156 25% 29%);
+  --color-emerald-200: hsl(156 30% 48%);
+  --color-emerald-300: hsl(156 45% 62%);
+  --color-emerald-700: hsl(156 80% 82%);
+  --color-emerald-800: hsl(156 82% 82%);
+  --color-emerald-900: hsl(156 83% 88%);
+  --color-emerald-950: hsl(156 85% 92%);
+  --color-green-50: hsl(143 20% 24%);
+  --color-green-100: hsl(143 25% 29%);
+  --color-green-200: hsl(143 30% 48%);
+  --color-green-300: hsl(143 45% 62%);
+  --color-green-700: hsl(143 80% 82%);
+  --color-green-800: hsl(143 82% 82%);
+  --color-green-900: hsl(143 83% 88%);
+  --color-green-950: hsl(143 85% 92%);
+  --color-indigo-50: hsl(231 20% 24%);
+  --color-indigo-100: hsl(231 25% 29%);
+  --color-indigo-200: hsl(231 30% 48%);
+  --color-indigo-300: hsl(231 45% 62%);
+  --color-indigo-700: hsl(231 80% 82%);
+  --color-indigo-800: hsl(231 82% 82%);
+  --color-indigo-900: hsl(231 83% 88%);
+  --color-indigo-950: hsl(231 85% 92%);
+  --color-orange-50: hsl(29 20% 24%);
+  --color-orange-100: hsl(29 25% 29%);
+  --color-orange-200: hsl(29 30% 48%);
+  --color-orange-300: hsl(29 45% 62%);
+  --color-orange-700: hsl(29 80% 82%);
+  --color-orange-800: hsl(29 82% 82%);
+  --color-orange-900: hsl(29 83% 88%);
+  --color-orange-950: hsl(29 85% 92%);
+  --color-pink-50: hsl(326 20% 24%);
+  --color-pink-100: hsl(326 25% 29%);
+  --color-pink-200: hsl(326 30% 48%);
+  --color-pink-300: hsl(326 45% 62%);
+  --color-pink-700: hsl(326 80% 82%);
+  --color-pink-800: hsl(326 82% 82%);
+  --color-pink-900: hsl(326 83% 88%);
+  --color-pink-950: hsl(326 85% 92%);
+  --color-purple-50: hsl(278 20% 24%);
+  --color-purple-100: hsl(278 25% 29%);
+  --color-purple-200: hsl(278 30% 48%);
+  --color-purple-300: hsl(278 45% 62%);
+  --color-purple-700: hsl(278 80% 82%);
+  --color-purple-800: hsl(278 82% 82%);
+  --color-purple-900: hsl(278 83% 88%);
+  --color-purple-950: hsl(278 85% 92%);
+  --color-red-50: hsl(345 20% 24%);
+  --color-red-100: hsl(345 25% 29%);
+  --color-red-200: hsl(345 30% 48%);
+  --color-red-300: hsl(345 45% 62%);
+  --color-red-700: hsl(345 80% 82%);
+  --color-red-800: hsl(345 82% 82%);
+  --color-red-900: hsl(345 83% 88%);
+  --color-red-950: hsl(345 85% 92%);
+  --color-rose-50: hsl(350 20% 24%);
+  --color-rose-100: hsl(350 25% 29%);
+  --color-rose-200: hsl(350 30% 48%);
+  --color-rose-300: hsl(350 45% 62%);
+  --color-rose-700: hsl(350 80% 82%);
+  --color-rose-800: hsl(350 82% 82%);
+  --color-rose-900: hsl(350 83% 88%);
+  --color-rose-950: hsl(350 85% 92%);
+  --color-sky-50: hsl(202 20% 24%);
+  --color-sky-100: hsl(202 25% 29%);
+  --color-sky-200: hsl(202 30% 48%);
+  --color-sky-300: hsl(202 45% 62%);
+  --color-sky-700: hsl(202 80% 82%);
+  --color-sky-800: hsl(202 82% 82%);
+  --color-sky-900: hsl(202 83% 88%);
+  --color-sky-950: hsl(202 85% 92%);
+  --color-teal-50: hsl(173 20% 24%);
+  --color-teal-100: hsl(173 25% 29%);
+  --color-teal-200: hsl(173 30% 48%);
+  --color-teal-300: hsl(173 45% 62%);
+  --color-teal-700: hsl(173 80% 82%);
+  --color-teal-800: hsl(173 82% 82%);
+  --color-teal-900: hsl(173 83% 88%);
+  --color-teal-950: hsl(173 85% 92%);
+  --color-violet-50: hsl(261 20% 24%);
+  --color-violet-100: hsl(261 25% 29%);
+  --color-violet-200: hsl(261 30% 48%);
+  --color-violet-300: hsl(261 45% 62%);
+  --color-violet-700: hsl(261 80% 82%);
+  --color-violet-800: hsl(261 82% 82%);
+  --color-violet-900: hsl(261 83% 88%);
+  --color-violet-950: hsl(261 85% 92%);
+  --color-yellow-50: hsl(53 20% 24%);
+  --color-yellow-100: hsl(53 25% 29%);
+  --color-yellow-200: hsl(53 30% 48%);
+  --color-yellow-300: hsl(53 45% 62%);
+  --color-yellow-700: hsl(53 80% 82%);
+  --color-yellow-800: hsl(53 82% 82%);
+  --color-yellow-900: hsl(53 83% 88%);
+  --color-yellow-950: hsl(53 85% 92%);
 }
 
 @theme inline {
+  --color-brand-action: var(--brand-action);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-link: var(--brand-link);
+  --color-landing-action: var(--landing-action);
+  --color-landing-hover: var(--landing-hover);
+  --color-landing-link: var(--landing-link);
+  --color-landing-bg: var(--landing-bg);
+  --color-landing-highlight: var(--landing-highlight);
+  --color-auth-start: var(--auth-start);
+  --color-auth-end: var(--auth-end);
+  --color-brand-600: var(--brand-600, var(--color-accent-600));
+  --color-brand-700: var(--brand-700, var(--color-accent-700));
+  --color-brand-800: var(--brand-800, var(--color-accent-800));
+  --color-brand-900: var(--brand-900, var(--color-accent-900));
+  --color-on-brand-muted: #f1f7ff;
+  --color-on-warning: #261b08;
+  --color-fixed-dark: #1f2937;
+  --color-fixed-light: #e5e7eb;
+
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
@@ -83,6 +315,9 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-hover: #b91c1c;
+  --color-success-hover: #047857;
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -96,6 +331,7 @@
 body {
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   background: var(--color-neutral-100);
+  color: var(--foreground);
 }
 
 h1,
@@ -106,13 +342,4 @@ h5,
 h6,
 .font-heading {
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Thêm đoạn code tùy chỉnh cho Sonner toast ở đây */
-@layer components {
-  .toaster {
-    --card: hsl(0 0% 100%); /* Nền trắng */
-    --card-foreground: hsl(222.2 84% 4.9%); /* Chữ màu đậm */
-    --border: hsl(214.3 31.8% 91.4%); /* Viền xám nhạt */
-  }
 }

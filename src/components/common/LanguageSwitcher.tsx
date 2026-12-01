@@ -48,14 +48,14 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           aria-busy={isPending}
           title={localeLabels[currentLocale]}
           className={cn(
-            "cursor-pointer border-border bg-background text-neutral-700 shadow-none hover:border-accent-200 hover:bg-accent-50 hover:text-accent-800 data-[state=open]:border-accent-200 data-[state=open]:bg-accent-50 data-[state=open]:text-accent-800",
+            "cursor-pointer border-border bg-background text-neutral-700 shadow-none hover:border-accent-200 hover:bg-accent-100 hover:text-brand-800 data-[state=open]:border-accent-200 data-[state=open]:bg-accent-100 data-[state=open]:text-brand-800",
             className,
           )}
         >
           {isPending ? (
-            <LoaderCircle className="size-4 animate-spin text-accent-600" aria-hidden="true" />
+            <LoaderCircle className="size-4 animate-spin text-brand-600" aria-hidden="true" />
           ) : (
-            <Globe className="size-4 text-accent-600" aria-hidden="true" />
+            <Globe className="size-4 text-brand-600" aria-hidden="true" />
           )}
           <span className="text-xs font-semibold uppercase">{currentLocale}</span>
           <ChevronDown className="size-3.5 text-neutral-400" aria-hidden="true" />
@@ -76,7 +76,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               value={code}
               disabled={isPending}
               data-page-navigation={code !== currentLocale ? "locale" : undefined}
-              className="min-h-10 cursor-pointer focus:bg-accent-50 focus:text-accent-800 data-[state=checked]:bg-accent-50 data-[state=checked]:font-medium data-[state=checked]:text-accent-800"
+              className="min-h-10 cursor-pointer focus:bg-accent-100 focus:text-brand-800 data-[state=checked]:bg-accent-100 data-[state=checked]:font-medium data-[state=checked]:text-brand-800"
             >
               <span lang={code}>{localeLabels[code]}</span>
               <span className="ml-auto text-xs uppercase text-muted-foreground">{code}</span>

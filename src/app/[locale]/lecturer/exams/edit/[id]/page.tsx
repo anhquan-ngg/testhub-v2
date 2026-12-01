@@ -214,7 +214,7 @@ export default function EditExamPage({ params }: EditExamPageProps) {
         </p>
       </div>
 
-      <Card className="bg-white border-gray-300 shadow-sm">
+      <Card className="bg-card border-gray-300 shadow-sm">
         <CardHeader>
           <CardTitle>{t("examInformation")}</CardTitle>
         </CardHeader>
@@ -255,7 +255,7 @@ export default function EditExamPage({ params }: EditExamPageProps) {
                 type="submit"
                 form="exam-metadata"
                 disabled={isSubmitting}
-                className="flex-1 bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+                className="flex-1 bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
               >
                 {isSubmitting ? t("savingExam") : t("updateExam")}
               </Button>

@@ -446,7 +446,7 @@ export default function StudentDashboard() {
     if (!registration) {
       return (
         <Button
-          className="w-full cursor-pointer bg-[#0066cc] font-semibold text-white hover:bg-[#0052a3]"
+          className="w-full cursor-pointer bg-brand-action font-semibold text-white hover:bg-brand-hover"
           onClick={() => handleRegister(test.id)}
           disabled={isRegistering}
         >
@@ -498,7 +498,7 @@ export default function StudentDashboard() {
     if (canStartExam || hasInProgressSubmission) {
       return (
         <Button
-          className="w-full cursor-pointer bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
+          className="w-full cursor-pointer bg-success-hover font-semibold text-white hover:bg-success-hover"
           asChild
         >
           <Link href={`/exam/${test.id}`}>{t("enterTheExam")}</Link>
@@ -578,7 +578,7 @@ export default function StudentDashboard() {
         <main className="flex-1 space-y-7 px-6 pb-10 pt-7 md:px-8">
           {/* Welcome */}
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">
+            <span className="text-xs font-semibold uppercase tracking-wide text-brand-600">
               {t("overview")}</span>
             <h2 className="mt-1 text-2xl font-bold text-neutral-900">
               {t("greeting", { name: user.full_name || t("friend") })}
@@ -593,12 +593,12 @@ export default function StudentDashboard() {
           {/* Stats */}
           {isLoading ? (
             <div className="flex min-h-[100px] items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-accent-600" />
+              <Loader2 className="h-6 w-6 animate-spin text-brand-600" />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {stats.map((stat) => (
-                <Card key={stat.label} className="border-gray-300 bg-white shadow-sm">
+                <Card key={stat.label} className="border-gray-300 bg-card shadow-sm">
                   <CardContent className="flex items-start justify-between px-5">
                     <div>
                       <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
@@ -619,7 +619,7 @@ export default function StudentDashboard() {
 
           {/* Upcoming highlight */}
           {!isLoading && nextExam && (
-            <Card className="border-gray-300 bg-white shadow-sm">
+            <Card className="border-gray-300 bg-card shadow-sm">
               <CardContent className="flex flex-wrap items-center justify-between gap-5 px-6">
                 <div className="min-w-0">
                   <Badge variant="outline" className={examTypeClass(nextExam.practice)}>
@@ -662,12 +662,12 @@ export default function StudentDashboard() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t("searchForExam")}
-                  className="w-52 border-gray-300 bg-white pl-8"
+                  className="w-52 border-gray-300 bg-card pl-8"
                 />
               </div>
               <div className="w-[190px]">
                 <Select value={selectedTopic} onValueChange={setSelectedTopic}>
-                  <SelectTrigger className="w-full cursor-pointer border-gray-300 bg-white">
+                  <SelectTrigger className="w-full cursor-pointer border-gray-300 bg-card">
                     <SelectValue placeholder={t("chooseATopic")} />
                   </SelectTrigger>
                   <SelectContent>
@@ -685,10 +685,10 @@ export default function StudentDashboard() {
 
           {isLoading ? (
             <div className="flex min-h-[300px] items-center justify-center">
-              <Loader2 className="h-8 w-8 animate-spin text-accent-600" />
+              <Loader2 className="h-8 w-8 animate-spin text-brand-600" />
             </div>
           ) : visibleExams.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-gray-300 bg-white py-16 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-gray-300 bg-card py-16 text-center">
               <BookOpen className="h-9 w-9 text-accent-400" />
               <p className="font-heading text-lg font-semibold text-neutral-900">
                 {t("thereAreNoMatchingTestsYet")}</p>
@@ -697,7 +697,7 @@ export default function StudentDashboard() {
               {(searchQuery || selectedTopic !== "all") && (
                 <Button
                   variant="outline"
-                  className="mt-1 cursor-pointer border-gray-300 bg-white"
+                  className="mt-1 cursor-pointer border-gray-300 bg-card"
                   onClick={() => {
                     setSearchQuery("");
                     setSelectedTopic("all");
@@ -715,7 +715,7 @@ export default function StudentDashboard() {
                 return (
                   <Card
                     key={test.id}
-                    className="overflow-hidden border-gray-300 bg-white py-0 shadow-sm transition-shadow hover:shadow-md"
+                    className="overflow-hidden border-gray-300 bg-card py-0 shadow-sm transition-shadow hover:shadow-md"
                   >
                     <div
                       className="border-b border-gray-200 bg-gray-50 px-6 pb-4 pt-5"

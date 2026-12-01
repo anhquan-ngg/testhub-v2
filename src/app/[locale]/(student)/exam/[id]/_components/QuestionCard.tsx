@@ -41,7 +41,7 @@ export function QuestionCard({
   const enumLabels = useEnumLabels();
 
   return (
-    <Card className="gap-0 overflow-hidden border border-gray-300 bg-white py-0 shadow-sm">
+    <Card className="gap-0 overflow-hidden border border-gray-300 bg-card py-0 shadow-sm">
       <CardContent className="space-y-6 p-6 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold text-gray-900">
@@ -77,7 +77,7 @@ export function QuestionCard({
           </Button>
           <Button
             onClick={onSubmitQuestion}
-            className="w-36 bg-[#0066cc] text-white hover:bg-[#0052a3]"
+            className="w-36 bg-brand-action text-white hover:bg-brand-hover"
           >
             {t("submitThisQuestion")}
           </Button>

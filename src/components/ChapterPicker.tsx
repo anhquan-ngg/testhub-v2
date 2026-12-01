@@ -66,7 +66,7 @@ export function ChapterPicker({
               setSearch(event.target.value);
               setPage(0);
             }}
-            className="border-gray-300 bg-white pl-9"
+            className="border-gray-300 bg-card pl-9"
           />
         </div>
         <Select
@@ -80,7 +80,7 @@ export function ChapterPicker({
             id={id}
             aria-label={t("chapter")}
             title={selected ? paths.get(selected.id) : undefined}
-            className="data-[size=default]:h-9 w-full min-w-0 truncate rounded-md border border-gray-300 bg-white px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] data-[placeholder]:text-inherit focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="data-[size=default]:h-9 w-full min-w-0 truncate rounded-md border border-gray-300 bg-card px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] data-[placeholder]:text-inherit focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <SelectValue placeholder={t("chooseChapterAtAnyDepth")} />
           </SelectTrigger>

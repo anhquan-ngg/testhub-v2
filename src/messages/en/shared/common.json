@@ -3,6 +3,7 @@
     "title": "Testhub - Online Test System",
     "description": "A secure online examination platform for modern education."
   },
+  "theme": { "label": "Color theme", "light": "Light", "dark": "Dark", "system": "System" },
   "language": {
     "label": "Language"
   },

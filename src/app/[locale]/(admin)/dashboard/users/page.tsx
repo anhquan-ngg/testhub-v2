@@ -218,11 +218,11 @@ export default function UsersPage() {
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer">
+            <Button className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer">
               <Plus className="h-4 w-4 mr-2" />
               {t("addUsers")}</Button>
           </DialogTrigger>
-          <DialogContent className="bg-white border-gray-300">
+          <DialogContent className="bg-card border-gray-300">
             <DialogHeader>
               <DialogTitle>{t("addNewUsers")}</DialogTitle>
               <DialogDescription>
@@ -231,12 +231,12 @@ export default function UsersPage() {
             <div className="space-y-4 py-4">
               <div className="space-y-2">
                 <Label htmlFor="name">
-                  {t("fullName")}<span className="text-red-500">*</span>
+                  {t("fullName")}<span className="text-danger-foreground">*</span>
                 </Label>
                 <Input
                   id="name"
                   placeholder={t("enterFirstAndLastName")}
-                  className="bg-white border-gray-300"
+                  className="bg-card border-gray-300"
                   value={userForm.full_name}
                   onChange={(e) =>
                     setUserForm({ ...userForm, full_name: e.target.value })
@@ -245,13 +245,13 @@ export default function UsersPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">
-                  {t("email")} <span className="text-red-500">*</span>
+                  {t("email")} <span className="text-danger-foreground">*</span>
                 </Label>
                 <Input
                   id="email"
                   type="email"
                   placeholder={t("enterEmail")}
-                  className="bg-white border-gray-300"
+                  className="bg-card border-gray-300"
                   value={userForm.email}
                   onChange={(e) =>
                     setUserForm({ ...userForm, email: e.target.value })
@@ -260,14 +260,14 @@ export default function UsersPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">
-                  {t("password")}<span className="text-red-500">*</span>
+                  {t("password")}<span className="text-danger-foreground">*</span>
                 </Label>
                 <div className="relative">
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
                     placeholder={t("enterPassword")}
-                    className="bg-white border-gray-300"
+                    className="bg-card border-gray-300"
                     value={userForm.password}
                     onChange={(e) =>
                       setUserForm({ ...userForm, password: e.target.value })
@@ -296,7 +296,7 @@ export default function UsersPage() {
                 <Input
                   id="phone"
                   placeholder={t("enterPhoneNumber")}
-                  className="bg-white border-gray-300"
+                  className="bg-card border-gray-300"
                   value={userForm.phone}
                   onChange={(e) =>
                     setUserForm({ ...userForm, phone: e.target.value })
@@ -305,7 +305,7 @@ export default function UsersPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="role">
-                  {t("decentralization")}<span className="text-red-500">*</span>
+                  {t("decentralization")}<span className="text-danger-foreground">*</span>
                 </Label>
                 <Select
                   value={userForm.role}
@@ -313,10 +313,10 @@ export default function UsersPage() {
                     setUserForm({ ...userForm, role: value })
                   }
                 >
-                  <SelectTrigger className="bg-white border-gray-300">
+                  <SelectTrigger className="bg-card border-gray-300">
                     <SelectValue placeholder={t("selectRole")} />
                   </SelectTrigger>
-                  <SelectContent className="bg-white border-gray-300">
+                  <SelectContent className="bg-card border-gray-300">
                     <SelectItem value={UserRole.STUDENT}>{t("candidate")}</SelectItem>
                     <SelectItem value={UserRole.LECTURER}>
                       {t("lecturer")}</SelectItem>
@@ -326,7 +326,7 @@ export default function UsersPage() {
             </div>
             <DialogFooter>
               <Button
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 onClick={() => {
                   handleAddUser();
                 }}
@@ -337,7 +337,7 @@ export default function UsersPage() {
         </Dialog>
       </div>
 
-      <Card className="border-gray-300 bg-white shadow-sm">
+      <Card className="border-gray-300 bg-card shadow-sm">
         <CardHeader>
           <CardTitle className="text-lg font-semibold text-neutral-900">
             {t("listOfAccounts")}
@@ -349,7 +349,7 @@ export default function UsersPage() {
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <Input
                 placeholder={t("searchForUsers")}
-                className="pl-10 border-gray-300 bg-white w-full"
+                className="pl-10 border-gray-300 bg-card w-full"
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
@@ -364,10 +364,10 @@ export default function UsersPage() {
                   setCurrentPage(1);
                 }}
               >
-                <SelectTrigger className="w-[180px] bg-white border-gray-300">
+                <SelectTrigger className="w-[180px] bg-card border-gray-300">
                   <SelectValue placeholder={t("filterByRole")} />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="ALL">{t("allRoles")}</SelectItem>
                   <SelectItem value={UserRole.STUDENT}>{t("student")}</SelectItem>
                   <SelectItem value={UserRole.LECTURER}>{t("lecturer")}</SelectItem>
@@ -382,10 +382,10 @@ export default function UsersPage() {
                   setCurrentPage(1);
                 }}
               >
-                <SelectTrigger className="w-[180px] bg-white border-gray-300">
+                <SelectTrigger className="w-[180px] bg-card border-gray-300">
                   <SelectValue placeholder={t("arrangeYourTime")} />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="desc">{t("newestFirst")}</SelectItem>
                   <SelectItem value="asc">{t("oldestFirst")}</SelectItem>
                 </SelectContent>
@@ -393,7 +393,7 @@ export default function UsersPage() {
             </div>
           </div>
           {isLoading && <div className="flex justify-center py-4"><Spinner /></div>}
-          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-white">
+          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-card">
           <Table>
             <TableHeader>
               <TableRow className="border-gray-300 bg-gray-50">
@@ -433,7 +433,7 @@ export default function UsersPage() {
                             <UserCog className="h-4 w-4" aria-hidden="true" />
                           </Button>
                         </DialogTrigger>
-                        <DialogContent className="bg-white border-gray-300">
+                        <DialogContent className="bg-card border-gray-300">
                           <DialogHeader>
                             <DialogTitle>{t("changePermissions")}</DialogTitle>
                             <DialogDescription>
@@ -452,10 +452,10 @@ export default function UsersPage() {
                                   setSelectedRole(value)
                                 }
                               >
-                                <SelectTrigger className="bg-white border-gray-300">
+                                <SelectTrigger className="bg-card border-gray-300">
                                   <SelectValue />
                                 </SelectTrigger>
-                                <SelectContent className="bg-white border-gray-300">
+                                <SelectContent className="bg-card border-gray-300">
                                   <SelectItem value={UserRole.STUDENT}>
                                     {t("candidate")}</SelectItem>
                                   <SelectItem value={UserRole.LECTURER}>
@@ -468,7 +468,7 @@ export default function UsersPage() {
                           </div>
                           <DialogFooter>
                             <Button
-                              className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                              className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                               onClick={() => handleUpdateRole(user.id)}
                             >
                               {t("update")}</Button>
@@ -486,7 +486,7 @@ export default function UsersPage() {
                             <Trash2 className="h-4 w-4" aria-hidden="true" />
                           </Button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent className="bg-white">
+                        <AlertDialogContent className="bg-card">
                           <AlertDialogHeader>
                             <AlertDialogTitle>{t("confirmDeletion")}</AlertDialogTitle>
                             <AlertDialogDescription>
@@ -497,7 +497,7 @@ export default function UsersPage() {
                             <AlertDialogCancel className="hover:cursor-pointer">
                               {t("cancel")}</AlertDialogCancel>
                             <AlertDialogAction
-                              className="bg-red-600 hover:bg-red-700 text-white hover:cursor-pointer border-none"
+                              className="bg-red-600 hover:bg-danger-hover text-white hover:cursor-pointer border-none"
                               onClick={() => handleDeleteUser(user.id)}
                             >
                               {t("confirmDeletion")}</AlertDialogAction>
@@ -518,7 +518,7 @@ export default function UsersPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 disabled={currentPage === 1}
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -532,7 +532,7 @@ export default function UsersPage() {
                 onClick={() =>
                   setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                 }
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 disabled={currentPage === totalPages}
               >
                 {t("next")}

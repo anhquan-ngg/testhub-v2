@@ -140,7 +140,7 @@ export function DocumentManagePanel({
             maxLength={200}
             disabled={busy}
             onChange={(e) => setTitle(e.target.value)}
-            className="h-9 min-w-0 flex-1 bg-white"
+            className="h-9 min-w-0 flex-1 bg-card"
           />
           <Button size="sm" type="submit" disabled={busy || !title.trim()}>
             {t("save")}
@@ -186,7 +186,7 @@ export function DocumentManagePanel({
             <Button
               size="sm"
               variant="outline"
-              className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+              className="border-red-200 text-danger-foreground hover:bg-red-50 hover:text-red-700"
               disabled={busy}
               onClick={purge}
             >
@@ -200,7 +200,7 @@ export function DocumentManagePanel({
         {archived ? t("purgeHint") : t("archiveHint")}
       </p>
       <p className="flex items-center gap-2 text-xs text-gray-600">
-        <Clock className="size-3.5 shrink-0 text-[#0066cc]" aria-hidden="true" />
+        <Clock className="size-3.5 shrink-0 text-brand-link" aria-hidden="true" />
         {document.last_used_at
           ? t("lastUsed", { date: when(document.last_used_at) })
           : t("neverUsed")}
@@ -209,7 +209,7 @@ export function DocumentManagePanel({
         <Button
           size="sm"
           variant="ghost"
-          className="-ml-2 text-[#0066cc] hover:bg-blue-50"
+          className="-ml-2 text-brand-link hover:bg-blue-50"
           aria-expanded={showHistory}
           onClick={() => setShowHistory((value) => !value)}
         >
@@ -238,7 +238,7 @@ export function DocumentManagePanel({
                 {history.plans.map((plan) => (
                   <li
                     key={plan.id}
-                    className="rounded-lg border border-gray-200 bg-white p-2 text-xs text-gray-600"
+                    className="rounded-lg border border-gray-200 bg-card p-2 text-xs text-gray-600"
                   >
                     <p className="font-medium text-gray-800">
                       {t("planLine", {
@@ -262,7 +262,7 @@ export function DocumentManagePanel({
                 {history.batches.map((batch) => (
                   <li
                     key={batch.id}
-                    className="rounded-lg border border-gray-200 bg-white p-2 text-xs text-gray-600"
+                    className="rounded-lg border border-gray-200 bg-card p-2 text-xs text-gray-600"
                   >
                     <p className="font-medium text-gray-800">
                       {t("batchLine", {

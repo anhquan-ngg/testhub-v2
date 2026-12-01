@@ -15,10 +15,10 @@ type QuestionNavigatorProps = {
 
 const CELL_CLASS = {
   current:
-    "border-[#0066cc] bg-sky-100 font-bold text-[#0066cc] ring-1 ring-[#0066cc]",
-  submitted: "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700",
-  answered: "border-amber-400 bg-amber-400 text-white hover:bg-amber-500",
-  idle: "border-gray-300 bg-white text-gray-700 hover:bg-gray-50",
+    "border-brand-link bg-sky-100 font-bold text-brand-link ring-1 ring-ring",
+  submitted: "border-emerald-600 bg-success-hover text-white hover:bg-success-hover/90",
+  answered: "border-amber-400 bg-amber-400 text-on-warning hover:bg-amber-500",
+  idle: "border-gray-300 bg-card text-gray-700 hover:bg-gray-50",
 };
 
 function hasLocalAnswer(value: AnswerMap[string] | undefined): boolean {
@@ -41,17 +41,17 @@ export function QuestionNavigator({
   const t = useTranslations("student.exam");
 
   const legend = [
-    { label: t("havenTDoneItYet"), swatch: "border border-gray-300 bg-white" },
+    { label: t("havenTDoneItYet"), swatch: "border border-gray-300 bg-card" },
     { label: t("selectedNotSubmitted"), swatch: "bg-amber-400" },
-    { label: t("submitted"), swatch: "bg-emerald-600" },
-    { label: t("watching"), swatch: "border border-[#0066cc] bg-sky-100" },
+    { label: t("submitted"), swatch: "bg-success-hover" },
+    { label: t("watching"), swatch: "border border-brand-link bg-sky-100" },
   ];
 
   return (
     <aside
       className={`${
         isOpen ? "translate-x-0" : "-translate-x-full"
-      } fixed z-40 flex h-[calc(100vh-64px)] w-72 flex-col border-r border-gray-300 bg-white shadow-lg transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 lg:shadow-none`}
+      } fixed z-40 flex h-[calc(100vh-64px)] w-72 flex-col border-r border-gray-300 bg-card shadow-lg transition-transform duration-300 ease-in-out lg:relative lg:translate-x-0 lg:shadow-none`}
     >
       <div className="border-b border-gray-200 bg-gray-50 p-4">
         <h3 className="font-semibold text-gray-800">{t("listOfQuestions")}</h3>

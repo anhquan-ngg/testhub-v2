@@ -61,7 +61,7 @@ export function ChapterSidebar({
               <div
                 className={`flex items-center rounded-md ${
                   isActive
-                    ? "bg-blue-50 text-[#0066cc]"
+                    ? "bg-blue-50 text-brand-link"
                     : "text-neutral-700 hover:bg-gray-100"
                 }`}
                 style={{ paddingLeft: depth * 12 }}
@@ -105,10 +105,10 @@ export function ChapterSidebar({
   return (
     <aside
       aria-label={t("chapterSidebarLabel")}
-      className="rounded-lg border border-gray-300 bg-white p-3 shadow-sm lg:sticky lg:top-4 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto"
+      className="rounded-lg border border-gray-300 bg-card p-3 shadow-sm lg:sticky lg:top-4 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto"
     >
       <div className="mb-2 flex items-center gap-2 border-b border-gray-200 pb-2 text-sm font-semibold text-neutral-900">
-        <FolderTree className="h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
+        <FolderTree className="h-4 w-4 shrink-0 text-brand-link" aria-hidden="true" />
         <span className="truncate" title={topicName}>
           {topicName}
         </span>

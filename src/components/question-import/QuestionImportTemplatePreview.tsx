@@ -86,7 +86,7 @@ export async function QuestionImportTemplatePreview({
 
   return (
     <div className="w-full min-w-0 space-y-6">
-      <Button variant="ghost" asChild className="gap-2 px-0 text-neutral-600 hover:bg-transparent hover:text-[#0066cc]">
+      <Button variant="ghost" asChild className="gap-2 px-0 text-neutral-600 hover:bg-transparent hover:text-brand-link">
         <Link href="/lecturer/questions/import"><ArrowLeft className="h-4 w-4" />{t("backToImport")}</Link>
       </Button>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -97,7 +97,7 @@ export async function QuestionImportTemplatePreview({
             <p className="mt-1 text-sm text-neutral-500">{t("templatePreviewDescription")}</p>
           </div>
         </div>
-        <Button asChild className="self-start bg-[#0066cc] text-white hover:bg-[#0052a3] sm:self-auto">
+        <Button asChild className="self-start bg-brand-action text-white hover:bg-brand-hover sm:self-auto">
           <a href={`/templates/question-import-template.${isWord ? "docx" : "xlsx"}`} download><Download className="h-4 w-4" />{t("downloadTemplate")}</a>
         </Button>
       </header>
@@ -113,7 +113,7 @@ export async function QuestionImportTemplatePreview({
         </ol>
       </section>
 
-      <section className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm" aria-labelledby="template-fields">
+      <section className="min-w-0 overflow-hidden rounded-xl border border-neutral-200 bg-card shadow-sm" aria-labelledby="template-fields">
         <div className="border-b border-neutral-200 px-4 py-4 sm:px-6"><h3 id="template-fields" className="font-semibold text-neutral-900">{t("templateFields")}</h3></div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -129,7 +129,7 @@ export async function QuestionImportTemplatePreview({
         <div className="flex flex-wrap items-center gap-2"><h3 id="template-examples" className="font-semibold text-neutral-900">{t("templateExamples")}</h3><Badge variant="outline" className={tone}>{isWord ? ".docx" : "Questions"}</Badge></div>
         <p className="text-sm text-neutral-500">{t("previewOnlyHint")}</p>
         {isWord ? samples.map((sample) => (
-          <article key={sample.code} className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
+          <article key={sample.code} className="overflow-hidden rounded-xl border border-neutral-200 bg-card shadow-sm">
             <div className="flex flex-wrap items-center gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-3"><Badge variant="outline" className={tone}>{sample.code}</Badge><span className="text-xs font-medium text-neutral-600">{sample.question_type}</span></div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm"><caption className="sr-only">{t("templateExampleLabel", { code: sample.code })}</caption><tbody className="divide-y divide-neutral-100">
@@ -138,7 +138,7 @@ export async function QuestionImportTemplatePreview({
             </div>
           </article>
         )) : (
-          <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-xl border border-neutral-200 bg-card shadow-sm">
             <div className="border-b border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">Questions</div>
             <div className="overflow-x-auto" role="region" aria-label={t("excelTemplate")} tabIndex={0}>
               <table className="w-full min-w-[1800px] text-left text-xs"><caption className="sr-only">{t("templateExamples")}</caption>

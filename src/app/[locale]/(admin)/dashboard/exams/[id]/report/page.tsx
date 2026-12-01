@@ -166,7 +166,7 @@ export default function AdminExamReportPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#0066cc]" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand-link" />
       </div>
     );
   }
@@ -177,7 +177,7 @@ export default function AdminExamReportPage() {
         <h2 className="text-2xl font-bold text-neutral-900">{t("noTestFound")}</h2>
         <Button
           onClick={() => router.back()}
-          className="mt-4 bg-white border-gray-300"
+          className="mt-4 bg-card border-gray-300"
         >
           {t("comeBack")}</Button>
       </div>
@@ -192,7 +192,7 @@ export default function AdminExamReportPage() {
             variant="outline"
             size="icon"
             onClick={() => router.back()}
-            className="bg-white border-gray-300 hover:cursor-pointer"
+            className="bg-card border-gray-300 hover:cursor-pointer"
             {...iconLabelProps(iconLabels.back)}
           >
             <ChevronLeft className="h-4 w-4 text-gray-700" aria-hidden="true" />
@@ -208,23 +208,23 @@ export default function AdminExamReportPage() {
         <Button
           onClick={handlePrintReport}
           disabled={isPrinting}
-          className="flex items-center gap-2 bg-[#0066cc] hover:bg-[#0052a3] hover:cursor-pointer text-white"
+          className="flex items-center gap-2 bg-brand-action hover:bg-brand-hover hover:cursor-pointer text-white"
         >
           <Printer className="h-4 w-4" />
           {isPrinting ? t("preparing") : t("printReport")}
         </Button>
       </div>
 
-      <Card className="overflow-hidden border-gray-300 bg-white shadow-sm">
+      <Card className="overflow-hidden border-gray-300 bg-card shadow-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-lg font-semibold text-neutral-900">
-              <History className="h-5 w-5 text-[#0066cc]" />
+              <History className="h-5 w-5 text-brand-link" />
               {t("listOfExamResults")}</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-white">
+          <div className="overflow-x-auto rounded-lg border border-gray-300 bg-card">
           <Table>
             <TableHeader>
               <TableRow className="border-gray-300 bg-gray-50">
@@ -232,11 +232,11 @@ export default function AdminExamReportPage() {
                 <TableHead>{t("point")}</TableHead>
                 <TableHead>{t("time")}</TableHead>
                 <TableHead>{t("rating")}</TableHead>
-                <TableHead className="text-emerald-600">
+                <TableHead className="text-emerald-700">
                   <div className="flex items-center justify-center gap-1">
                     <CheckCircle2 className="h-3 w-3" /> {t("correct")}</div>
                 </TableHead>
-                <TableHead className="text-red-600">
+                <TableHead className="text-danger-foreground">
                   <div className="flex items-center justify-center gap-1">
                     <XCircle className="h-3 w-3" /> {t("incorrect")}
                   </div>
@@ -268,7 +268,7 @@ export default function AdminExamReportPage() {
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell className="font-bold text-[#0066cc]">
+                      <TableCell className="font-bold text-brand-link">
                         {Number(sub.total_score || 0).toFixed(2)}
                       </TableCell>
                       <TableCell>
@@ -282,10 +282,10 @@ export default function AdminExamReportPage() {
                           {sub.rating || "N/A"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="font-semibold text-emerald-600 text-center">
+                      <TableCell className="font-semibold text-emerald-700 text-center">
                         {stats.correct}
                       </TableCell>
-                      <TableCell className="font-semibold text-red-600 text-center">
+                      <TableCell className="font-semibold text-danger-foreground text-center">
                         {stats.incorrect}
                       </TableCell>
                       <TableCell className="font-semibold text-gray-500 text-center">

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const STATUS_CARD_CLASS =
-  "w-full max-w-lg gap-0 overflow-hidden border border-gray-300 bg-white py-0 text-center shadow-sm";
+  "w-full max-w-lg gap-0 overflow-hidden border border-gray-300 bg-card py-0 text-center shadow-sm";
 
 /** Shown when the exam is no longer open for the student. */
 export function ExamClosedCard() {
@@ -18,7 +18,7 @@ export function ExamClosedCard() {
       <Card className={STATUS_CARD_CLASS}>
         <CardHeader className="flex flex-col items-center gap-3 border-b border-gray-200 bg-red-50 p-8">
           <div className="flex h-16 w-16 items-center justify-center rounded-full border border-red-200 bg-red-100">
-            <AlertCircle className="h-8 w-8 text-red-600" />
+            <AlertCircle className="h-8 w-8 text-danger-foreground" />
           </div>
           <CardTitle className="text-2xl font-bold text-gray-900">
             {t("theExamIsClosed")}
@@ -32,7 +32,7 @@ export function ExamClosedCard() {
           <Button
             size="lg"
             asChild
-            className="w-full bg-[#0066cc] text-white hover:bg-[#0052a3]"
+            className="w-full bg-brand-action text-white hover:bg-brand-hover"
           >
             <Link href="/home">{t("returnToHomepage")}</Link>
           </Button>
@@ -49,7 +49,7 @@ export function ExamNotFound() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-neutral-100 p-4">
       <h2 className="text-2xl font-bold text-gray-900">{t("noTestFound")}</h2>
-      <Button asChild className="mt-4 bg-[#0066cc] text-white hover:bg-[#0052a3]">
+      <Button asChild className="mt-4 bg-brand-action text-white hover:bg-brand-hover">
         <Link href="/home">{t("returnToHomepage")}</Link>
       </Button>
     </div>
@@ -89,7 +89,7 @@ export function ExamCompletionCard({
               {t("theSystemHasRecordedYourResults")}{" "}
               <Link
                 href={submissionId ? `/result/${submissionId}` : "/result"}
-                className="font-semibold text-[#0066cc] hover:underline"
+                className="font-semibold text-brand-link hover:underline"
               >
                 {t("examResults")}
               </Link>{" "}
@@ -99,7 +99,7 @@ export function ExamCompletionCard({
           <Button
             size="lg"
             asChild
-            className="w-full bg-[#0066cc] text-white hover:bg-[#0052a3]"
+            className="w-full bg-brand-action text-white hover:bg-brand-hover"
           >
             <Link href="/home">{t("returnToHomepage")}</Link>
           </Button>

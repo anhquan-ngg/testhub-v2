@@ -72,18 +72,18 @@ export function PlanEvidencePreview({ plan, disabled }: { plan: KnowledgePlan; d
             onClick={() => setExpanded((value) => !value)}
             className="h-auto min-h-10 w-full cursor-pointer justify-start gap-2.5 px-1 py-1 text-left whitespace-normal text-foreground hover:bg-accent-100"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-accent-100 text-accent-700">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-accent-100 text-brand-700">
               <ShieldCheck className="size-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1 font-semibold">{t("title")}</span>
-            <ChevronDown className={cn("size-4 text-accent-700 motion-safe:transition-transform", expanded && "rotate-180")} aria-hidden="true" />
+            <ChevronDown className={cn("size-4 text-brand-700 motion-safe:transition-transform", expanded && "rotate-180")} aria-hidden="true" />
           </Button>
         </h3>
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="ml-auto h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-accent-100 text-accent-800 hover:border-accent-300 hover:bg-accent-200 hover:text-accent-900 dark:border-accent-200 dark:bg-accent-100 dark:hover:bg-accent-200"
+          className="ml-auto h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-accent-100 text-brand-800 hover:border-accent-300 hover:bg-accent-200 hover:text-brand-900 dark:border-accent-200 dark:bg-accent-100 dark:hover:bg-accent-200"
           disabled={disabled || loading || plan.status === "WAITING_SOURCE" || plan.status === "PREPARING"}
           onClick={() => void run()}
         >
@@ -136,7 +136,7 @@ export function PlanEvidencePreview({ plan, disabled }: { plan: KnowledgePlan; d
                   const ok = status === "OK";
                   return (
                     <li key={item.item_id} className="flex min-w-0 gap-2.5 p-3 sm:gap-3">
-                      <span className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md bg-accent-100 px-1.5 text-xs font-semibold text-accent-800 tabular-nums">
+                      <span className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md bg-accent-100 px-1.5 text-xs font-semibold text-brand-800 tabular-nums">
                         #{item.slot}
                       </span>
                       <div className="min-w-0 flex-1 space-y-1 text-xs leading-5 text-neutral-700 [overflow-wrap:anywhere]">
@@ -154,7 +154,7 @@ export function PlanEvidencePreview({ plan, disabled }: { plan: KnowledgePlan; d
                         {!ok && <p className="font-medium text-amber-900">{t(`guidance.${status}`)}</p>}
                         {item.excerpt && (
                           <details className="group mt-1">
-                            <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md py-1.5 text-xs font-medium text-accent-800 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                            <summary className="flex w-fit cursor-pointer list-none items-center gap-1 rounded-md py-1.5 text-xs font-medium text-brand-800 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                               <ChevronDown className="size-3.5 shrink-0 -rotate-90 group-open:rotate-0" aria-hidden="true" />
                               {t("excerpt")}
                             </summary>

@@ -17,9 +17,9 @@ type QuestionAnswerProps = {
 
 const ROW_BASE =
   "flex cursor-pointer items-center space-x-3 rounded-lg border p-4 transition-all";
-const ROW_SELECTED = "border-[#0066cc] bg-sky-50 ring-1 ring-[#0066cc]";
+const ROW_SELECTED = "border-brand-link bg-sky-50 ring-1 ring-ring";
 const ROW_IDLE =
-  "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50";
+  "border-gray-200 bg-card hover:border-gray-300 hover:bg-gray-50";
 
 /** Answer input matching the question type (single, multiple choice or essay). */
 export function QuestionAnswer({ question, answer, onAnswer }: QuestionAnswerProps) {
@@ -34,7 +34,7 @@ export function QuestionAnswer({ question, answer, onAnswer }: QuestionAnswerPro
           onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             onAnswer(e.target.value, "ESSAY")
           }
-          className="min-h-[200px] border-gray-300 bg-white p-4 text-base"
+          className="min-h-[200px] border-gray-300 bg-card p-4 text-base"
         />
       </div>
     );
@@ -84,7 +84,7 @@ export function QuestionAnswer({ question, answer, onAnswer }: QuestionAnswerPro
             className={`${ROW_BASE} ${selectedId === optionId ? ROW_SELECTED : ROW_IDLE}`}
             onClick={() => onAnswer(optionId, "SINGLE_CHOICE")}
           >
-            <RadioGroupItem value={optionId} id={optionId} className="text-[#0066cc]" />
+            <RadioGroupItem value={optionId} id={optionId} className="text-brand-link" />
             <Label
               htmlFor={optionId}
               className="flex-1 cursor-pointer font-medium text-gray-700"

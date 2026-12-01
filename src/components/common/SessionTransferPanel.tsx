@@ -114,10 +114,10 @@ export default function SessionTransferPanel({ examId }: { examId?: string }) {
     }
   };
   return (
-    <section className="space-y-3 rounded-lg border border-gray-300 bg-white p-4 shadow-sm">
+    <section className="space-y-3 rounded-lg border border-gray-300 bg-card p-4 shadow-sm">
       <h3 ref={heading} tabIndex={-1} className="text-base font-semibold text-neutral-900">{t("staffTitle")}</h3>
       <p className="text-sm text-neutral-500">{t("staffDescription")}</p>
-      {error && <div role="alert" className="space-y-2 text-sm text-red-600"><p>{t(error === "forbidden" ? "forbidden" : "networkError")}</p><Button variant="outline" disabled={refreshing || !!busy} onClick={() => void load()}>{t("retry")}</Button></div>}
+      {error && <div role="alert" className="space-y-2 text-sm text-danger-foreground"><p>{t(error === "forbidden" ? "forbidden" : "networkError")}</p><Button variant="outline" disabled={refreshing || !!busy} onClick={() => void load()}>{t("retry")}</Button></div>}
       {loading && <p role="status" className="text-sm text-neutral-500">{t("loadingRequests")}</p>}
       {!loading && !error && !requests.length && <p className="text-sm text-neutral-500">{t("noRequests")}</p>}
       {requests.map((request) => (
@@ -136,7 +136,7 @@ export default function SessionTransferPanel({ examId }: { examId?: string }) {
         </div>
       ))}
       <AlertDialog open={!!target} onOpenChange={(open) => { if (!open && !approveLock.current) setTarget(null); }}>
-        <AlertDialogContent className="bg-white" onCloseAutoFocus={(event) => {
+        <AlertDialogContent className="bg-card" onCloseAutoFocus={(event) => {
           event.preventDefault();
           const button = trigger.current;
           if (button?.isConnected && !button.matches(":disabled, [aria-disabled='true']") && !button.closest("[inert]")) {
@@ -149,10 +149,10 @@ export default function SessionTransferPanel({ examId }: { examId?: string }) {
             <AlertDialogTitle>{t("approve")}</AlertDialogTitle>
             <AlertDialogDescription>{t("approveDescription", { name: target?.user.full_name ?? "" })}</AlertDialogDescription>
           </AlertDialogHeader>
-          {(approvalError || error) && <p role="alert" className="text-sm text-red-600">{t(approvalError === "forbidden" || error === "forbidden" ? "forbidden" : "networkError")}</p>}
+          {(approvalError || error) && <p role="alert" className="text-sm text-danger-foreground">{t(approvalError === "forbidden" || error === "forbidden" ? "forbidden" : "networkError")}</p>}
           <AlertDialogFooter>
             <AlertDialogCancel disabled={Boolean(busy)}>{t("cancel")}</AlertDialogCancel>
-            <Button className="bg-[#0066cc] text-white hover:bg-[#0052a3]" disabled={Boolean(busy) || error === "forbidden" || approvalError === "forbidden"} onClick={() => void approve()}>
+            <Button className="bg-brand-action text-white hover:bg-brand-hover" disabled={Boolean(busy) || error === "forbidden" || approvalError === "forbidden"} onClick={() => void approve()}>
               {busy ? t("approving") : t("approve")}
             </Button>
           </AlertDialogFooter>

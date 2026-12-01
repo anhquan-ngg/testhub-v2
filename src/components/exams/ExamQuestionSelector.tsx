@@ -164,7 +164,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
     <section className="min-w-0 space-y-4 rounded-xl border border-gray-200 bg-gray-50/50 p-4 sm:p-5" aria-label={t("chooseQuestionsFromTheBank")}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0066cc]">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-link">
             <ListChecks className="size-5" aria-hidden="true" />
           </div>
           <div className="min-w-0 space-y-1">
@@ -178,15 +178,15 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
           <DialogTrigger asChild>
             <Button
               disabled={disabled || !topicId}
-              className="bg-[#0066cc] hover:bg-[#0052a3] text-white"
+              className="bg-brand-action hover:bg-brand-hover text-white"
             >
               {t("selectQuestion")}
             </Button>
           </DialogTrigger>
-          <DialogContent className="flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col gap-0 overflow-hidden border-gray-300 bg-white p-0 sm:max-w-3xl">
+          <DialogContent className="flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] flex-col gap-0 overflow-hidden border-gray-300 bg-card p-0 sm:max-w-3xl">
             <DialogHeader className="shrink-0 border-b border-gray-200 p-5 pr-12 text-left sm:p-6 sm:pr-12">
               <div className="flex items-start gap-3">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0066cc]">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-link">
                   <ListChecks className="size-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 space-y-1">
@@ -214,11 +214,11 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                 >
                   <SelectTrigger
                     id="question-selection-mode"
-                    className="w-full min-w-0 border-gray-300 bg-white"
+                    className="w-full min-w-0 border-gray-300 bg-card"
                   >
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-white border-gray-300">
+                  <SelectContent className="bg-card border-gray-300">
                     <SelectItem value="MANUAL">
                       {t("manualSelection")}
                     </SelectItem>
@@ -264,7 +264,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                             onCheckedChange={() =>
                               handleToggleQuestion(question.id)
                             }
-                            className="mt-1 bg-white border-gray-300"
+                            className="mt-1 bg-card border-gray-300"
                           />
                           <label
                             htmlFor={`question-${question.id}`}
@@ -310,7 +310,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                         value={randomCount}
                         onChange={(e) => setRandomCount(e.target.value)}
                         placeholder="10"
-                        className="bg-white border-gray-300"
+                        className="bg-card border-gray-300"
                       />
                     </div>
                   </div>
@@ -327,7 +327,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                       <Button
                         onClick={handleAddConfigRow}
                         variant="outline"
-                        className="border-gray-300 bg-white hover:bg-gray-50"
+                        className="border-gray-300 bg-card hover:bg-gray-50"
                       >
                         <Plus className="size-4" aria-hidden="true" />
                         {t("addGoodsConfiguration")}
@@ -385,11 +385,11 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                                 >
                                   <SelectTrigger
                                     id={`question-type-${row.id}`}
-                                    className="w-full min-w-0 bg-white border-gray-300"
+                                    className="w-full min-w-0 bg-card border-gray-300"
                                   >
                                     <SelectValue />
                                   </SelectTrigger>
-                                  <SelectContent className="bg-white border-gray-300">
+                                  <SelectContent className="bg-card border-gray-300">
                                     <SelectItem value="SINGLE_CHOICE">
                                       {t("multipleChoice1Answer")}
                                     </SelectItem>
@@ -422,11 +422,11 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                                 >
                                   <SelectTrigger
                                     id={`question-format-${row.id}`}
-                                    className="w-full min-w-0 bg-white border-gray-300"
+                                    className="w-full min-w-0 bg-card border-gray-300"
                                   >
                                     <SelectValue />
                                   </SelectTrigger>
-                                  <SelectContent className="bg-white border-gray-300">
+                                  <SelectContent className="bg-card border-gray-300">
                                     <SelectItem value="KNOWLEDGE">
                                       {t("recognize")}
                                     </SelectItem>
@@ -462,7 +462,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                                   e.target.value === "" ? 0 : Number(e.target.value),
                                 )
                               }
-                              className="w-full bg-white border-gray-300"
+                              className="w-full bg-card border-gray-300"
                             />
                           </div>
                           <div className="pt-[22px]">
@@ -484,7 +484,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                         </div>
                       ))}
                     </div>
-                    <div className="space-y-3 rounded-lg border border-gray-200 bg-white p-4">
+                    <div className="space-y-3 rounded-lg border border-gray-200 bg-card p-4">
                       <div className="space-y-2">
                         <Label htmlFor="distribution-delta">
                           {t("distributionDelta")}
@@ -498,11 +498,11 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
                         >
                           <SelectTrigger
                             id="distribution-delta"
-                            className="w-full min-w-0 bg-white border-gray-300 sm:w-64"
+                            className="w-full min-w-0 bg-card border-gray-300 sm:w-64"
                           >
                             <SelectValue />
                           </SelectTrigger>
-                          <SelectContent className="bg-white border-gray-300">
+                          <SelectContent className="bg-card border-gray-300">
                             {DELTA_OPTIONS.map((option) => (
                               <SelectItem
                                 key={option}
@@ -592,7 +592,7 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
               </p>
               <Button
                 onClick={handleSelectByConfig}
-                className="h-auto min-h-9 whitespace-normal bg-[#0066cc] py-2 leading-snug text-white hover:bg-[#0052a3]"
+                className="h-auto min-h-9 whitespace-normal bg-brand-action py-2 leading-snug text-white hover:bg-brand-hover"
               >
                 {t("confirmSelection")}
               </Button>
@@ -602,16 +602,16 @@ export function ExamQuestionSelector({ topicId, title, value, onChange, disabled
       </div>
       {topicId && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="rounded-md border border-gray-200 bg-white px-2.5 py-1 text-neutral-600">
+          <span className="rounded-md border border-gray-200 bg-card px-2.5 py-1 text-neutral-600">
             {modeLabel}
           </span>
-          <span className="rounded-md bg-blue-50 px-2.5 py-1 font-medium text-[#0066cc]" aria-live="polite">
+          <span className="rounded-md bg-blue-50 px-2.5 py-1 font-medium text-brand-link" aria-live="polite">
             {t("configuredQuestionCount", { count: activeCount })}
           </span>
         </div>
       )}
       {topicId && questionSelectionMode === "MANUAL" && selectedQuestions.length > 0 && (
-        <div className="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div className="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 bg-card">
           {selectedQuestions.slice(0, 5).map((id, index) => (
             <div key={id} className="flex items-start gap-3 p-3">
               <span className="pt-1 text-xs text-neutral-400">{index + 1}.</span>
