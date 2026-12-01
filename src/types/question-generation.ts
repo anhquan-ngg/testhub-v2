@@ -9,6 +9,40 @@ export type QuestionGenerationConfig = {
   count: number;
 };
 
+export type GenerationReadingLevel = "GENERAL" | "BASIC" | "ACADEMIC";
+export type GenerationOutputLanguage = "vi" | "en";
+export type ReviseAction =
+  | "EASIER"
+  | "HARDER"
+  | "NEW_DISTRACTORS"
+  | "STANDALONE";
+
+/** Style preferences; they never change evidence or answer rules. */
+export type GenerationOptions = {
+  teacher_note?: string | null;
+  output_language: GenerationOutputLanguage;
+  reading_level: GenerationReadingLevel;
+};
+
+export type QuestionShareLink = {
+  id: string;
+  created_at?: string;
+  include_answers: boolean;
+  expires_at: string;
+};
+
+export type SharedQuestionSet = {
+  title: string;
+  include_answers: boolean;
+  expires_at: string;
+  questions: {
+    number: number;
+    text: string;
+    multiple: boolean;
+    options: { text: string; isCorrect?: boolean }[];
+  }[];
+};
+
 /** text-generation.v1: command accepted by the NestJS batch endpoint. */
 export type TextQuestionGenerationCommand = {
   topic_id: string;

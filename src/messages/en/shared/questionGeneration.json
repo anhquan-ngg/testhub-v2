@@ -23,7 +23,7 @@
       "NO_TEXT": "No readable source text. Check the source or request OCR explicitly.",
       "TITLE_ONLY": "Only titles/headings were found. Include pages with factual body content.",
       "OCR_INCOMPLETE": "Selected source pages still have incomplete OCR. Review per-page outcomes and supplement the saved source explicitly.",
-      "INSUFFICIENT_DEPTH": "The source lacks sufficient factual depth for the requested cognitive format. Widen the source or revise the objective/format.",
+      "INSUFFICIENT_DEPTH": "The source lacks enough facts for this request. A multiple-answer question needs more facts than a single-answer one at the same cognitive level: switch it to single answer, widen the source pages/slides or lower the cognitive level.",
       "SOURCE_MISSING": "Selected source content is missing. Restore access or choose available source pages.",
       "UNKNOWN": "The evidence checker could not establish a safe result. Approval remains blocked. Reload, verify the selected source and retry approval explicitly; do not treat an unknown status as a pass.",
       "OBJECTIVE_MISMATCH": "The objective/topic does not appear in the selected source pages. Revise the source pages or the objective."
@@ -106,7 +106,7 @@
       "saveFirst": "Save your matrix and source-page edits before requesting OCR.",
       "start": "Request OCR supplement",
       "confirmHint": "Confirm a separate OCR request for this saved plan revision. Repeating a request for the same revision resumes the same new version.",
-      "consent": "I agree to send these source pages to the external OCR provider (Google). After extraction, I can explicitly request a NEW plan, which sends source content for preparation and creates a new index. This does not approve or generate questions.",
+      "consent": "I agree to send these source pages to the external OCR provider. After extraction, I can explicitly request a NEW plan, which sends source content for preparation and creates a new index. This does not approve or generate questions.",
       "cancel": "Cancel",
       "confirm": "Confirm and start OCR",
       "requesting": "Requesting...",
@@ -134,6 +134,7 @@
       "title": "Per-question evidence check",
       "hint": "Checks the saved revision with local rules before approval. It does not edit, approve, run OCR or generate questions, and calls no additional model.",
       "run": "Check evidence",
+      "checking": "Checking evidence…",
       "state": {
         "unavailable": "The source could not be checked right now. The saved plan is unchanged; try again later. This does not mean the document lacks evidence.",
         "stale": "The plan changed or is not ready for checking. Reload the plan and check again.",
@@ -163,7 +164,7 @@
         "NO_TEXT": "No readable text; check the source or request OCR explicitly.",
         "TITLE_ONLY": "Pages only have titles/agenda; choose pages with facts or examples.",
         "OCR_INCOMPLETE": "OCR for the source pages is not finished.",
-        "INSUFFICIENT_DEPTH": "Not enough facts for this cognitive level; widen the source or lower the level.",
+        "INSUFFICIENT_DEPTH": "The source lacks enough facts for this cognitive level or question type. A multiple-answer question needs more facts than a single-answer one: switch it to single answer, widen the source or lower the cognitive level.",
         "SOURCE_MISSING": "A selected page/slide is missing.",
         "OBJECTIVE_MISMATCH": "Objective and topic do not match the source pages; change the pages or the objective.",
         "UNKNOWN": "Result unknown; do not treat it as a pass."
@@ -175,6 +176,21 @@
         "PLAN_MATRIX_CONFIG_MISMATCH": "The matrix no longer matches the requested type/cognitive quotas.",
         "PLAN_HIGHER_COGNITION_REQUIRES_EVIDENCE": "Applying/Advanced levels need source examples or procedures, not just definitions."
       }
+    },
+    "actionErrors": {
+      "PLAN_MATRIX_CONFIG_MISMATCH": "Cannot approve: the matrix no longer matches the question types and cognitive levels requested when the plan was created. Restore each type and level to the requested count, then save.",
+      "PLAN_MATRIX_TOTAL_MISMATCH": "Cannot approve: the matrix total differs from the requested number of questions. Adjust it to the requested count and save.",
+      "PLAN_REVISION_CONFLICT": "The plan changed elsewhere (for example in another tab) or is no longer in an allowed state. Reload the plan to get the latest revision and try again."
+    },
+    "configMismatch": {
+      "title": "The matrix does not match the original request",
+      "hint": "The plan must keep the exact counts per type and cognitive level requested at creation. Move questions between rows to match, then save; approval stays blocked until then.",
+      "item": "{type} · {level}: requested {requested}, matrix has {planned}"
+    },
+    "approveBlocked": {
+      "total": "Cannot approve: the matrix total differs from the requested number of questions.",
+      "config": "Cannot approve: the matrix does not match the requested question types and cognitive levels (see details above).",
+      "ambiguous": "Cannot approve: a chapter ambiguously matches a chapter in the bank. Rename it and save again."
     }
   },
   "title": "AI question generation",
@@ -239,7 +255,7 @@
     "hint": "Questions are generated in row order. Up to {rows} rows and {max} questions per run. Multiple-choice questions have 2–3 correct answers."
   },
   "configSummary": "{count} × {type} · {format}",
-  "consent": "I have permission to use this document and consent to processing, storing and sending its content and my knowledge focus to Google for embedding and question generation.",
+  "consent": "I have permission to use this document and consent to processing, storing and sending its content and my knowledge focus for embedding and question generation.",
   "generate": "Generate drafts",
   "invalidCommand": "Choose a topic, attach a PDF/PPTX up to 20 MB, configure up to 20 rows totalling 1-20 questions and consent to AI processing.",
   "targetError": "Topics/chapters could not be loaded. Reload the page to retry.",
@@ -252,6 +268,22 @@
   "emptyTitle": "Your drafts will appear here",
   "emptyDescription": "Choose a document and propose a matrix above to get started, or open a recent batch to continue reviewing questions.",
   "reviewTitle": "Review drafts",
+  "planContext": {
+    "title": "Context from the plan",
+    "hint": "Reference information, not part of the question.",
+    "topic": "Knowledge topic",
+    "objective": "Learning objective"
+  },
+  "reviewWorkspace": {
+    "questions": "Generated questions",
+    "range": "Showing {start}–{end} of {total} questions",
+    "requested": "{count, plural, one {# question requested} other {# questions requested}}",
+    "page": "Page {page} of {total}",
+    "batchId": "Batch ID: {id}",
+    "drafts": "Drafts",
+    "approved": "Approved",
+    "saved": "Saved"
+  },
   "reload": "Reload",
   "loading": "Loading…",
   "loadError": "Data could not be loaded, or access is no longer available. Reload to check.",
@@ -274,7 +306,6 @@
   },
   "completed": "This batch is complete. Saved questions show their bank IDs below.",
   "reviewHint": "AI can make mistakes. Check the content, answers and cognitive level before approving. Only approved, selected questions are saved.",
-  "summary": "{total} drafts · {approved} approved · {committed} saved",
   "selectApproved": "Select all approved questions",
   "commitSelected": "Save {count} selected questions",
   "questionNumber": "Question {number}",
@@ -317,5 +348,111 @@
     "REJECTED": "Rejected",
     "COMMITTED": "In question bank",
     "SKIPPED": "Skipped"
+  },
+  "draftQuality": {
+    "AI_STEM_REFERS_TO_SOURCE": "The stem refers to the document, a slide or a page, so an examinee has no context to answer. Rewrite it to stand alone before approving.",
+    "AI_CORRECT_OPTION_STANDS_OUT": "The correct option is much longer than the distractors, which makes it easy to guess. Balance the lengths or make the distractors more plausible.",
+    "AI_OPTIONS_NOT_DISTINCT": "Two options are identical or nearly identical. Edit them so each option differs."
+  },
+  "presets": {
+    "title": "Question set purpose",
+    "hint": "Pick a cognitive-level mix quickly; you can still edit each row below.",
+    "totalLabel": "Questions",
+    "custom": "Custom",
+    "items": {
+      "REVIEW": {
+        "name": "Concept review",
+        "description": "Recall and understand core concepts."
+      },
+      "DEEP": {
+        "name": "Deep understanding",
+        "description": "Explain, compare and apply basics."
+      },
+      "PRACTICE": {
+        "name": "Skill practice",
+        "description": "Scenarios and applied problems."
+      },
+      "ANALYSIS": {
+        "name": "Analysis",
+        "description": "Analyze, evaluate and reason."
+      }
+    }
+  },
+  "options": {
+    "title": "Generation options",
+    "hint": "These only affect wording, never evidence or answer rules.",
+    "note": "Lecturer note for the AI",
+    "notePlaceholder": "E.g. focus on worked examples; do not ask about slide structure.",
+    "noteCount": "{count}/{max} characters",
+    "language": "Question language",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "level": "Reading level",
+    "levels": {
+      "GENERAL": "General",
+      "BASIC": "Easy to read",
+      "ACADEMIC": "Academic"
+    }
+  },
+  "revise": {
+    "title": "Revise with AI",
+    "working": "Revising…",
+    "hint": "The AI rewrites only the stem and options using this question's own citations. Review it again afterwards.",
+    "actions": {
+      "EASIER": "Easier",
+      "HARDER": "Harder",
+      "NEW_DISTRACTORS": "New distractors",
+      "STANDALONE": "Rewrite without document references"
+    },
+    "done": "Question revised. Please review it again.",
+    "failed": "The AI could not revise this question. Retry or edit it by hand.",
+    "invalid": "The AI returned an invalid question, so it was not saved.",
+    "conflict": "The question changed. Reload and try again."
+  },
+  "export": {
+    "title": "Export question set",
+    "hint": "Includes every question that is not rejected.",
+    "docx": "Download Word (.docx)",
+    "pdf": "Download PDF",
+    "answers": "Include answers",
+    "working": "Preparing file…",
+    "failed": "Could not create the file. Try again later.",
+    "empty": "There are no questions to export yet."
+  },
+  "share": {
+    "title": "Read-only sharing",
+    "hint": "Anyone with the link can view the questions without signing in. Source citations are never shared.",
+    "withAnswers": "Show answers on the link",
+    "ttl": "Expires after",
+    "ttlOptions": {
+      "1": "1 day",
+      "7": "7 days",
+      "30": "30 days"
+    },
+    "create": "Create link",
+    "created": "The link is shown only once. Copy it now.",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "active": "Active links",
+    "none": "No links yet.",
+    "expires": "Expires {date}",
+    "answersShown": "With answers",
+    "answersHidden": "No answers",
+    "revoke": "Revoke",
+    "revoked": "Link revoked",
+    "failed": "Could not process the share link.",
+    "loading": "Loading share links…",
+    "listFailed": "Could not load share links.",
+    "retry": "Try again"
+  },
+  "shared": {
+    "title": "Shared question set",
+    "expires": "Link expires {date}",
+    "multiple": "Select all correct answers",
+    "answerKey": "Answer key",
+    "notFound": "This link does not exist, has expired or was revoked.",
+    "loading": "Loading…"
   }
 }

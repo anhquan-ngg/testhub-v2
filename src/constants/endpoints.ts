@@ -43,6 +43,13 @@ export const ENDPOINTS = {
     REVIEW: (id: string, itemId: string) =>
       `/question-generation-batches/${id}/items/${itemId}/review`,
     COMMIT: (id: string) => `/question-generation-batches/${id}/commit`,
+    REVISE: (id: string, itemId: string) =>
+      `/question-generation-batches/${id}/items/${itemId}/revise`,
+    EXPORT: (id: string) => `/question-generation-batches/${id}/export`,
+    SHARES: (id: string) => `/question-generation-batches/${id}/shares`,
+    SHARE: (id: string, shareId: string) =>
+      `/question-generation-batches/${id}/shares/${shareId}`,
+    SHARED: (token: string) => `/shared-question-sets/${token}`,
   },
   KNOWLEDGE_PLANS: {
     OCR: (id: string) => `/question-generation-plans/${id}/ocr`,

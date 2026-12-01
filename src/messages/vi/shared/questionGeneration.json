@@ -23,7 +23,7 @@
       "NO_TEXT": "Không có văn bản đọc được. Hãy kiểm tra nguồn hoặc chủ động yêu cầu OCR.",
       "TITLE_ONLY": "Chỉ có tiêu đề/đề mục. Hãy chọn trang có nội dung và dữ kiện.",
       "OCR_INCOMPLETE": "OCR của các trang nguồn đã chọn chưa hoàn tất. Hãy xem kết quả từng trang và chủ động bổ sung nguồn đã lưu.",
-      "INSUFFICIENT_DEPTH": "Nguồn chưa có đủ dữ kiện cho mức nhận thức yêu cầu. Hãy mở rộng nguồn hoặc sửa mục tiêu/mức nhận thức.",
+      "INSUFFICIENT_DEPTH": "Nguồn chưa đủ dữ kiện cho yêu cầu này. Câu nhiều đáp án cần nhiều dữ kiện hơn câu một đáp án ở cùng mức nhận thức: hãy đổi sang một đáp án, mở rộng trang/slide nguồn hoặc hạ mức nhận thức.",
       "SOURCE_MISSING": "Thiếu nội dung nguồn đã chọn. Hãy khôi phục quyền truy cập hoặc chọn trang nguồn còn khả dụng.",
       "UNKNOWN": "Bộ kiểm tra chưa xác định được kết quả an toàn. Chưa thể xác nhận kế hoạch. Hãy tải lại, kiểm tra nguồn và chủ động xác nhận lại; không coi trạng thái chưa rõ là đạt.",
       "OBJECTIVE_MISMATCH": "Mục tiêu/chủ đề chưa thấy xuất hiện trong các trang nguồn đã chọn. Hãy sửa trang nguồn hoặc mục tiêu."
@@ -106,7 +106,7 @@
       "saveFirst": "Hãy lưu các thay đổi ma trận và trang nguồn trước khi yêu cầu OCR.",
       "start": "Yêu cầu bổ sung OCR",
       "confirmHint": "Xác nhận OCR riêng cho phiên bản kế hoạch đã lưu. Gửi lại cùng phiên bản kế hoạch sẽ dùng lại cùng phiên bản tài liệu mới.",
-      "consent": "Tôi đồng ý gửi các trang nguồn đến nhà cung cấp OCR bên ngoài (Google). Sau trích xuất, tôi có thể chủ động tạo kế hoạch MỚI; thao tác đó gửi nội dung nguồn để chuẩn bị và tạo chỉ mục mới. Thao tác này không xác nhận hay sinh câu hỏi.",
+      "consent": "Tôi đồng ý gửi các trang nguồn đến nhà cung cấp OCR bên ngoài. Sau trích xuất, tôi có thể chủ động tạo kế hoạch MỚI; thao tác đó gửi nội dung nguồn để chuẩn bị và tạo chỉ mục mới. Thao tác này không xác nhận hay sinh câu hỏi.",
       "cancel": "Hủy",
       "confirm": "Xác nhận và bắt đầu OCR",
       "requesting": "Đang gửi yêu cầu...",
@@ -134,6 +134,7 @@
       "title": "Kiểm tra bằng chứng theo từng câu",
       "hint": "Kiểm tra bản đã lưu bằng bộ quy tắc cục bộ trước khi xác nhận. Không chỉnh sửa, xác nhận, OCR hay sinh câu hỏi, và không gọi thêm mô hình.",
       "run": "Kiểm tra bằng chứng",
+      "checking": "Đang kiểm tra bằng chứng…",
       "state": {
         "unavailable": "Chưa kiểm tra được nguồn lúc này. Kế hoạch đã lưu không đổi; hãy thử lại sau. Đây không phải kết luận rằng tài liệu thiếu bằng chứng.",
         "stale": "Kế hoạch đã thay đổi hoặc chưa sẵn sàng để kiểm tra. Hãy tải lại kế hoạch rồi kiểm tra lại.",
@@ -163,7 +164,7 @@
         "NO_TEXT": "Trang chưa có văn bản đọc được; hãy kiểm tra nguồn hoặc chủ động yêu cầu OCR.",
         "TITLE_ONLY": "Các trang chỉ có tiêu đề/mục lục; hãy chọn trang có dữ kiện hoặc ví dụ.",
         "OCR_INCOMPLETE": "OCR của trang nguồn chưa hoàn tất.",
-        "INSUFFICIENT_DEPTH": "Nguồn chưa đủ dữ kiện cho mức nhận thức này; hãy mở rộng nguồn hoặc hạ mức nhận thức.",
+        "INSUFFICIENT_DEPTH": "Nguồn chưa đủ dữ kiện cho mức nhận thức hoặc loại câu này. Câu nhiều đáp án cần nhiều dữ kiện hơn câu một đáp án: hãy đổi sang một đáp án, mở rộng nguồn hoặc hạ mức nhận thức.",
         "SOURCE_MISSING": "Thiếu trang/slide nguồn đã chọn.",
         "OBJECTIVE_MISMATCH": "Mục tiêu và chủ đề không khớp nội dung trang nguồn; hãy đổi trang nguồn hoặc sửa mục tiêu.",
         "UNKNOWN": "Chưa xác định được kết quả; không coi là đạt."
@@ -175,6 +176,21 @@
         "PLAN_MATRIX_CONFIG_MISMATCH": "Ma trận không còn khớp loại câu/mức nhận thức đã yêu cầu.",
         "PLAN_HIGHER_COGNITION_REQUIRES_EVIDENCE": "Mức Vận dụng/Nâng cao cần nguồn có ví dụ hoặc quy trình, không chỉ định nghĩa."
       }
+    },
+    "actionErrors": {
+      "PLAN_MATRIX_CONFIG_MISMATCH": "Chưa thể xác nhận: ma trận không còn khớp loại câu và mức nhận thức đã yêu cầu khi tạo kế hoạch. Hãy đưa số câu của từng loại và mức về đúng yêu cầu, rồi lưu lại.",
+      "PLAN_MATRIX_TOTAL_MISMATCH": "Chưa thể xác nhận: tổng số câu của ma trận khác số câu đã yêu cầu. Hãy chỉnh cho đủ số câu rồi lưu lại.",
+      "PLAN_REVISION_CONFLICT": "Kế hoạch đã thay đổi ở nơi khác (ví dụ tab khác) hoặc không còn ở trạng thái cho phép. Hãy tải lại kế hoạch để lấy phiên bản mới nhất rồi thử lại."
+    },
+    "configMismatch": {
+      "title": "Ma trận không khớp yêu cầu ban đầu",
+      "hint": "Kế hoạch phải giữ đúng số câu theo loại và mức nhận thức đã yêu cầu khi tạo. Hãy chuyển câu giữa các hàng cho khớp rồi lưu; chưa thể xác nhận cho tới lúc đó.",
+      "item": "{type} · {level}: yêu cầu {requested}, ma trận có {planned}"
+    },
+    "approveBlocked": {
+      "total": "Không thể xác nhận: tổng số câu của ma trận khác số câu đã yêu cầu.",
+      "config": "Không thể xác nhận: ma trận không khớp loại câu và mức nhận thức đã yêu cầu (xem chi tiết phía trên).",
+      "ambiguous": "Không thể xác nhận: có chương trùng khớp mơ hồ với chương trong ngân hàng. Hãy đổi tên chương rồi lưu lại."
     }
   },
   "title": "Sinh câu hỏi bằng AI",
@@ -252,6 +268,22 @@
   "emptyTitle": "Bản nháp sẽ xuất hiện tại đây",
   "emptyDescription": "Chọn tài liệu và đề xuất ma trận ở trên để bắt đầu, hoặc mở một lô gần đây để tiếp tục duyệt câu hỏi.",
   "reviewTitle": "Duyệt bản nháp",
+  "planContext": {
+    "title": "Ngữ cảnh từ kế hoạch",
+    "hint": "Thông tin tham chiếu, không phải nội dung câu hỏi.",
+    "topic": "Chủ đề kiến thức",
+    "objective": "Mục tiêu học tập"
+  },
+  "reviewWorkspace": {
+    "questions": "Danh sách câu hỏi được sinh",
+    "range": "Hiển thị {start}–{end} / {total} câu",
+    "requested": "{count} câu yêu cầu",
+    "page": "Trang {page}/{total}",
+    "batchId": "Mã lô: {id}",
+    "drafts": "Bản nháp",
+    "approved": "Đã duyệt",
+    "saved": "Đã lưu"
+  },
   "reload": "Tải lại",
   "loading": "Đang tải…",
   "loadError": "Không tải được dữ liệu hoặc bạn không còn quyền truy cập. Tải lại để kiểm tra.",
@@ -274,7 +306,6 @@
   },
   "completed": "Đã xử lý xong lô. Các câu đã lưu có mã ngân hàng bên dưới.",
   "reviewHint": "AI có thể sai. Đọc nội dung, đáp án và mức nhận thức trước khi duyệt. Chỉ câu đã duyệt và được chọn mới được lưu.",
-  "summary": "{total} bản nháp · {approved} đã duyệt · {committed} đã lưu",
   "selectApproved": "Chọn tất cả câu đã duyệt",
   "commitSelected": "Lưu {count} câu đã chọn",
   "questionNumber": "Câu {number}",
@@ -306,7 +337,7 @@
     "WAITING_SOURCE": "Đang chuẩn bị tài liệu",
     "QUEUED": "Chờ xử lý",
     "GENERATING": "Đang sinh",
-    "REVIEW_REQUIRED": "Chờ review",
+    "REVIEW_REQUIRED": "Chờ duyệt",
     "FAILED": "Thất bại",
     "COMPLETED": "Hoàn tất"
   },
@@ -317,5 +348,111 @@
     "REJECTED": "Đã từ chối",
     "COMMITTED": "Đã vào ngân hàng",
     "SKIPPED": "Đã bỏ qua"
+  },
+  "draftQuality": {
+    "AI_STEM_REFERS_TO_SOURCE": "Đề bài nhắc tới tài liệu, slide hoặc trang nguồn nên thí sinh không có ngữ cảnh để trả lời. Hãy chỉnh đề cho tự đứng được trước khi duyệt.",
+    "AI_CORRECT_OPTION_STANDS_OUT": "Đáp án đúng dài hơn hẳn các phương án nhiễu nên dễ bị đoán. Hãy cân bằng độ dài hoặc làm nhiễu hợp lý hơn.",
+    "AI_OPTIONS_NOT_DISTINCT": "Có phương án trùng nhau hoặc gần như trùng. Hãy chỉnh để mỗi phương án khác biệt."
+  },
+  "presets": {
+    "title": "Mục đích bộ đề",
+    "hint": "Chọn nhanh cơ cấu mức nhận thức; bạn vẫn có thể chỉnh từng dòng bên dưới.",
+    "totalLabel": "Số câu",
+    "custom": "Tùy chỉnh",
+    "items": {
+      "REVIEW": {
+        "name": "Ôn khái niệm",
+        "description": "Ghi nhớ và hiểu các khái niệm cốt lõi."
+      },
+      "DEEP": {
+        "name": "Hiểu sâu",
+        "description": "Giải thích, so sánh và vận dụng cơ bản."
+      },
+      "PRACTICE": {
+        "name": "Luyện vận dụng",
+        "description": "Tình huống và bài toán áp dụng."
+      },
+      "ANALYSIS": {
+        "name": "Phân tích",
+        "description": "Phân tích, đánh giá và lập luận."
+      }
+    }
+  },
+  "options": {
+    "title": "Tùy chọn sinh câu hỏi",
+    "hint": "Chỉ ảnh hưởng cách diễn đạt, không làm thay đổi bằng chứng hay quy tắc đáp án.",
+    "note": "Ghi chú của giảng viên cho AI",
+    "notePlaceholder": "Ví dụ: tập trung vào ví dụ minh họa, không hỏi về cấu trúc slide.",
+    "noteCount": "{count}/{max} ký tự",
+    "language": "Ngôn ngữ câu hỏi",
+    "languages": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    },
+    "level": "Độ khó khi đọc",
+    "levels": {
+      "GENERAL": "Thông thường",
+      "BASIC": "Dễ đọc",
+      "ACADEMIC": "Học thuật"
+    }
+  },
+  "revise": {
+    "title": "Chỉnh bằng AI",
+    "working": "Đang chỉnh…",
+    "hint": "AI chỉ viết lại đề và phương án dựa trên trích dẫn của chính câu này. Câu sau khi chỉnh cần duyệt lại.",
+    "actions": {
+      "EASIER": "Dễ hơn",
+      "HARDER": "Khó hơn",
+      "NEW_DISTRACTORS": "Đổi đáp án nhiễu",
+      "STANDALONE": "Viết lại không nhắc tài liệu"
+    },
+    "done": "Đã chỉnh câu hỏi. Hãy duyệt lại.",
+    "failed": "AI chưa chỉnh được câu này. Thử lại hoặc sửa tay.",
+    "invalid": "AI trả về câu hỏi không hợp lệ nên không được lưu.",
+    "conflict": "Câu hỏi đã thay đổi. Hãy tải lại rồi thử lại."
+  },
+  "export": {
+    "title": "Xuất bộ đề",
+    "hint": "Gồm các câu chưa bị từ chối.",
+    "docx": "Tải Word (.docx)",
+    "pdf": "Tải PDF",
+    "answers": "Kèm đáp án",
+    "working": "Đang tạo tệp…",
+    "failed": "Không tạo được tệp. Thử lại sau.",
+    "empty": "Chưa có câu nào để xuất."
+  },
+  "share": {
+    "title": "Chia sẻ chỉ đọc",
+    "hint": "Người có liên kết xem được câu hỏi mà không cần đăng nhập. Nguồn trích dẫn không được chia sẻ.",
+    "withAnswers": "Hiện đáp án trong liên kết",
+    "ttl": "Hết hạn sau",
+    "ttlOptions": {
+      "1": "1 ngày",
+      "7": "7 ngày",
+      "30": "30 ngày"
+    },
+    "create": "Tạo liên kết",
+    "created": "Liên kết chỉ hiển thị một lần. Hãy sao chép ngay.",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép liên kết",
+    "active": "Liên kết đang hoạt động",
+    "none": "Chưa có liên kết nào.",
+    "expires": "Hết hạn {date}",
+    "answersShown": "Có đáp án",
+    "answersHidden": "Không đáp án",
+    "revoke": "Thu hồi",
+    "revoked": "Đã thu hồi liên kết",
+    "failed": "Không xử lý được liên kết chia sẻ.",
+    "loading": "Đang tải liên kết chia sẻ…",
+    "listFailed": "Không tải được danh sách liên kết chia sẻ.",
+    "retry": "Thử lại"
+  },
+  "shared": {
+    "title": "Bộ câu hỏi được chia sẻ",
+    "expires": "Liên kết hết hạn {date}",
+    "multiple": "Chọn tất cả đáp án đúng",
+    "answerKey": "Đáp án",
+    "notFound": "Liên kết không tồn tại, đã hết hạn hoặc đã bị thu hồi.",
+    "loading": "Đang tải…"
   }
 }

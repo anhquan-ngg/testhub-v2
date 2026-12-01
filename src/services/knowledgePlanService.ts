@@ -7,6 +7,7 @@ import type {
   PlanNode,
 } from "@/types/knowledge-plan";
 import type {
+  GenerationOptions,
   GenerationPage,
   QuestionGenerationConfig,
 } from "@/types/question-generation";
@@ -97,11 +98,18 @@ export const knowledgePlanService = {
       })
     ).data;
   },
-  async generate(plan: KnowledgePlan, key: string) {
+  async generate(
+    plan: KnowledgePlan,
+    key: string,
+    generationOptions?: GenerationOptions,
+  ) {
     return (
       await apiClient.post<{ batch_id: string }>(
         `${base}/${plan.id}/generate`,
-        { revision: plan.revision },
+        {
+          revision: plan.revision,
+          ...(generationOptions ? { generation_options: generationOptions } : {}),
+        },
         { headers: { "Idempotency-Key": key } },
       )
     ).data;

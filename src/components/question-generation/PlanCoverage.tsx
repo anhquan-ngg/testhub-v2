@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { ChevronDown, ClipboardCheck } from "lucide-react";
 import { useEnumLabels } from "@/i18n/useEnumLabels";
 import type { FrozenPlan } from "@/types/knowledge-plan";
 import type { QuestionGenerationItem } from "@/types/question-generation";
@@ -28,20 +29,19 @@ export function PlanCoverage({
     return names.join(" / ");
   };
   return (
-    <details
-      className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 text-sm shadow-sm sm:p-5"
-      open
-    >
-      <summary className="cursor-pointer font-semibold text-neutral-900">
-        {t("coverage")}
+    <details className="group min-w-0 rounded-xl border border-border bg-card text-sm shadow-sm">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-4 py-2 font-semibold text-foreground hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+        <ClipboardCheck className="size-4 shrink-0 text-accent-700" aria-hidden="true" />
+        <span className="min-w-0 flex-1">{t("coverage")}</span>
+        <ChevronDown className="size-4 shrink-0 text-accent-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <ul className="mt-3 space-y-3">
+      <ul className="space-y-2 border-t border-border p-3 sm:p-4" role="list">
         {plan.items.map((cell) => {
           const drafts = items.filter((item) => item.plan_item_id === cell.id);
           return (
             <li
               key={cell.id}
-              className="rounded-md border border-gray-200 bg-gray-50/60 p-3"
+              className="rounded-lg border border-border bg-neutral-50 p-3 [overflow-wrap:anywhere]"
             >
               <p className="flex flex-wrap items-center gap-2 font-medium text-neutral-900">
                 {path(cell.node_id)}

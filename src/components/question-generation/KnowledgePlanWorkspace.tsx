@@ -16,6 +16,7 @@ import type {
   PlanMatrix,
   SourceUnit,
 } from "@/types/knowledge-plan";
+import type { GenerationOptions } from "@/types/question-generation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -37,9 +38,13 @@ import { planStatusClass } from "./generation-style";
 import { PlanOcrRecovery } from "./PlanOcrRecovery";
 import { PlanSourceProgress } from "./PlanSourceProgress";
 import { PlanEvidencePreview } from "./PlanEvidencePreview";
+import { configMismatches } from "./plan-config";
 
 const unitKey = (unit: SourceUnit) => `${unit.kind}:${unit.position}`;
 const unitText = (units: SourceUnit[]) => units.map(unitKey).join(", ");
+
+const actionErrorCodes = ["PLAN_MATRIX_CONFIG_MISMATCH", "PLAN_MATRIX_TOTAL_MISMATCH"] as const;
+type ActionErrorCode = (typeof actionErrorCodes)[number] | "PLAN_REVISION_CONFLICT";
 
 type EvidenceGap = { row_id: string; node_name: string; body_chars: number; substantive_chars?: number; fact_count?: number; reason: string; formats: string[] };
 
@@ -52,7 +57,8 @@ function evidenceGaps(details: unknown): EvidenceGap[] {
     body_chars: typeof value.body_chars === "number" && Number.isFinite(value.body_chars) ? value.body_chars : 0,
     substantive_chars: typeof value.substantive_chars === "number" && Number.isFinite(value.substantive_chars) ? value.substantive_chars : undefined,
     fact_count: typeof value.fact_count === "number" && Number.isFinite(value.fact_count) ? value.fact_count : undefined,
-    reason: typeof value.reason === "string" ? value.reason : typeof value.status === "string" ? value.status : "UNKNOWN",
+    // `status` is the display category; `reason` may be a finer-grained checker code the UI does not translate.
+    reason: typeof value.status === "string" ? value.status : typeof value.reason === "string" ? value.reason : "UNKNOWN",
     formats: Array.isArray(value.formats) ? value.formats.filter((format): format is string => typeof format === "string") : [],
   }));
 }
@@ -107,11 +113,13 @@ function UnitInput({
 /** Source outline and topic × cognition review. No chapter is created by this component. */
 export function KnowledgePlanWorkspace({
   planId,
+  generationOptions,
   disabled,
   onGenerated,
   onPlanChange,
 }: {
   planId: string | null;
+  generationOptions?: GenerationOptions;
   disabled: boolean;
   onGenerated: (id: string) => void;
   onPlanChange?: (plan: KnowledgePlan | null) => void;
@@ -143,18 +151,23 @@ export function KnowledgePlanWorkspace({
   const [mutationBusy, setBusy] = useState(false),
     [ocrPlanBusy, setOcrPlanBusy] = useState(false),
     [error, setError] = useState(false),
+    [actionError, setActionError] = useState<string | null>(null),
     [evidence, setEvidence] = useState<EvidenceGap[] | null>(null),
     [evidenceUnavailable, setEvidenceUnavailable] = useState(false);
   const busy = mutationBusy || ocrPlanBusy;
+  // A key is bound to the options it was created with; the server rejects a key reused for a different request.
+  const optionsSignature = JSON.stringify(generationOptions ?? null);
   const lock = useRef(false),
     generationKey = useRef<{
       plan: string;
       revision: number;
+      options: string;
       key: string;
     } | null>(null);
   const newBatchKey = useRef<{
     plan: string;
     revision: number;
+    options: string;
     key: string;
   } | null>(null);
   const form = useForm<PlanMatrix>({
@@ -226,6 +239,7 @@ export function KnowledgePlanWorkspace({
     lock.current = true;
     setBusy(true);
     setError(false);
+    setActionError(null);
     setEvidence(null);
     setEvidenceUnavailable(false);
     try {
@@ -235,6 +249,11 @@ export function KnowledgePlanWorkspace({
       if (data && typeof data === "object" && "code" in data && typeof data.code === "string" && data.code.startsWith("PLAN_EVIDENCE_")) {
         setEvidence(evidenceGaps("details" in data ? data.details : null));
         setEvidenceUnavailable(data.code === "PLAN_EVIDENCE_CHECK_UNAVAILABLE");
+      } else if (data && typeof data === "object" && "message" in data && typeof data.message === "string" &&
+        (actionErrorCodes as readonly string[]).includes(data.message)) {
+        setActionError(data.message);
+      } else if (axios.isAxiosError(caught) && caught.response?.status === 409) {
+        setActionError("PLAN_REVISION_CONFLICT");
       } else {
         setError(true);
       }
@@ -287,7 +306,18 @@ export function KnowledgePlanWorkspace({
     JSON.stringify(matrix.nodes) !== JSON.stringify(plan.matrix.nodes);
   const orphanRows = matrix.rows.some((row) => !nodeIds.has(row.node_id));
   const totalMismatch = targetTotal !== null && total !== targetTotal;
+  const mismatchedQuotas = plan ? configMismatches(matrix, plan.question_configs) : [];
+  const configMismatch = mismatchedQuotas.length > 0;
   const matrixStale = chaptersChanged || orphanRows || totalMismatch;
+  const approveBlockReason = isDirty
+    ? "unsaved"
+    : totalMismatch
+      ? "total"
+      : configMismatch
+        ? "config"
+        : plan?.chapter_matches?.some((match) => match.ambiguous)
+          ? "ambiguous"
+          : null;
   const removeNode = (id: string) => {
     const removed = new Set([id]);
     let previous = 0;
@@ -310,11 +340,11 @@ export function KnowledgePlanWorkspace({
     );
   };
   return (
-    <Card className="min-w-0 gap-0 overflow-hidden border-gray-200 bg-white py-0 shadow-sm">
-      <CardHeader className="border-b border-gray-100 p-4 sm:p-5">
-        <CardTitle className="flex items-center gap-2 text-base text-neutral-900">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-            <Network className="size-4" />
+    <Card id="generation-plan" tabIndex={-1} className="min-w-0 scroll-mt-20 gap-0 overflow-hidden border-border bg-card py-0 shadow-sm">
+      <CardHeader className="border-b border-border p-4 sm:p-5">
+        <CardTitle className="flex items-center gap-2 text-base text-foreground">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-accent-700">
+            <Network className="size-4" aria-hidden="true" />
           </span>
           {t("title")}
         </CardTitle>
@@ -327,6 +357,11 @@ export function KnowledgePlanWorkspace({
             className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
           >
             {t("error")}
+          </p>
+        )}
+        {actionError !== null && (
+          <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            {t(`actionErrors.${actionError as ActionErrorCode}`)}
           </p>
         )}
         {evidence !== null && (
@@ -361,7 +396,7 @@ export function KnowledgePlanWorkspace({
               key={value.id}
               variant="outline"
               size="sm"
-              className={`h-auto min-h-9 max-w-full cursor-pointer justify-start gap-2 border-gray-200 bg-white py-2 ${value.id === plan?.id ? "border-blue-300 bg-blue-50 ring-1 ring-blue-100" : ""}`}
+              className={`h-auto min-h-9 max-w-full cursor-pointer justify-start gap-2 py-2 ${value.id === plan?.id ? "border-accent-300 bg-accent-100 ring-1 ring-accent-200 hover:bg-accent-100 dark:border-accent-300 dark:bg-accent-100 dark:hover:bg-accent-100" : "border-border bg-card dark:border-border dark:bg-card dark:hover:bg-accent-100"}`}
               disabled={busy || disabled}
             >
               <Link
@@ -417,7 +452,7 @@ export function KnowledgePlanWorkspace({
                   {t("retry")}
                 </Button>
               )}
-            <div className="flex flex-wrap items-center gap-2 rounded-md border border-gray-200 bg-gray-50 px-3 py-2">
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-neutral-50 px-3 py-2">
               <span className="min-w-0 break-words font-medium text-neutral-900">
                 {plan.sourceVersion.file_name}
               </span>
@@ -456,7 +491,7 @@ export function KnowledgePlanWorkspace({
                     {t("tree")}
                   </legend>
                   <p className="text-xs text-neutral-700">{t("sourceHint")}</p>
-                  <div className="max-h-[480px] space-y-3 overflow-auto rounded-md border border-gray-300 bg-gray-50/60 p-3">
+                  <div className="max-h-[480px] space-y-3 overflow-auto rounded-lg border border-border bg-neutral-50 p-3">
                     {matrix.nodes.map((node, index) => {
                       const origin = plan.content_map?.nodes.find(
                         (value) => value.id === node.id,
@@ -625,7 +660,7 @@ export function KnowledgePlanWorkspace({
                   <legend className="font-semibold text-neutral-900">
                     {t("matrix")}
                   </legend>
-                  <div className="min-w-0 rounded-md border border-gray-300 bg-white">
+                  <div className="min-w-0 rounded-lg border border-border bg-card">
                     <table className="block w-full min-w-0 text-sm @min-[64rem]/matrix:table @min-[64rem]/matrix:table-fixed">
                       <colgroup className="hidden @min-[64rem]/matrix:table-column-group">
                         <col className="w-[18%]" />
@@ -637,7 +672,7 @@ export function KnowledgePlanWorkspace({
                         ))}
                         <col className="w-[6%]" />
                       </colgroup>
-                      <thead className="hidden bg-blue-50/60 text-blue-900 @min-[64rem]/matrix:table-header-group [&_th]:break-words [&_th]:px-2 [&_th]:py-3 [&_th]:text-left [&_th]:align-middle [&_th]:text-xs [&_th]:font-medium">
+                      <thead className="hidden bg-accent-100 text-accent-900 @min-[64rem]/matrix:table-header-group [&_th]:break-words [&_th]:px-2 [&_th]:py-3 [&_th]:text-left [&_th]:align-middle [&_th]:text-xs [&_th]:font-medium">
                         <tr>
                           <th>{t("tree")}</th>
                           <th>{t("objective")}</th>
@@ -886,9 +921,9 @@ export function KnowledgePlanWorkspace({
                     </Button>
                   </div>
                 )}
-                <p className="inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+                <Badge variant="outline" className="max-w-full whitespace-normal border-accent-200 bg-accent-100 text-accent-800">
                   {t("total", { total, uncovered })}
-                </p>
+                </Badge>
                 <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
                   {t("reviewWarning")}
                 </p>
@@ -900,10 +935,33 @@ export function KnowledgePlanWorkspace({
                     {t("unsaved")}
                   </p>
                 )}
-                <div className="flex flex-wrap gap-3">
+                {plan.status === "REVIEW_REQUIRED" && !isDirty && configMismatch && (
+                  <div role="status" className="space-y-1 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                    <p className="font-medium">{t("configMismatch.title")}</p>
+                    <p>{t("configMismatch.hint")}</p>
+                    <ul className="list-disc space-y-0.5 pl-5">
+                      {mismatchedQuotas.map((quota) => (
+                        <li key={`${quota.question_type}/${quota.question_format}`}>
+                          {t("configMismatch.item", {
+                            type: questionType(quota.question_type),
+                            level: questionFormat(quota.question_format),
+                            requested: quota.requested,
+                            planned: quota.planned,
+                          })}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {plan.status === "REVIEW_REQUIRED" && approveBlockReason && approveBlockReason !== "unsaved" && (
+                  <p id="plan-approve-reason" className="text-xs text-neutral-600">
+                    {t(`approveBlocked.${approveBlockReason}`)}
+                  </p>
+                )}
+                <div className="grid gap-2 border-t border-border pt-4 sm:flex sm:flex-wrap">
                   <Button
                     type="submit"
-                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal bg-[#0066cc] text-white hover:bg-[#0052a3]"
+                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal bg-accent-700 text-white hover:bg-accent-800"
                     disabled={!editable || !isDirty}
                   >
                     {t("save")}
@@ -911,14 +969,13 @@ export function KnowledgePlanWorkspace({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-auto min-h-9 max-w-full cursor-pointer gap-1.5 whitespace-normal border-emerald-300 bg-white text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-accent-800 hover:bg-accent-100 hover:text-accent-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
                     disabled={
                       !editable ||
                       plan.status !== "REVIEW_REQUIRED" ||
-                      isDirty ||
-                      totalMismatch ||
-                      plan.chapter_matches?.some((match) => match.ambiguous)
+                      approveBlockReason !== null
                     }
+                    aria-describedby={approveBlockReason ? "plan-approve-reason" : undefined}
                     onClick={() =>
                       void mutate(async () => accept(await api.approve(plan)))
                     }
@@ -927,7 +984,7 @@ export function KnowledgePlanWorkspace({
                   </Button>
                   <Button
                     type="button"
-                    className="h-auto min-h-9 max-w-full cursor-pointer gap-1.5 whitespace-normal bg-[#0066cc] text-white hover:bg-[#0052a3]"
+                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal bg-accent-700 text-white hover:bg-accent-800"
                     disabled={
                       plan.status !== "APPROVED" ||
                       isDirty ||
@@ -939,16 +996,19 @@ export function KnowledgePlanWorkspace({
                       void mutate(async () => {
                         if (
                           generationKey.current?.plan !== plan.id ||
-                          generationKey.current.revision !== plan.revision
+                          generationKey.current.revision !== plan.revision ||
+                          generationKey.current.options !== optionsSignature
                         )
                           generationKey.current = {
                             plan: plan.id,
                             revision: plan.revision,
+                            options: optionsSignature,
                             key: crypto.randomUUID(),
                           };
                         const result = await api.generate(
                           plan,
                           generationKey.current.key,
+                          generationOptions,
                         );
                         onGenerated(result.batch_id);
                       })
@@ -959,7 +1019,7 @@ export function KnowledgePlanWorkspace({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-auto min-h-9 max-w-full cursor-pointer gap-1.5 whitespace-normal border-blue-300 bg-white text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-accent-800 hover:bg-accent-100 hover:text-accent-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
                     title={t("generateNewHint")}
                     disabled={
                       plan.status !== "APPROVED" ||
@@ -972,16 +1032,19 @@ export function KnowledgePlanWorkspace({
                       void mutate(async () => {
                         if (
                           newBatchKey.current?.plan !== plan.id ||
-                          newBatchKey.current.revision !== plan.revision
+                          newBatchKey.current.revision !== plan.revision ||
+                          newBatchKey.current.options !== optionsSignature
                         )
                           newBatchKey.current = {
                             plan: plan.id,
                             revision: plan.revision,
+                            options: optionsSignature,
                             key: crypto.randomUUID(),
                           };
                         const result = await api.generate(
                           plan,
                           newBatchKey.current.key,
+                          generationOptions,
                         );
                         newBatchKey.current = null;
                         onGenerated(result.batch_id);
