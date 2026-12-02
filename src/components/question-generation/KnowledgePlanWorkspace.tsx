@@ -343,7 +343,7 @@ export function KnowledgePlanWorkspace({
     <Card id="generation-plan" tabIndex={-1} className="min-w-0 scroll-mt-20 gap-0 overflow-hidden border-border bg-card py-0 shadow-sm">
       <CardHeader className="border-b border-border p-4 sm:p-5">
         <CardTitle className="flex items-center gap-2 text-base text-foreground">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-accent-700">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-brand-700">
             <Network className="size-4" aria-hidden="true" />
           </span>
           {t("title")}
@@ -426,7 +426,7 @@ export function KnowledgePlanWorkspace({
             <Button
               type="button"
               variant="outline"
-              className="cursor-pointer gap-1.5 border-gray-300 bg-white"
+              className="cursor-pointer gap-1.5 border-gray-300 bg-card"
               disabled={busy || disabled}
               onClick={() =>
                 void mutate(async () => accept(await api.get(plan.id)))
@@ -440,7 +440,7 @@ export function KnowledgePlanWorkspace({
                 <Button
                   type="button"
                   variant="outline"
-                  className="cursor-pointer gap-1.5 border-gray-300 bg-white"
+                  className="cursor-pointer gap-1.5 border-gray-300 bg-card"
                   disabled={busy || disabled}
                   onClick={() =>
                     void mutate(async () => {
@@ -502,7 +502,7 @@ export function KnowledgePlanWorkspace({
                       return (
                         <div
                           key={node.id}
-                          className="space-y-2 rounded-md border border-gray-200 bg-white p-3 shadow-sm"
+                          className="space-y-2 rounded-md border border-gray-200 bg-card p-3 shadow-sm"
                         >
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="break-words text-sm font-medium text-neutral-900">
@@ -554,7 +554,7 @@ export function KnowledgePlanWorkspace({
                             type="button"
                             variant="outline"
                             size="sm"
-                            className="cursor-pointer border-gray-300 bg-white"
+                            className="cursor-pointer border-gray-300 bg-card"
                             onClick={() =>
                               setActiveNode(
                                 activeNode === node.id ? null : node.id,
@@ -583,7 +583,7 @@ export function KnowledgePlanWorkspace({
                                 >
                                   <SelectTrigger
                                     aria-label={t("parent")}
-                                    className="w-full min-w-0 cursor-pointer border-gray-300 bg-white"
+                                    className="w-full min-w-0 cursor-pointer border-gray-300 bg-card"
                                   >
                                     <SelectValue />
                                   </SelectTrigger>
@@ -672,7 +672,7 @@ export function KnowledgePlanWorkspace({
                         ))}
                         <col className="w-[6%]" />
                       </colgroup>
-                      <thead className="hidden bg-accent-100 text-accent-900 @min-[64rem]/matrix:table-header-group [&_th]:break-words [&_th]:px-2 [&_th]:py-3 [&_th]:text-left [&_th]:align-middle [&_th]:text-xs [&_th]:font-medium">
+                      <thead className="hidden bg-accent-100 text-brand-900 @min-[64rem]/matrix:table-header-group [&_th]:break-words [&_th]:px-2 [&_th]:py-3 [&_th]:text-left [&_th]:align-middle [&_th]:text-xs [&_th]:font-medium">
                         <tr>
                           <th>{t("tree")}</th>
                           <th>{t("objective")}</th>
@@ -690,7 +690,7 @@ export function KnowledgePlanWorkspace({
                         {matrix.rows.map((row, index) => (
                           <tr
                             key={row.id}
-                            className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-gray-200 bg-white p-3 align-top sm:grid-cols-2 @min-[64rem]/matrix:table-row @min-[64rem]/matrix:rounded-none @min-[64rem]/matrix:border-x-0 @min-[64rem]/matrix:p-0"
+                            className="grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-gray-200 bg-card p-3 align-top sm:grid-cols-2 @min-[64rem]/matrix:table-row @min-[64rem]/matrix:rounded-none @min-[64rem]/matrix:border-x-0 @min-[64rem]/matrix:p-0"
                           >
                             <td className="min-w-0 space-y-1.5 @min-[64rem]/matrix:p-2">
                               <span className="block text-xs font-medium @min-[64rem]/matrix:hidden">
@@ -723,7 +723,7 @@ export function KnowledgePlanWorkspace({
                                       onBlur={field.onBlur}
                                       aria-label={t("tree")}
                                       title={path(row.node_id)}
-                                      className="w-full min-w-0 max-w-full cursor-pointer border-gray-300 bg-white"
+                                      className="w-full min-w-0 max-w-full cursor-pointer border-gray-300 bg-card"
                                     >
                                       <SelectValue />
                                     </SelectTrigger>
@@ -789,7 +789,7 @@ export function KnowledgePlanWorkspace({
                                       ref={field.ref}
                                       onBlur={field.onBlur}
                                       aria-label={t("type")}
-                                      className="w-full min-w-0 max-w-full cursor-pointer border-gray-300 bg-white"
+                                      className="w-full min-w-0 max-w-full cursor-pointer border-gray-300 bg-card"
                                     >
                                       <SelectValue />
                                     </SelectTrigger>
@@ -860,7 +860,7 @@ export function KnowledgePlanWorkspace({
                   <Button
                     type="button"
                     variant="outline"
-                    className="cursor-pointer border-gray-300 bg-white"
+                    className="cursor-pointer border-gray-300 bg-card"
                     disabled={
                       !editable ||
                       matrix.rows.length >= 20 ||
@@ -909,7 +909,7 @@ export function KnowledgePlanWorkspace({
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="h-auto min-h-8 max-w-full cursor-pointer whitespace-normal border-amber-300 bg-white text-amber-800 hover:bg-amber-100"
+                      className="h-auto min-h-8 max-w-full cursor-pointer whitespace-normal border-amber-300 bg-card text-amber-800 hover:bg-amber-100"
                       disabled={!editable || !matrix.nodes.length}
                       onClick={() =>
                         void mutate(async () =>
@@ -921,7 +921,7 @@ export function KnowledgePlanWorkspace({
                     </Button>
                   </div>
                 )}
-                <Badge variant="outline" className="max-w-full whitespace-normal border-accent-200 bg-accent-100 text-accent-800">
+                <Badge variant="outline" className="max-w-full whitespace-normal border-accent-200 bg-accent-100 text-brand-800">
                   {t("total", { total, uncovered })}
                 </Badge>
                 <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
@@ -969,7 +969,7 @@ export function KnowledgePlanWorkspace({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-accent-800 hover:bg-accent-100 hover:text-accent-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
+                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-brand-800 hover:bg-accent-100 hover:text-brand-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
                     disabled={
                       !editable ||
                       plan.status !== "REVIEW_REQUIRED" ||
@@ -1019,7 +1019,7 @@ export function KnowledgePlanWorkspace({
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-accent-800 hover:bg-accent-100 hover:text-accent-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
+                    className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-brand-800 hover:bg-accent-100 hover:text-brand-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
                     title={t("generateNewHint")}
                     disabled={
                       plan.status !== "APPROVED" ||

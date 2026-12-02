@@ -27,7 +27,7 @@ export function RegradeQuestion({ item }: { item: Question }) {
                 ? "border-red-300 bg-red-50"
                 : isKey
                   ? "border-emerald-200 border-dashed bg-emerald-50/40"
-                  : "border-gray-200 bg-white";
+                  : "border-gray-200 bg-card";
             return (
               <div key={index} className={`flex flex-wrap items-center gap-2 rounded-md border p-3 ${rowClass}`}>
                 <MathRenderer content={option.text} className="min-w-0 flex-1" />

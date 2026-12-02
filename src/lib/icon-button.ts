@@ -64,7 +64,7 @@ export function iconAriaProps(label: string) {
 /** Semantic colour tones built from design tokens (no hardcoded hex values). */
 export const ICON_TONE = {
   danger:
-    "text-destructive hover:bg-destructive/10 hover:text-destructive focus-visible:ring-destructive/30",
+    "text-danger-foreground hover:bg-destructive/10 hover:text-danger-foreground focus-visible:ring-destructive/30",
   primary: "text-primary hover:bg-primary/10 hover:text-primary",
   success: "text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700",
   neutral: "text-muted-foreground hover:bg-neutral-100 hover:text-foreground",

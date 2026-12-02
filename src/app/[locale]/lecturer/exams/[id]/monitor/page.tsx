@@ -162,7 +162,7 @@ const PRESENCE_META: Record<
   ONLINE: { dot: "bg-green-500", badge: "bg-green-100 text-green-700" },
   UNSTABLE: { dot: "bg-amber-500", badge: "bg-amber-100 text-amber-700" },
   OFFLINE: { dot: "bg-red-500", badge: "bg-red-100 text-red-700" },
-  SUBMITTED: { dot: "bg-accent-500", badge: "bg-accent-100 text-accent-800" },
+  SUBMITTED: { dot: "bg-accent-500", badge: "bg-accent-100 text-brand-800" },
   NOT_STARTED: { dot: "bg-neutral-300", badge: "bg-neutral-100 text-neutral-600" },
   ABSENT: { dot: "bg-neutral-400", badge: "bg-neutral-200 text-neutral-700" },
   CANCELLED: { dot: "bg-neutral-400", badge: "bg-neutral-200 text-neutral-700" },
@@ -574,7 +574,7 @@ export default function ExamMonitorPage() {
     return (
       <div role="status" className="flex min-h-[60vh] items-center justify-center gap-3">
         <span>{t("loading")}</span>
-        <Loader2 className="h-8 w-8 animate-spin text-accent-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand-600" />
       </div>
     );
   }
@@ -650,12 +650,12 @@ export default function ExamMonitorPage() {
             [t("examInProgress"), liveSummary.online, "text-green-700"],
             [t("flicker"), liveSummary.unstable, "text-amber-700"],
             [t("lostConnection"), liveSummary.offline, "text-red-700"],
-            [t("submitted"), liveSummary.submitted, "text-accent-800"],
+            [t("submitted"), liveSummary.submitted, "text-brand-800"],
             [t("havenTEnteredYet"), liveSummary.not_started, "text-neutral-600"],
             [t("absent"), liveSummary.absent, "text-neutral-600"],
           ] as const
         ).map(([label, value, cls]) => (
-          <Card key={label} className="border-gray-300 bg-white shadow-sm">
+          <Card key={label} className="border-gray-300 bg-card shadow-sm">
             <CardContent className="px-4">
               <p className="text-[11px] font-medium uppercase tracking-wide text-neutral-500">
                 {label}
@@ -689,8 +689,8 @@ export default function ExamMonitorPage() {
       </div>
 
       <Select value={filter} onValueChange={(value) => setFilter(value as typeof filter)}>
-        <SelectTrigger aria-label={t("filterStatus")} className="w-full border-gray-300 bg-white sm:w-52"><SelectValue /></SelectTrigger>
-        <SelectContent className="bg-white">
+        <SelectTrigger aria-label={t("filterStatus")} className="w-full border-gray-300 bg-card sm:w-52"><SelectValue /></SelectTrigger>
+        <SelectContent className="bg-card">
           <SelectItem value="ALL">{t("allStudents")}</SelectItem>
           <SelectItem value="ALERTS">{t("withSignals")}</SelectItem>
           {(Object.keys(presenceLabels) as PresenceState[]).map((state) => <SelectItem key={state} value={state}>{presenceLabels[state]}</SelectItem>)}
@@ -699,7 +699,7 @@ export default function ExamMonitorPage() {
       <p className="text-sm text-neutral-500" role="status">{t("showingCount", { visible: visibleRows.length, total: roster.rows.length })}</p>
       {(search || filter !== "ALL") && <Button variant="ghost" onClick={() => { setSearch(""); setFilter("ALL"); }}>{t("clearFilters")}</Button>}
       </div>
-      <Card className="border-gray-300 bg-white py-0 shadow-sm">
+      <Card className="border-gray-300 bg-card py-0 shadow-sm">
         <CardContent className="divide-y divide-neutral-100 px-0">
           {visibleRows.length === 0 ? (
             <div className="px-6 py-14 text-center text-sm text-neutral-500">
@@ -784,7 +784,7 @@ export default function ExamMonitorPage() {
         open={!!extendTarget}
         onOpenChange={(open) => { if (!open && !extendLock.current) setExtendTarget(null); }}
       >
-        <DialogContent className="bg-white" onCloseAutoFocus={(event) => { event.preventDefault(); extendTrigger.current?.focus(); }}>
+        <DialogContent className="bg-card" onCloseAutoFocus={(event) => { event.preventDefault(); extendTrigger.current?.focus(); }}>
           <DialogHeader>
             <DialogTitle>{t("extendedTime")}</DialogTitle>
             <DialogDescription>
@@ -821,7 +821,7 @@ export default function ExamMonitorPage() {
             <Button
               onClick={() => void handleExtendTime()}
               disabled={isExtending || !!error || (!!extendTarget && rowsBySubmissionRef.current.get(extendTarget.submissionId)?.status !== "IN_PROGRESS")}
-              className="cursor-pointer bg-[#0066cc] text-white hover:bg-[#0052a3]"
+              className="cursor-pointer bg-brand-action text-white hover:bg-brand-hover"
             >
               {isExtending ? (
                 <><Loader2 className="h-4 w-4 animate-spin" />{t("extending")}</>

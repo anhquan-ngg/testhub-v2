@@ -64,7 +64,7 @@ export function BulkActionBar({
         </Button>
         <Button
           size="sm"
-          className="cursor-pointer gap-1 bg-red-600 text-white hover:bg-red-700"
+          className="cursor-pointer gap-1 bg-red-600 text-white hover:bg-danger-hover"
           onClick={() => setOpen(true)}
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -73,7 +73,7 @@ export function BulkActionBar({
       </div>
 
       <AlertDialog open={open} onOpenChange={(next) => !isDeleting && setOpen(next)}>
-        <AlertDialogContent className="bg-white border-gray-300">
+        <AlertDialogContent className="bg-card border-gray-300">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("deleteSelectedTitle", { count })}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -87,7 +87,7 @@ export function BulkActionBar({
             <Button
               disabled={isDeleting}
               onClick={() => void confirmDelete()}
-              className="bg-red-600 text-white hover:cursor-pointer hover:bg-red-700"
+              className="bg-red-600 text-white hover:cursor-pointer hover:bg-danger-hover"
             >
               {isDeleting && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />

@@ -303,7 +303,7 @@ export default function StudentProfile() {
             {/* Stats Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Profile Picture Card */}
-              <Card className="shadow-sm bg-white border-gray-300">
+              <Card className="shadow-sm bg-card border-gray-300">
                 <CardContent className="p-6 flex flex-col items-center space-y-4">
                   <div className="relative">
                     <div className="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center border-4 border-gray-300 overflow-hidden">
@@ -320,7 +320,7 @@ export default function StudentProfile() {
                     <button
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isUploading}
-                      className="absolute bottom-0 right-0 bg-[#0066cc] text-white rounded-full p-2 shadow-lg hover:bg-[#0052a3] transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer"
+                      className="absolute bottom-0 right-0 bg-brand-action text-white rounded-full p-2 shadow-lg hover:bg-brand-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed hover:cursor-pointer"
                       {...iconLabelProps(iconLabels.uploadPhoto)}
                     >
                       {isUploading ? (
@@ -344,7 +344,7 @@ export default function StudentProfile() {
               </Card>
 
               {/* Tests Completed Card */}
-              <Card className="shadow-sm bg-white border-gray-300">
+              <Card className="shadow-sm bg-card border-gray-300">
                 <CardContent className="p-6 flex flex-col items-center justify-center space-y-6">
                   <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
                     <span className="text-2xl font-bold text-emerald-700">
@@ -356,7 +356,7 @@ export default function StudentProfile() {
               </Card>
 
               {/* Tests To Do Card */}
-              <Card className="shadow-sm bg-white border-gray-300">
+              <Card className="shadow-sm bg-card border-gray-300">
                 <CardContent className="p-6 flex flex-col items-center justify-center space-y-4">
                   <div className="w-16 h-16 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center">
                     <span className="text-2xl font-bold text-amber-700">
@@ -374,7 +374,7 @@ export default function StudentProfile() {
             {/* Profile Information Section */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Personal Information Form */}
-              <Card className="shadow-sm bg-white border-gray-300">
+              <Card className="shadow-sm bg-card border-gray-300">
                 <CardContent className="p-6">
                   <h3 className="text-lg font-semibold text-neutral-900 mb-6">
                     {t("personalInformation")}</h3>
@@ -387,13 +387,13 @@ export default function StudentProfile() {
                         type="email"
                         value={formData.email}
                         disabled
-                        className="cursor-not-allowed bg-white border-gray-300"
+                        className="cursor-not-allowed bg-card border-gray-300"
                       />
                     </div>
 
                     <div className="space-y-2">
                       <Label htmlFor="full_name">
-                        {t("fullName")}<span className="text-red-500">*</span> :
+                        {t("fullName")}<span className="text-danger-foreground">*</span> :
                       </Label>
                       <Input
                         id="full_name"
@@ -401,7 +401,7 @@ export default function StudentProfile() {
                         value={formData.full_name}
                         onChange={handleInputChange}
                         required
-                        className="bg-white border-gray-300"
+                        className="bg-card border-gray-300"
                       />
                     </div>
 
@@ -412,7 +412,7 @@ export default function StudentProfile() {
                         name="school"
                         value={formData.school}
                         onChange={handleInputChange}
-                        className="bg-white border-gray-300"
+                        className="bg-card border-gray-300"
                       />
                     </div>
 
@@ -424,7 +424,7 @@ export default function StudentProfile() {
                         type="tel"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className="bg-white border-gray-300"
+                        className="bg-card border-gray-300"
                       />
                     </div>
 
@@ -435,13 +435,13 @@ export default function StudentProfile() {
                         name="address"
                         value={formData.address}
                         onChange={handleInputChange}
-                        className="bg-white border-gray-300"
+                        className="bg-card border-gray-300"
                       />
                     </div>
 
                     <Button
                       type="submit"
-                      className="w-full bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+                      className="w-full bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
                     >
                       {t("updateInformation")}</Button>
                   </form>
@@ -449,7 +449,7 @@ export default function StudentProfile() {
               </Card>
 
               {/* Change Password Form */}
-              <Card className="shadow-sm bg-white border-gray-300">
+              <Card className="shadow-sm bg-card border-gray-300">
                 <CardContent className="p-6">
                   <h3 className="text-lg font-semibold text-neutral-900 mb-6">
                     {t("changePassword")}</h3>
@@ -464,7 +464,7 @@ export default function StudentProfile() {
                           type={showPasswords.current ? "text" : "password"}
                           value={passwordData.currentPassword}
                           onChange={handlePasswordChange}
-                          className="bg-white border-gray-300"
+                          className="bg-card border-gray-300"
                           required
                         />
                         <button
@@ -500,7 +500,7 @@ export default function StudentProfile() {
                           type={showPasswords.new ? "text" : "password"}
                           value={passwordData.newPassword}
                           onChange={handlePasswordChange}
-                          className="bg-white border-gray-300"
+                          className="bg-card border-gray-300"
                           required
                         />
                         <button
@@ -537,7 +537,7 @@ export default function StudentProfile() {
                           type={showPasswords.confirm ? "text" : "password"}
                           value={passwordData.confirmPassword}
                           onChange={handlePasswordChange}
-                          className="bg-white border-gray-300"
+                          className="bg-card border-gray-300"
                           required
                         />
                         <button
@@ -566,7 +566,7 @@ export default function StudentProfile() {
 
                     <Button
                       type="submit"
-                      className="w-full bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+                      className="w-full bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
                     >
                       {t("changePassword")}</Button>
                   </form>

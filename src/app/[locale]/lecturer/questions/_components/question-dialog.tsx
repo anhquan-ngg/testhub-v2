@@ -48,7 +48,7 @@ export function QuestionDialog({
   const t = useTranslations("lecturer.questions");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] sm:max-w-4xl overflow-y-auto bg-white border-gray-300">
+      <DialogContent className="max-h-[90vh] sm:max-w-4xl overflow-y-auto bg-card border-gray-300">
         <DialogHeader>
           <DialogTitle>
             {mode === "edit" ? t("updateQuestion") : t("createQuestions")}
@@ -63,7 +63,7 @@ export function QuestionDialog({
                 setQuestionForm((prev) => ({ ...prev, question_text: value }))
               }
               placeholder={t("enterQuestionContent")}
-              className="bg-white border-gray-300"
+              className="bg-card border-gray-300"
             />
           </div>
 
@@ -82,10 +82,10 @@ export function QuestionDialog({
                   }))
                 }
               >
-                <SelectTrigger className="bg-white border-gray-300">
+                <SelectTrigger className="bg-card border-gray-300">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="SINGLE_CHOICE">{t("oneAnswer")}</SelectItem>
                   <SelectItem value="MULTIPLE_CHOICE">{t("manyAnswers")}</SelectItem>
                   <SelectItem value="ESSAY">{t("essay")}</SelectItem>
@@ -103,10 +103,10 @@ export function QuestionDialog({
                   }))
                 }
               >
-                <SelectTrigger className="bg-white border-gray-300">
+                <SelectTrigger className="bg-card border-gray-300">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="KNOWLEDGE">{t("recognize")}</SelectItem>
                   <SelectItem value="UNDERSTANDING">{t("understanding")}</SelectItem>
                   <SelectItem value="APPLYING">{t("manipulate")}</SelectItem>
@@ -128,7 +128,7 @@ export function QuestionDialog({
                   }))
                 }
                 placeholder={t("enterTheReferenceAnswer")}
-                className="bg-white border-gray-300"
+                className="bg-card border-gray-300"
               />
             </div>
           ) : (
@@ -150,7 +150,7 @@ export function QuestionDialog({
               <div className="space-y-2">
                 <Label>{t("replacementFile")}</Label>
                 <div className="flex flex-col gap-2 sm:flex-row">
-                  <label className="flex flex-1 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-gray-300 bg-white p-5 text-sm text-gray-600 hover:border-[#0066cc]">
+                  <label className="flex flex-1 cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-gray-300 bg-card p-5 text-sm text-gray-600 hover:border-brand-link">
                     <Upload className="mb-2 h-5 w-5" />
                     {t("selectAudioVideoOrImage")}<Input
                       type="file"
@@ -188,7 +188,7 @@ export function QuestionDialog({
                     <Button
                       type="button"
                       variant="outline"
-                      className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 hover:cursor-pointer"
+                      className="border-red-200 text-danger-foreground hover:bg-red-50 hover:text-red-700 hover:cursor-pointer"
                       onClick={() => {
                         setSelectedFiles([]);
                         setReplaceFiles(true);
@@ -206,7 +206,7 @@ export function QuestionDialog({
           ) : (
             <div className="space-y-2">
               <Label>{t("attachedFiles")}</Label>
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-gray-300 bg-white p-5 text-sm text-gray-600 hover:border-[#0066cc]">
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-gray-300 bg-card p-5 text-sm text-gray-600 hover:border-brand-link">
                 <Upload className="mb-2 h-5 w-5" />
                 {t("selectAudioVideoOrImage")}<Input
                   type="file"
@@ -250,7 +250,7 @@ export function QuestionDialog({
                 ),
               )
             }
-            className="bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+            className="bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
           >
             {isSubmitting ? (
               <>
@@ -308,7 +308,7 @@ export function QuestionOptionsEditor({
                   setQuestionForm((prev) => ({ ...prev, options: next }));
                 }}
                 placeholder={t("optionLabel", { label: optionLabels[index] })}
-                className="bg-white border-gray-300"
+                className="bg-card border-gray-300"
               />
               <RadioGroupItem value={String(index)} />
             </div>
@@ -332,7 +332,7 @@ export function QuestionOptionsEditor({
               setQuestionForm((prev) => ({ ...prev, options: next }));
             }}
             placeholder={t("optionLabel", { label: optionLabels[index] })}
-            className="bg-white border-gray-300"
+            className="bg-card border-gray-300"
           />
           <Checkbox
             checked={option.isCorrect}

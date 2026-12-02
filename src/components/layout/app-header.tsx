@@ -16,6 +16,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useAppSelector } from "@/store/hook";
 import NotificationBell from "@/components/NotificationBell";
+import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { useSidebarCollapsed, useMobileSidebarOpen } from "./sidebar-store";
 import { navItemsByRole } from "./nav-items";
@@ -60,7 +61,7 @@ export function AppHeader({
   const activeItem = items.find((item) => item.match(pathname));
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-neutral-200 bg-white/95 px-4 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/80 md:px-6">
+    <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-neutral-200 bg-card/95 px-4 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-card/80 md:px-6">
       <button
         type="button"
         onClick={() => setMobileSidebarOpen(true)}
@@ -88,8 +89,9 @@ export function AppHeader({
         {activeItem ? tNav(activeItem.labelKey) : "TESTHUB"}
       </span>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
         <LanguageSwitcher />
+        <ThemeSwitcher />
         <NotificationBell />
         <div className="hidden h-6 w-px bg-neutral-200 sm:block" />
         <DropdownMenu>
@@ -98,7 +100,7 @@ export function AppHeader({
               variant="ghost"
               className="flex cursor-pointer items-center gap-2 px-2 hover:bg-neutral-100"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-100 font-heading text-xs font-semibold text-accent-800">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-100 font-heading text-xs font-semibold text-brand-800">
                 {initials}
               </span>
               <span className="hidden max-w-[140px] truncate text-sm font-medium text-neutral-800 sm:inline">

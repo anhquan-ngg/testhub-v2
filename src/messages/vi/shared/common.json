@@ -3,6 +3,7 @@
     "title": "Testhub - Hệ thống thi trực tuyến",
     "description": "Nền tảng thi trực tuyến bảo mật cho giáo dục hiện đại."
   },
+  "theme": { "label": "Giao diện", "light": "Sáng", "dark": "Tối", "system": "Theo hệ thống" },
   "language": {
     "label": "Ngôn ngữ"
   },

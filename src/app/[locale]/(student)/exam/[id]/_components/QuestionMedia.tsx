@@ -42,7 +42,7 @@ export function QuestionMedia({ files }: { files: ResolvedQuestionFile[] }) {
               key={file.id}
               className="overflow-hidden rounded-lg border border-gray-200 bg-black shadow-sm"
             >
-              <div className="flex items-center gap-2 bg-gray-900 px-3 py-1.5 text-xs font-medium text-gray-200">
+              <div className="flex items-center gap-2 bg-fixed-dark px-3 py-1.5 text-xs font-medium text-fixed-light">
                 <Video className="h-4 w-4 text-sky-400" />
                 <span className="truncate">{file.name}</span>
               </div>

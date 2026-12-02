@@ -33,7 +33,7 @@ export function DeleteButton({
           </Button>
         </AlertDialogTrigger>
       </IconTooltip>
-      <AlertDialogContent className="bg-white border-gray-300">
+      <AlertDialogContent className="bg-card border-gray-300">
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
@@ -42,7 +42,7 @@ export function DeleteButton({
           <AlertDialogCancel className="hover:cursor-pointer">
             {t("cancel")}</AlertDialogCancel>
           <AlertDialogAction
-            className="bg-red-600 hover:bg-red-700 text-white hover:cursor-pointer"
+            className="bg-red-600 hover:bg-danger-hover text-white hover:cursor-pointer"
             onClick={() =>
               onConfirm().catch(() => toast.error(t("dataCannotBeDeleted")))
             }

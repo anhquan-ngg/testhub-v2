@@ -56,7 +56,7 @@ async function sha256Hex(file: File) {
   ).join("");
 }
 
-const selectClassName = "data-[size=default]:h-10 w-full min-w-0 rounded-md border border-gray-200 bg-white px-3 text-sm shadow-xs outline-none focus-visible:border-[#0066cc] focus-visible:ring-2 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400";
+const selectClassName = "data-[size=default]:h-10 w-full min-w-0 rounded-md border border-gray-200 bg-card px-3 text-sm shadow-xs outline-none focus-visible:border-brand-link focus-visible:ring-2 focus-visible:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400";
 const statusClassName = {
   UPLOADING: "border-slate-200 bg-slate-50 text-slate-600",
   QUEUED: "border-blue-100 bg-blue-50 text-blue-700",
@@ -502,7 +502,7 @@ export function LearningDocumentsScreen() {
   return (
     <div className="w-full min-w-0 space-y-6">
       <div className="space-y-4">
-        <Button asChild variant="ghost" size="sm" className="-ml-3 text-gray-500 hover:text-[#0066cc]">
+        <Button asChild variant="ghost" size="sm" className="-ml-3 text-gray-500 hover:text-brand-link">
           <Link href="/lecturer/questions"><ArrowLeft className="size-4" />{t("back")}</Link>
         </Button>
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -510,12 +510,12 @@ export function LearningDocumentsScreen() {
             <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{t("title")}</h1>
             <p className="max-w-2xl text-sm leading-6 text-gray-500">{t("intro")}</p>
           </div>
-          <Button asChild variant="outline" className="h-auto min-h-9 max-w-full whitespace-normal border-blue-200 bg-white text-[#0066cc] hover:bg-blue-50">
+          <Button asChild variant="outline" className="h-auto min-h-9 max-w-full whitespace-normal border-blue-200 bg-card text-brand-link hover:bg-blue-50">
             <Link href="/lecturer/questions/generate"><Sparkles className="size-4" />{t("workspace.generate")}<ArrowRight className="size-4" /></Link>
           </Button>
         </div>
       </div>
-      <section aria-label={t("workspace.workflow")} className="relative isolate overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-5 sm:p-6">
+      <section aria-label={t("workspace.workflow")} className="relative isolate overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 via-card to-sky-50 p-5 sm:p-6">
         <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 -z-10 size-64 rounded-full border-[32px] border-blue-100/40" />
         <div className="grid gap-5 md:grid-cols-3">
           {([
@@ -524,8 +524,8 @@ export function LearningDocumentsScreen() {
             { icon: Sparkles, title: "workspace.stepUse", description: "workspace.stepUseHint" },
           ] as const).map((step, index) => (
             <div key={step.title} className="flex min-w-0 items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#0066cc] shadow-xs"><step.icon className="size-5" aria-hidden="true" /></div>
-              <div className="min-w-0 space-y-1"><h2 className="text-sm font-semibold text-gray-900"><span className="mr-2 text-[#0066cc]">0{index + 1}</span>{t(step.title)}</h2><p className="text-xs leading-5 text-gray-500">{t(step.description)}</p></div>
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-card text-brand-link shadow-xs"><step.icon className="size-5" aria-hidden="true" /></div>
+              <div className="min-w-0 space-y-1"><h2 className="text-sm font-semibold text-gray-900"><span className="mr-2 text-brand-link">0{index + 1}</span>{t(step.title)}</h2><p className="text-xs leading-5 text-gray-500">{t(step.description)}</p></div>
             </div>
           ))}
         </div>
@@ -533,7 +533,7 @@ export function LearningDocumentsScreen() {
       <div className="grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(320px,380px)_minmax(0,1fr)]">
       <Card className="min-w-0 gap-0 border-gray-200 py-0 shadow-sm">
         <CardHeader className="gap-1 border-b border-gray-100 p-5 sm:p-6">
-          <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-blue-50 text-[#0066cc]"><CloudUpload className="size-5" aria-hidden="true" /></div>
+          <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-blue-50 text-brand-link"><CloudUpload className="size-5" aria-hidden="true" /></div>
           <CardTitle className="text-base text-gray-900">{t("upload")}</CardTitle>
           <p className="text-sm leading-6 text-gray-500">{t("workspace.uploadHint")}</p>
         </CardHeader>
@@ -553,7 +553,7 @@ export function LearningDocumentsScreen() {
                 onChange={(e) => setTitle(e.target.value)}
                 maxLength={200}
                 placeholder={t("workspace.titlePlaceholder")}
-                className="border-gray-200 bg-white"
+                className="border-gray-200 bg-card"
                 disabled={busy}
               />
             </div>
@@ -605,8 +605,8 @@ export function LearningDocumentsScreen() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="document-file">{t("file")}</Label>
-              <div className={cn("relative flex flex-col items-center gap-2 rounded-xl border border-dashed border-blue-200 bg-blue-50/40 px-4 py-6 text-center transition-colors focus-within:ring-2 focus-within:ring-[#0066cc] hover:bg-blue-50", busy && "opacity-60")}>
-                <CloudUpload className="size-7 text-[#0066cc]" aria-hidden="true" />
+              <div className={cn("relative flex flex-col items-center gap-2 rounded-xl border border-dashed border-blue-200 bg-blue-50/40 px-4 py-6 text-center transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-blue-50", busy && "opacity-60")}>
+                <CloudUpload className="size-7 text-brand-link" aria-hidden="true" />
                 <span className="max-w-full break-all text-sm font-medium text-gray-800">{file ? file.name : t("workspace.chooseFile")}</span>
                 <span id="document-file-hint" className="text-xs text-gray-500">{t("workspace.fileHint")}</span>
                 <input
@@ -659,7 +659,7 @@ export function LearningDocumentsScreen() {
             )}
             <label className="flex items-start gap-3 text-sm leading-6 text-gray-600 has-disabled:opacity-50">
               <input
-                className="mt-1 size-4 shrink-0 accent-[#0066cc]"
+                className="mt-1 size-4 shrink-0 accent-brand-action"
                 type="checkbox"
                 checked={notes}
                 disabled={busy || !file?.name.toLowerCase().endsWith(".pptx")}
@@ -668,10 +668,10 @@ export function LearningDocumentsScreen() {
               {t("notes")}
             </label>
             <div className="space-y-3 rounded-xl border border-blue-100 bg-blue-50/50 p-4">
-              <p className="flex items-center gap-2 text-sm font-medium text-gray-800"><ShieldCheck className="size-4 shrink-0 text-[#0066cc]" aria-hidden="true" />{t("workspace.consentTitle")}</p>
+              <p className="flex items-center gap-2 text-sm font-medium text-gray-800"><ShieldCheck className="size-4 shrink-0 text-brand-link" aria-hidden="true" />{t("workspace.consentTitle")}</p>
               <label className="flex items-start gap-3 text-xs leading-5 text-gray-600">
                 <input
-                  className="mt-1 size-4 shrink-0 accent-[#0066cc]"
+                  className="mt-1 size-4 shrink-0 accent-brand-action"
                   type="checkbox"
                   checked={consent}
                   disabled={busy}
@@ -681,7 +681,7 @@ export function LearningDocumentsScreen() {
               </label>
             </div>
             <div className="space-y-2 border-t border-gray-100 pt-5">
-              <Button className="h-auto min-h-10 w-full whitespace-normal bg-[#0066cc] hover:bg-[#0052a3]" disabled={busy} type="submit">
+              <Button className="h-auto min-h-10 w-full whitespace-normal bg-brand-action hover:bg-brand-hover" disabled={busy} type="submit">
                 {busy ? <Loader2 className="size-4 shrink-0 animate-spin" /> : <CloudUpload className="size-4 shrink-0" />}
                 {busy ? t("uploading") : t("upload")}
               </Button>
@@ -704,7 +704,7 @@ export function LearningDocumentsScreen() {
         <CardHeader className="gap-4 border-b border-gray-100 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0066cc]"><Library className="size-5" aria-hidden="true" /></div>
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-link"><Library className="size-5" aria-hidden="true" /></div>
               <div className="min-w-0"><CardTitle className="text-base text-gray-900">{t("history")}</CardTitle>{history && <p className="mt-1 text-xs text-gray-500">{t("workspace.documentCount", { count: history.total })}</p>}</div>
             </div>
             <Button size="sm" variant="outline" className="border-gray-200 text-gray-600" disabled={historyLoading} onClick={refresh}>
@@ -772,7 +772,7 @@ export function LearningDocumentsScreen() {
         </CardHeader>
         <CardContent className="space-y-4 p-5 sm:p-6" aria-busy={historyLoading}>
           {historyError && <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-800">{t("failed")}</div>}
-          {!history && historyLoading && <div role="status" className="flex items-center justify-center gap-2 py-14 text-sm text-gray-500"><Loader2 className="size-5 animate-spin text-[#0066cc]" />{t("workspace.loading")}</div>}
+          {!history && historyLoading && <div role="status" className="flex items-center justify-center gap-2 py-14 text-sm text-gray-500"><Loader2 className="size-5 animate-spin text-brand-link" />{t("workspace.loading")}</div>}
           <div className="grid min-w-0 gap-3 md:grid-cols-2">
           {history?.data.map((v) => {
             const latest = v.versions[0];
@@ -784,9 +784,9 @@ export function LearningDocumentsScreen() {
               disabled={busy}
               aria-pressed={selected}
               onClick={() => open(v)}
-              className={cn("group flex min-w-0 items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] disabled:opacity-50", selected ? "border-blue-300 bg-blue-50/70 shadow-xs" : "border-gray-200 bg-white hover:border-blue-200 hover:bg-blue-50/30")}
+              className={cn("group flex min-w-0 items-start gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50", selected ? "border-blue-300 bg-blue-50/70 shadow-xs" : "border-gray-200 bg-card hover:border-blue-200 hover:bg-blue-50/30")}
             >
-              <div className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg", latest?.source_type === "PPTX" ? "bg-orange-50 text-orange-600" : "bg-blue-50 text-[#0066cc]")}><FileText className="size-5" aria-hidden="true" /></div>
+              <div className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg", latest?.source_type === "PPTX" ? "bg-orange-50 text-orange-600" : "bg-blue-50 text-brand-link")}><FileText className="size-5" aria-hidden="true" /></div>
               <div className="min-w-0 flex-1 space-y-2">
                 <p className="break-words text-sm font-semibold leading-5 text-gray-800 [overflow-wrap:anywhere]">{v.title}</p>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
@@ -799,12 +799,12 @@ export function LearningDocumentsScreen() {
                 </div>
                 {v.last_used_at && <p className="text-xs text-gray-400">{t("manage.lastUsed", { date: format.dateTime(new Date(v.last_used_at), { dateStyle: "medium" }) })}</p>}
               </div>
-              {selected ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#0066cc]" aria-hidden="true" /> : <ChevronRight className="mt-0.5 size-4 shrink-0 text-gray-300 group-hover:text-[#0066cc]" aria-hidden="true" />}
+              {selected ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-link" aria-hidden="true" /> : <ChevronRight className="mt-0.5 size-4 shrink-0 text-gray-300 group-hover:text-brand-link" aria-hidden="true" />}
             </button>
           );})}
           </div>
           {!historyError && history?.data.length === 0 && <div className="flex flex-col items-center rounded-xl border border-dashed border-gray-200 bg-gray-50/60 px-5 py-12 text-center">
-            <div className="mb-4 flex size-16 items-center justify-center rounded-2xl border border-blue-100 bg-white text-[#0066cc] shadow-xs"><FolderOpen className="size-8" aria-hidden="true" /></div>
+            <div className="mb-4 flex size-16 items-center justify-center rounded-2xl border border-blue-100 bg-card text-brand-link shadow-xs"><FolderOpen className="size-8" aria-hidden="true" /></div>
             <h3 className="font-semibold text-gray-800">{t("empty")}</h3><p className="mt-2 max-w-sm text-sm leading-6 text-gray-500">{t("workspace.emptyHint")}</p>
           </div>}
           {history && history.total > 0 && <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
@@ -814,20 +814,20 @@ export function LearningDocumentsScreen() {
               <Button size="sm" className="border-gray-200" variant="outline" disabled={page * history.limit >= history.total || busy || historyLoading} onClick={() => setPage((p) => p + 1)}>{t("next")}<ChevronRight className="size-4" /></Button>
             </div>
           </div>}
-          {document && <Button asChild variant="ghost" className="h-auto min-h-9 w-full whitespace-normal text-[#0066cc] hover:bg-blue-50"><a href="#document-preview"><ScanText className="size-4 shrink-0" />{t("workspace.viewSelected")}<ArrowRight className="size-4 shrink-0" /></a></Button>}
+          {document && <Button asChild variant="ghost" className="h-auto min-h-9 w-full whitespace-normal text-brand-link hover:bg-blue-50"><a href="#document-preview"><ScanText className="size-4 shrink-0" />{t("workspace.viewSelected")}<ArrowRight className="size-4 shrink-0" /></a></Button>}
         </CardContent>
       </Card>
       </div>
-      {!document && <section className="flex flex-col items-start gap-4 rounded-xl border border-gray-200 bg-white p-5 sm:flex-row sm:items-center sm:p-6">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0066cc]"><BookOpen className="size-6" aria-hidden="true" /></div>
+      {!document && <section className="flex flex-col items-start gap-4 rounded-xl border border-gray-200 bg-card p-5 sm:flex-row sm:items-center sm:p-6">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-link"><BookOpen className="size-6" aria-hidden="true" /></div>
         <div className="space-y-1"><h2 className="text-sm font-semibold text-gray-800">{t("workspace.previewTitle")}</h2><p className="text-sm leading-6 text-gray-500">{t("workspace.previewHint")}</p></div>
       </section>}
       {document && (
         <Card id="document-preview" className="min-w-0 scroll-mt-6 gap-0 border-gray-200 py-0 shadow-sm">
           <CardHeader className="gap-3 border-b border-gray-100 p-5 sm:p-6">
             <div className="flex items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0066cc]"><ScanText className="size-5" aria-hidden="true" /></div>
-              <div className="min-w-0 space-y-1"><p className="text-xs font-medium text-[#0066cc]">{t("preview")}</p><CardTitle className="break-words text-lg leading-7 text-gray-900 [overflow-wrap:anywhere]">{document.title}</CardTitle></div>
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-link"><ScanText className="size-5" aria-hidden="true" /></div>
+              <div className="min-w-0 space-y-1"><p className="text-xs font-medium text-brand-link">{t("preview")}</p><CardTitle className="break-words text-lg leading-7 text-gray-900 [overflow-wrap:anywhere]">{document.title}</CardTitle></div>
             </div>
           </CardHeader>
           <CardContent className="space-y-5 p-5 sm:p-6">
@@ -913,13 +913,13 @@ export function LearningDocumentsScreen() {
                 </p>}
                 <p>{version.partial_confirmed_at ? t("partial.confirmedNotice") : t("partial.warning")}</p>
                 {!version.partial_confirmed_at && !document.archived_at && (
-                  <Button type="button" variant="outline" className="cursor-pointer bg-white" disabled={busy} onClick={() => void confirmPartial()}>
+                  <Button type="button" variant="outline" className="cursor-pointer bg-card" disabled={busy} onClick={() => void confirmPartial()}>
                     {t("partial.confirm")}
                   </Button>
                 )}
               </div>
             )}
-            {status === "EXTRACTED" && <p className="flex items-start gap-2 text-sm leading-6 text-gray-500"><Info className="mt-1 size-4 shrink-0 text-[#0066cc]" aria-hidden="true" />{t("extracted")}</p>}
+            {status === "EXTRACTED" && <p className="flex items-start gap-2 text-sm leading-6 text-gray-500"><Info className="mt-1 size-4 shrink-0 text-brand-link" aria-hidden="true" />{t("extracted")}</p>}
             {version &&
               !document.archived_at &&
               (isUsableVersion(version) ||
@@ -946,12 +946,12 @@ export function LearningDocumentsScreen() {
               </Button>
             )}
             <section aria-label={t("preview")} className="space-y-3">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-800"><FileText className="size-4 text-[#0066cc]" aria-hidden="true" />{t("preview")}</h3>
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-gray-800"><FileText className="size-4 text-brand-link" aria-hidden="true" />{t("preview")}</h3>
             {!content && <p role="status" className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-5 text-sm leading-6 text-gray-500">{t("noPreview")}</p>}
             {content?.data.map((span) => (
               <section
                 key={`${span.kind}:${span.position}`}
-                className="overflow-hidden rounded-xl border border-gray-200 bg-white"
+                className="overflow-hidden rounded-xl border border-gray-200 bg-card"
               >
                 <h4 className="border-b border-gray-100 bg-gray-50 px-4 py-3 text-xs font-semibold text-gray-600">
                   {t(`kind.${span.kind}`, { position: span.position })}
@@ -990,7 +990,7 @@ export function LearningDocumentsScreen() {
               <p className="max-w-2xl text-xs leading-5 text-gray-500">{t("workspace.revokeHint")}</p>
               <Button
                 variant="outline"
-                className="shrink-0 border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+                className="shrink-0 border-red-200 text-danger-foreground hover:bg-red-50 hover:text-red-700"
                 disabled={busy}
                 onClick={() => { void revoke(); }}
               ><Trash2 className="size-4" />{t("revoke")}</Button>

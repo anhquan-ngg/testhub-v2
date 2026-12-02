@@ -579,7 +579,7 @@ export function QuestionGenerationScreen() {
             {t("back")}
           </Link>
           <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-neutral-900">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-accent-200 bg-accent-100 text-accent-700">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-accent-200 bg-accent-100 text-brand-700">
               <Sparkles className="size-5" aria-hidden="true" />
             </span>
             {t("title")}
@@ -591,7 +591,7 @@ export function QuestionGenerationScreen() {
         <Button
           asChild
           variant="outline"
-          className="cursor-pointer gap-1.5 border-gray-300 bg-white"
+          className="cursor-pointer gap-1.5 border-gray-300 bg-card"
         >
           <Link href="/lecturer/questions/documents">
             <FolderOpen className="size-4" aria-hidden="true" />
@@ -607,7 +607,7 @@ export function QuestionGenerationScreen() {
               aria-describedby={`generation-${step}-hint`}
               className="flex h-full items-start gap-3 rounded-lg p-2.5 transition-colors hover:bg-accent-100 focus-visible:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-200 bg-accent-100 text-xs font-semibold text-accent-800" aria-hidden="true">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-accent-200 bg-accent-100 text-xs font-semibold text-brand-800" aria-hidden="true">
                 {index + 1}
               </span>
               <span className="min-w-0">
@@ -621,7 +621,7 @@ export function QuestionGenerationScreen() {
       <Card id="generation-source" tabIndex={-1} className="scroll-mt-20 gap-0 overflow-hidden border-border bg-card py-0 shadow-sm">
         <CardHeader className="border-b border-border p-4 sm:p-5">
           <CardTitle className="flex items-center gap-2 text-base text-foreground">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-accent-700">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-brand-700">
               <Wand2 className="size-4" aria-hidden="true" />
             </span>
             {t("createTitle")}
@@ -634,7 +634,7 @@ export function QuestionGenerationScreen() {
           >
             <div className="min-w-0 space-y-4 rounded-lg border border-border bg-neutral-50 p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <FileText className="size-4 text-accent-700" aria-hidden="true" />
+                <FileText className="size-4 text-brand-700" aria-hidden="true" />
                 {t("fileSource")}
               </h2>
               {targetError && (
@@ -680,7 +680,7 @@ export function QuestionGenerationScreen() {
                     size="sm"
                     variant={sourceMode === mode ? "default" : "ghost"}
                     aria-pressed={sourceMode === mode}
-                    className={`h-auto min-h-9 cursor-pointer whitespace-normal px-2 py-2 text-xs ${sourceMode === mode ? "bg-accent-100 text-accent-800 shadow-none hover:bg-accent-200" : "text-neutral-700 hover:bg-neutral-50 hover:text-foreground"}`}
+                    className={`h-auto min-h-9 cursor-pointer whitespace-normal px-2 py-2 text-xs ${sourceMode === mode ? "bg-accent-100 text-brand-800 shadow-none hover:bg-accent-200" : "text-neutral-700 hover:bg-neutral-50 hover:text-foreground"}`}
                     disabled={creating}
                     onClick={() => {
                       setSourceMode(mode);
@@ -750,7 +750,7 @@ export function QuestionGenerationScreen() {
                   </p>
                   <Link
                     href="/lecturer/questions/documents"
-                    className="text-xs text-accent-700 underline"
+                    className="text-xs text-brand-700 underline"
                   >
                     {t("existing.manage")}
                   </Link>
@@ -766,7 +766,7 @@ export function QuestionGenerationScreen() {
                   id="ai-source-file"
                   type="file"
                   accept=".pdf,.pptx"
-                  className="cursor-pointer border-gray-300 bg-white"
+                  className="cursor-pointer border-gray-300 bg-card"
                   disabled={creating}
                   onChange={(event) => {
                     setFile(event.target.files?.[0] ?? null);
@@ -883,7 +883,7 @@ export function QuestionGenerationScreen() {
           <Card className="gap-0 overflow-hidden border-border bg-card py-0 shadow-sm">
             <CardHeader className="border-b border-border p-4">
               <CardTitle className="flex items-center gap-2 text-base text-foreground">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-accent-700">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-accent-100 text-brand-700">
                   <History className="size-4" aria-hidden="true" />
                 </span>
                 {t("history")}
@@ -891,7 +891,7 @@ export function QuestionGenerationScreen() {
             </CardHeader>
             <CardContent className="space-y-3 p-4">
               {historyError ? (
-                <p role="alert" className="text-sm text-destructive">
+                <p role="alert" className="text-sm text-danger-foreground">
                   {t("loadError")}
                 </p>
               ) : historyLoading || history.page !== historyPage ? (
@@ -930,7 +930,7 @@ export function QuestionGenerationScreen() {
                               {new Date(record.created_at).toLocaleString(intlLocales[locale])}
                             </time>
                           </span>
-                          <ChevronRight className={cn("mt-0.5 size-4 shrink-0", active ? "text-accent-800" : "text-neutral-600")} aria-hidden="true" />
+                          <ChevronRight className={cn("mt-0.5 size-4 shrink-0", active ? "text-brand-800" : "text-neutral-600")} aria-hidden="true" />
                         </button>
                       </li>
                     );
@@ -954,7 +954,7 @@ export function QuestionGenerationScreen() {
         <section className="min-w-0 space-y-4" aria-live="polite">
           {!batchId ? (
             <div className="flex flex-col items-center gap-4 rounded-xl border border-border bg-linear-to-br from-accent-100/60 via-card to-card p-6 text-center shadow-sm sm:flex-row sm:text-left">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-accent-200 bg-card text-accent-700 shadow-xs">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-accent-200 bg-card text-brand-700 shadow-xs">
                 <ClipboardCheck className="size-6" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -969,7 +969,7 @@ export function QuestionGenerationScreen() {
               <Card className="min-w-0 gap-0 border-border bg-card py-0 shadow-sm">
                 <CardHeader className="flex flex-wrap items-start justify-between gap-3 rounded-t-xl border-b border-border bg-accent-100/60 p-4 sm:px-5">
                   <div className="flex min-w-0 flex-1 basis-52 items-start gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-card text-accent-700">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-accent-200 bg-card text-brand-700">
                       <ClipboardCheck className="size-4" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 space-y-1">
@@ -994,7 +994,7 @@ export function QuestionGenerationScreen() {
                 <CardContent className="min-w-0 space-y-4 p-4 sm:p-5">
                   {loading && (
                     <p className="flex items-center gap-2 text-sm text-neutral-600">
-                      <Loader2 className="size-4 animate-spin text-accent-600" />
+                      <Loader2 className="size-4 animate-spin text-brand-600" />
                       {t("loading")}
                     </p>
                   )}
@@ -1019,7 +1019,7 @@ export function QuestionGenerationScreen() {
                         </div>
                         {batch.sourceVersion && (
                           <p className="flex min-w-0 items-start gap-2 text-sm leading-5 text-neutral-700">
-                            <FileText className="mt-0.5 size-4 shrink-0 text-accent-700" aria-hidden="true" />
+                            <FileText className="mt-0.5 size-4 shrink-0 text-brand-700" aria-hidden="true" />
                             <span className="min-w-0 [overflow-wrap:anywhere]">
                               {t("sourceFileLabel", { file: batch.sourceVersion.file_name, version: batch.sourceVersion.version })}
                             </span>
@@ -1029,7 +1029,7 @@ export function QuestionGenerationScreen() {
                       {["WAITING_SOURCE", "QUEUED", "GENERATING"].includes(
                         batch.status,
                       ) && (
-                        <p className="rounded-lg border border-accent-200 bg-accent-100 px-3 py-2 text-sm text-accent-800">
+                        <p className="rounded-lg border border-accent-200 bg-accent-100 px-3 py-2 text-sm text-brand-800">
                           {t("processing")}
                         </p>
                       )}
@@ -1073,7 +1073,7 @@ export function QuestionGenerationScreen() {
                         <>
                           <dl className="grid grid-cols-3 gap-2">
                             {([
-                              { key: "drafts", count: items.length, tone: "border-accent-200 bg-accent-100 text-accent-900" },
+                              { key: "drafts", count: items.length, tone: "border-accent-200 bg-accent-100 text-brand-900" },
                               { key: "approved", count: stats.approved, tone: "border-emerald-200 bg-emerald-50 text-emerald-900" },
                               { key: "saved", count: stats.committed, tone: "border-border bg-neutral-50 text-foreground" },
                             ] as const).map(({ key, count, tone }) => (
@@ -1087,7 +1087,7 @@ export function QuestionGenerationScreen() {
                           <div className="flex flex-wrap gap-2 border-t border-border pt-3">
                             <Button
                               variant="outline"
-                              className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-accent-800 hover:bg-accent-100 hover:text-accent-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
+                              className="h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-accent-200 bg-card text-brand-800 hover:bg-accent-100 hover:text-brand-900 dark:border-accent-200 dark:bg-card dark:hover:bg-accent-100"
                               disabled={
                                 !editable ||
                                 busy ||

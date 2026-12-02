@@ -147,7 +147,7 @@ function QuestionFiles({ files }: { files?: ResultSubmissionQuestionFile[] }) {
                 key={file.id}
                 className="rounded-lg overflow-hidden border border-gray-200 bg-black shadow-sm"
               >
-                <div className="px-3 py-1.5 bg-gray-900 text-gray-200 text-xs font-medium flex items-center gap-2">
+                <div className="px-3 py-1.5 bg-fixed-dark text-fixed-light text-xs font-medium flex items-center gap-2">
                   <Video className="w-4 h-4 text-blue-400" />
                   <span className="truncate">{file.name}</span>
                 </div>
@@ -261,12 +261,12 @@ export function SubmissionResultView({
   return (
     <div className="result-print-area space-y-6 [overflow-wrap:anywhere]">
       {/* Header Card */}
-      <Card className="gap-0 overflow-hidden border border-gray-300 bg-white py-0 shadow-sm">
+      <Card className="gap-0 overflow-hidden border border-gray-300 bg-card py-0 shadow-sm">
         <CardHeader className="p-6 border-b border-gray-200 bg-gray-50">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3 mb-2">
-                <FileText className="w-6 h-6 text-[#0066cc]" />
+                <FileText className="w-6 h-6 text-brand-link" />
                 <h1 className="text-2xl font-bold text-gray-900">
                   {submission.exam.title}
                 </h1>
@@ -279,7 +279,7 @@ export function SubmissionResultView({
               </p>
             </div>
             <div className="text-right">
-              <div className="flex items-center gap-2 text-3xl font-bold text-[#0066cc]">
+              <div className="flex items-center gap-2 text-3xl font-bold text-brand-link">
                 {submission.total_score !== null
                   ? Number(submission.total_score).toFixed(2)
                   : "0.00"}
@@ -421,7 +421,7 @@ export function SubmissionResultView({
                       </div>
                       <Badge
                         variant="outline"
-                        className="font-semibold border-gray-300 text-gray-900 bg-white"
+                        className="font-semibold border-gray-300 text-gray-900 bg-card"
                       >
                         {(
                           calculateScorePerQuestion(submission) *
@@ -470,7 +470,7 @@ export function SubmissionResultView({
                             );
                             const isCorrect = option.isCorrect === true;
 
-                            let bgClass = "bg-white border-gray-300";
+                            let bgClass = "bg-card border-gray-300";
                             let textClass = "text-gray-700";
                             let iconElement = null;
 
@@ -484,7 +484,7 @@ export function SubmissionResultView({
                               bgClass = "bg-red-50 border-red-300";
                               textClass = "text-red-900 font-semibold";
                               iconElement = (
-                                <XCircle className="w-5 h-5 text-red-600" />
+                                <XCircle className="w-5 h-5 text-danger-foreground" />
                               );
                             } else if (!isStudentChoice && isCorrect) {
                               bgClass = "bg-emerald-50/50 border-emerald-200";

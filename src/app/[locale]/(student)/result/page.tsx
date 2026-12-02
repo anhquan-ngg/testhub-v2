@@ -134,7 +134,7 @@ export default function ResultPage() {
       <div className="flex min-h-screen bg-neutral-100">
         <StudentSideBar />
         <div className="flex-1 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0066cc]"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-link"></div>
         </div>
       </div>
     );
@@ -160,7 +160,7 @@ export default function ResultPage() {
             </div>
 
             {!submissions || submissions.length === 0 ? (
-              <Card className="border-gray-300 bg-white shadow-sm">
+              <Card className="border-gray-300 bg-card shadow-sm">
                 <CardContent className="p-12 text-center">
                   <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-700 mb-2">
@@ -181,7 +181,7 @@ export default function ResultPage() {
                   return (
                     <Card
                       key={submission.id}
-                      className="gap-0 overflow-hidden border border-gray-300 bg-white py-0 shadow-sm transition-shadow hover:shadow-md"
+                      className="gap-0 overflow-hidden border border-gray-300 bg-card py-0 shadow-sm transition-shadow hover:shadow-md"
                     >
                       <CardHeader
                         className="border-b border-gray-200 bg-gray-50 p-6"
@@ -266,7 +266,7 @@ export default function ResultPage() {
                               onClick={() =>
                                 router.push(`/result/${submission.id}`)
                               }
-                              className="flex w-full cursor-pointer items-center justify-center gap-2 bg-[#0066cc] text-white hover:bg-[#0052a3]"
+                              className="flex w-full cursor-pointer items-center justify-center gap-2 bg-brand-action text-white hover:bg-brand-hover"
                             >
                               <FileText className="w-4 h-4" />
                               {t("seeDetailedAnswer")}</Button>

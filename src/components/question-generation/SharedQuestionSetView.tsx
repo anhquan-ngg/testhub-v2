@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
+import { isAxiosError } from "axios";
+import { Button } from "@/components/ui/button";
 import { questionGenerationService as api } from "@/services/questionGenerationService";
 import { MathRenderer } from "@/components/MathRenderer";
 import { cn } from "@/lib/utils";
@@ -12,7 +14,11 @@ import type { SharedQuestionSet } from "@/types/question-generation";
 export function SharedQuestionSetView({ token }: { token: string }) {
   const t = useTranslations("shared.questionGeneration");
   const locale = useLocale();
-  const [result, setResult] = useState<{ token: string; set: SharedQuestionSet | null } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<({ token: string } & (
+    | { set: SharedQuestionSet | null }
+    | { failed: true }
+  )) | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -22,14 +28,29 @@ export function SharedQuestionSetView({ token }: { token: string }) {
       .then((set) => {
         if (!controller.signal.aborted) setResult({ token, set });
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setResult({ token, set: null });
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        setResult(isAxiosError(error) && error.response?.status === 404
+          ? { token, set: null }
+          : { token, failed: true });
       });
     return () => controller.abort();
-  }, [token]);
+  }, [token, attempt]);
 
   if (result?.token !== token)
     return <p role="status" className="p-8 text-center text-sm text-neutral-600">{t("shared.loading")}</p>;
+  if ("failed" in result)
+    return (
+      <div className="mx-auto max-w-xl space-y-3 p-8 text-center text-sm text-neutral-700">
+        <p role="alert">{t("shared.loadFailed")}</p>
+        <Button type="button" variant="outline" size="sm" onClick={() => {
+          setResult(null);
+          setAttempt((current) => current + 1);
+        }}>
+          {t("shared.retry")}
+        </Button>
+      </div>
+    );
   const { set } = result;
   if (!set)
     return <p role="alert" className="mx-auto max-w-xl p-8 text-center text-sm text-neutral-700">{t("shared.notFound")}</p>;

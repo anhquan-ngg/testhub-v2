@@ -34,7 +34,7 @@ export function ExamHeader({
   const iconLabels = useIconLabels();
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-gray-300 bg-white px-4 shadow-sm">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-gray-300 bg-card px-4 shadow-sm">
       <div className="flex items-center gap-4">
         <Button
           variant="ghost"
@@ -62,14 +62,14 @@ export function ExamHeader({
 
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-2">
-          <Clock className="h-5 w-5 text-[#0066cc]" />
+          <Clock className="h-5 w-5 text-brand-link" />
           <span className="font-mono text-lg font-bold text-sky-800">
             {formatTime(timeLeft)}
           </span>
         </div>
         <Button
           onClick={onSubmit}
-          className="bg-[#0066cc] text-white shadow-sm transition-all hover:bg-[#0052a3]"
+          className="bg-brand-action text-white shadow-sm transition-all hover:bg-brand-hover"
         >
           {t("submitYourAssignment")}
         </Button>

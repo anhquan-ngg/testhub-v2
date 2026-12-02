@@ -453,6 +453,8 @@
     "multiple": "Select all correct answers",
     "answerKey": "Answer key",
     "notFound": "This link does not exist, has expired or was revoked.",
+    "loadFailed": "Could not load the shared question set.",
+    "retry": "Try again",
     "loading": "Loading…"
   }
 }

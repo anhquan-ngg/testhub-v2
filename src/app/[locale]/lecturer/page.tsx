@@ -237,7 +237,7 @@ export default function LecturerHome() {
   if (isLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-accent-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand-600" />
       </div>
     );
   }
@@ -246,7 +246,7 @@ export default function LecturerHome() {
     <div className="space-y-7">
       {/* Welcome */}
       <div>
-        <span className="text-xs font-semibold uppercase tracking-wide text-accent-600">
+        <span className="text-xs font-semibold uppercase tracking-wide text-brand-600">
           {t("overview")}</span>
         <h2 className="mt-1 text-2xl font-bold text-neutral-900">
           {t("greeting", { name: user.full_name || t("friend") })}
@@ -261,7 +261,7 @@ export default function LecturerHome() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((stat) => (
-          <Card key={stat.label} className="border-gray-300 bg-white shadow-sm">
+          <Card key={stat.label} className="border-gray-300 bg-card shadow-sm">
             <CardContent className="flex items-start justify-between px-5">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">
@@ -284,7 +284,7 @@ export default function LecturerHome() {
         <div className="min-w-0">
           <h3 className="mb-3 text-lg font-semibold text-neutral-900">
             {t("theExamIsAboutToTake")}</h3>
-          <Card className="border-gray-300 bg-white py-0 shadow-sm">
+          <Card className="border-gray-300 bg-card py-0 shadow-sm">
             <CardContent className="divide-y divide-neutral-100 px-0">
               {spotlightExams.length === 0 ? (
                 <div className="flex flex-col items-center gap-2 px-6 py-14 text-center">
@@ -307,7 +307,7 @@ export default function LecturerHome() {
                       ) : regInfo?.pending ? (
                         <Badge
                           variant="outline"
-                          className="shrink-0 border-accent-300 text-accent-700"
+                          className="shrink-0 border-accent-300 text-brand-700"
                         >
                           {regInfo.pending} {t("waitingForApproval")}</Badge>
                       ) : (
@@ -328,7 +328,7 @@ export default function LecturerHome() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="ml-auto shrink-0 cursor-pointer gap-1.5 text-accent-700 hover:text-accent-800"
+                        className="ml-auto shrink-0 cursor-pointer gap-1.5 text-brand-700 hover:text-brand-800"
                         asChild
                       >
                         <Link href={`/lecturer/exams/${exam.id}/report`}>
@@ -347,7 +347,7 @@ export default function LecturerHome() {
         <div className="min-w-0">
           <h3 className="mb-3 text-lg font-semibold text-neutral-900">
             {t("scoreSpectrumTestBeingAdministered")}</h3>
-          <Card className="border-gray-300 bg-white shadow-sm">
+          <Card className="border-gray-300 bg-card shadow-sm">
             <CardContent className="px-3 sm:px-5">
               <div className="h-[300px] w-full min-w-0 sm:h-[340px] xl:h-[360px]">
                 <ResponsiveContainer width="100%" height="100%">
@@ -369,8 +369,8 @@ export default function LecturerHome() {
                       allowDecimals={false}
                       tick={{ fontSize: 12, fill: "var(--color-neutral-500)" }}
                     />
-                    <Tooltip />
-                    <Legend wrapperStyle={{ fontSize: 13, paddingTop: 16 }} />
+                    <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={{ backgroundColor: "var(--popover)", color: "var(--popover-foreground)", border: "1px solid var(--border)" }} itemStyle={{ color: "var(--popover-foreground)" }} />
+                    <Legend formatter={(value) => <span className="text-foreground">{value}</span>} wrapperStyle={{ fontSize: 13, paddingTop: 16 }} />
                     <Bar
                       dataKey="count"
                       fill="var(--color-accent-600)"

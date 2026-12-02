@@ -14,7 +14,7 @@ export function BrandLogo({
 }) {
   return (
     <Link href={href} className={cn("flex min-w-0 items-center gap-2.5", className)}>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-600 font-heading text-sm font-bold text-white">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-700 font-heading text-sm font-bold text-white">
         T
       </span>
       {!collapsed && (

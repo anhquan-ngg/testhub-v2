@@ -140,7 +140,7 @@ export default function ResultDetailPage({ params }: PageProps) {
           <main className="flex-1 px-6 pb-10 pt-7 md:px-8">
             <div className="max-w-4xl mx-auto">
               <Card className="p-8 text-center">
-                <p className="text-red-600 text-lg">
+                <p className="text-danger-foreground text-lg">
                   {t("youDoNotHavePermissionTo")}</p>
                 <Button onClick={() => router.push("/result")} className="mt-4">
                   {t("backToTheList")}</Button>
@@ -179,7 +179,7 @@ export default function ResultDetailPage({ params }: PageProps) {
           <main className="flex-1 px-6 pb-10 pt-7 md:px-8">
             <div className="max-w-4xl mx-auto">
               <Card className="p-8 text-center">
-                <p className="text-red-600 text-lg">
+                <p className="text-danger-foreground text-lg">
                   {t("thisSubmissionWasNotFound")}</p>
                 <Button onClick={() => router.push("/result")} className="mt-4">
                   {t("backToTheList")}</Button>
@@ -205,7 +205,7 @@ export default function ResultDetailPage({ params }: PageProps) {
               <Button
                 onClick={() => router.back()}
                 variant="outline"
-                className="flex items-center gap-2 bg-white border-gray-300 hover:cursor-pointer"
+                className="flex items-center gap-2 bg-card border-gray-300 hover:cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
                 {t("comeBack")}</Button>
@@ -213,7 +213,7 @@ export default function ResultDetailPage({ params }: PageProps) {
                 onClick={handlePrint}
                 disabled={isPrinting}
                 variant="outline"
-                className="flex items-center gap-2 bg-white border-gray-300 hover:cursor-pointer"
+                className="flex items-center gap-2 bg-card border-gray-300 hover:cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 {isPrinting ? t("preparingPrint") : t("printTheExam")}

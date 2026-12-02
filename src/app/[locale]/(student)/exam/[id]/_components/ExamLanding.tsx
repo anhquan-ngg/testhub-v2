@@ -65,7 +65,7 @@ function FullscreenPromptDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Maximize className="h-5 w-5 text-[#0066cc]" />
+            <Maximize className="h-5 w-5 text-brand-link" />
             {t("fullscreenPromptTitle")}
           </DialogTitle>
           <DialogDescription>{t("fullscreenPromptDescription")}</DialogDescription>
@@ -75,7 +75,7 @@ function FullscreenPromptDialog({
             {t("fullscreenPromptCancel")}
           </Button>
           <Button
-            className="bg-[#0066cc] text-white hover:bg-[#0052a3]"
+            className="bg-brand-action text-white hover:bg-brand-hover"
             onClick={onConfirm}
           >
             {t("fullscreenPromptConfirm")}
@@ -135,7 +135,7 @@ export function ExamLanding({
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-neutral-100 p-4 md:p-8">
-      <Card className="w-full max-w-4xl gap-0 overflow-hidden border border-gray-300 bg-white py-0 shadow-sm">
+      <Card className="w-full max-w-4xl gap-0 overflow-hidden border border-gray-300 bg-card py-0 shadow-sm">
         <CardHeader className="border-b border-gray-200 bg-gray-50 p-6 md:p-8">
           <Badge
             variant="outline"
@@ -178,7 +178,7 @@ export function ExamLanding({
 
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-xl font-bold text-gray-900">
-              <AlertCircle className="h-5 w-5 text-[#0066cc]" />
+              <AlertCircle className="h-5 w-5 text-brand-link" />
               {t("examRoomRules")}
             </h3>
             <div className="space-y-3 rounded-lg border border-gray-200 bg-gray-50 p-5">
@@ -190,7 +190,7 @@ export function ExamLanding({
               ))}
               {requiresFullscreen && (
                 <div className="flex items-start gap-3">
-                  <Maximize className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#0066cc]" />
+                  <Maximize className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-link" />
                   <p className="text-gray-700">{t("fullscreenRule")}</p>
                 </div>
               )}
@@ -219,7 +219,7 @@ export function ExamLanding({
             </Button>
             <Button
               size="lg"
-              className="bg-[#0066cc] px-12 text-white hover:bg-[#0052a3]"
+              className="bg-brand-action px-12 text-white hover:bg-brand-hover"
               onClick={onStart}
             >
               {t("doYourHomeworkNow")}

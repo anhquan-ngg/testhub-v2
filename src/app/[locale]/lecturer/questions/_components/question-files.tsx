@@ -11,7 +11,7 @@ export function QuestionFilesList({ files }: { files?: QuestionFile[] }) {
   const t = useTranslations("lecturer.questions");
   if (!files?.length) {
     return (
-      <div className="rounded-md border border-dashed border-gray-300 bg-white px-3 py-4 text-sm text-gray-500">
+      <div className="rounded-md border border-dashed border-gray-300 bg-card px-3 py-4 text-sm text-gray-500">
         {t("thereAreNoAttachedFiles")}</div>
     );
   }
@@ -24,7 +24,7 @@ export function QuestionFilesList({ files }: { files?: QuestionFile[] }) {
         return (
           <div
             key={item.file.id}
-            className="flex min-w-0 max-w-full flex-col gap-3 overflow-hidden rounded-md border border-gray-300 bg-white px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
+            className="flex min-w-0 max-w-full flex-col gap-3 overflow-hidden rounded-md border border-gray-300 bg-card px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-gray-50 text-gray-600">
@@ -73,7 +73,7 @@ export function SelectedFilesList({ files }: { files: File[] }) {
         return (
           <div
             key={`${file.name}-${index}`}
-            className="flex min-w-0 items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm"
+            className="flex min-w-0 items-center gap-2 rounded-md border border-gray-300 bg-card px-3 py-2 text-sm"
           >
             {type ? fileIcon(type) : <FileQuestion className="h-4 w-4" />}
             <span className="min-w-0 flex-1 truncate" title={file.name}>

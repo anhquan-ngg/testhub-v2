@@ -453,6 +453,8 @@
     "multiple": "Chọn tất cả đáp án đúng",
     "answerKey": "Đáp án",
     "notFound": "Liên kết không tồn tại, đã hết hạn hoặc đã bị thu hồi.",
+    "loadFailed": "Không tải được bộ câu hỏi được chia sẻ.",
+    "retry": "Thử lại",
     "loading": "Đang tải…"
   }
 }

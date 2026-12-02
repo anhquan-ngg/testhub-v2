@@ -931,7 +931,7 @@ export default function LecturerQuestions() {
                     ) : (
                       <button
                         type="button"
-                        className="max-w-[260px] truncate rounded-sm hover:cursor-pointer hover:text-[#0066cc] hover:underline"
+                        className="max-w-[260px] truncate rounded-sm hover:cursor-pointer hover:text-brand-link hover:underline"
                         title={item.label}
                         onClick={() =>
                           goToBreadcrumb(item.target).catch(() =>
@@ -962,7 +962,7 @@ export default function LecturerQuestions() {
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-white border-gray-300">
+              <DropdownMenuContent align="end" className="bg-card border-gray-300">
                 <DropdownMenuItem asChild className="cursor-pointer gap-2 text-blue-700 focus:text-blue-800">
                   <Link href={{ pathname: "/lecturer/questions/generate", query: {
                     topic: selectedTopic.id,
@@ -978,7 +978,7 @@ export default function LecturerQuestions() {
               </DropdownMenuContent>
             </DropdownMenu>
           )}
-          <Button asChild variant="outline" className="cursor-pointer gap-1.5 border-gray-300 bg-white">
+          <Button asChild variant="outline" className="cursor-pointer gap-1.5 border-gray-300 bg-card">
             <Link href="/lecturer/questions/documents"><BookOpen className="h-4 w-4" />{documentText('title')}</Link>
           </Button>
         </div>
@@ -998,7 +998,7 @@ export default function LecturerQuestions() {
           onSelect={openChapterQuestionsFromTree}
         />
       )}
-      <Card className="min-w-0 bg-white border-gray-300 shadow-sm space-y-4">
+      <Card className="min-w-0 bg-card border-gray-300 shadow-sm space-y-4">
         <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>{panelTitle}</CardTitle>
           {viewMode === "topics" && (
@@ -1012,12 +1012,12 @@ export default function LecturerQuestions() {
                     setTopicPage(1);
                   }}
                   placeholder={t("searchTopics")}
-                  className="pl-10 bg-white border-gray-300"
+                  className="pl-10 bg-card border-gray-300"
                 />
               </div>
               <Button
                 onClick={() => setIsTopicDialogOpen(true)}
-                className="shrink-0 bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+                className="shrink-0 bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 {t("createTopic")}</Button>
@@ -1036,10 +1036,10 @@ export default function LecturerQuestions() {
                   }}
                   placeholder={t("searchChapters")}
                   aria-label={t("searchChapters")}
-                  className="pl-10 bg-white border-gray-300"
+                  className="pl-10 bg-card border-gray-300"
                 />
               </div>
-              <div className="flex shrink-0 rounded-md border border-gray-300 bg-white p-0.5">
+              <div className="flex shrink-0 rounded-md border border-gray-300 bg-card p-0.5">
                 {(
                   [
                     { layout: "list", icon: List, label: t("viewList") },
@@ -1056,7 +1056,7 @@ export default function LecturerQuestions() {
                       onClick={() => setChapterLayout(layout)}
                       className={`h-8 w-8 hover:cursor-pointer ${
                         chapterLayout === layout
-                          ? "bg-blue-50 text-[#0066cc] hover:bg-blue-100"
+                          ? "bg-blue-50 text-brand-link hover:bg-blue-100"
                           : "text-gray-500 hover:bg-gray-100"
                       }`}
                     >
@@ -1067,7 +1067,7 @@ export default function LecturerQuestions() {
               </div>
               <Button
                 onClick={openCreateChapterDialog}
-                className="shrink-0 bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+                className="shrink-0 bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 {t("createChapter")}</Button>
@@ -1086,7 +1086,7 @@ export default function LecturerQuestions() {
                   }}
                   placeholder={t("searchQuestions")}
                   aria-label={t("searchQuestions")}
-                  className="pl-10 bg-white border-gray-300"
+                  className="pl-10 bg-card border-gray-300"
                 />
               </div>
               <Select
@@ -1097,12 +1097,12 @@ export default function LecturerQuestions() {
                 }}
               >
                 <SelectTrigger
-                  className="w-[170px] bg-white border-gray-300"
+                  className="w-[170px] bg-card border-gray-300"
                   aria-label={t("questionTypeLabel")}
                 >
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="ALL">{t("allTypes")}</SelectItem>
                   <SelectItem value="SINGLE_CHOICE">{t("oneAnswer")}</SelectItem>
                   <SelectItem value="MULTIPLE_CHOICE">{t("manyAnswers")}</SelectItem>
@@ -1117,12 +1117,12 @@ export default function LecturerQuestions() {
                 }}
               >
                 <SelectTrigger
-                  className="w-[170px] bg-white border-gray-300"
+                  className="w-[170px] bg-card border-gray-300"
                   aria-label={t("questionFormatLabel")}
                 >
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="ALL">{t("allFormats")}</SelectItem>
                   <SelectItem value="KNOWLEDGE">{t("recognize")}</SelectItem>
                   <SelectItem value="UNDERSTANDING">{t("understanding")}</SelectItem>
@@ -1132,7 +1132,7 @@ export default function LecturerQuestions() {
               </Select>
               <Button
                 onClick={openCreateQuestionDialog}
-                className="shrink-0 bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+                className="shrink-0 bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 {t("createQuestions")}</Button>
@@ -1239,7 +1239,7 @@ export default function LecturerQuestions() {
       </div>
 
       <Dialog open={isTopicDialogOpen} onOpenChange={setIsTopicDialogOpen}>
-        <DialogContent className="bg-white border-gray-300">
+        <DialogContent className="bg-card border-gray-300">
           <DialogHeader>
             <DialogTitle>{t("createTopic")}</DialogTitle>
           </DialogHeader>
@@ -1248,7 +1248,7 @@ export default function LecturerQuestions() {
             <Input
               value={topicName}
               onChange={(event) => setTopicName(event.target.value)}
-              className="bg-white border-gray-300"
+              className="bg-card border-gray-300"
             />
           </div>
           <DialogFooter>
@@ -1264,7 +1264,7 @@ export default function LecturerQuestions() {
                   toast.error(t("cannotCreateTopic")),
                 )
               }
-              className="bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+              className="bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
             >
               {t("create")}</Button>
           </DialogFooter>
@@ -1272,7 +1272,7 @@ export default function LecturerQuestions() {
       </Dialog>
 
       <Dialog open={isChapterDialogOpen} onOpenChange={setIsChapterDialogOpen}>
-        <DialogContent className="bg-white border-gray-300">
+        <DialogContent className="bg-card border-gray-300">
           <DialogHeader>
             <DialogTitle>
               {editingChapterId ? t("updateChapters") : t("createChapter")}
@@ -1289,7 +1289,7 @@ export default function LecturerQuestions() {
                     name: event.target.value,
                   }))
                 }
-                className="bg-white border-gray-300"
+                className="bg-card border-gray-300"
               />
             </div>
             <div className="space-y-2">
@@ -1303,10 +1303,10 @@ export default function LecturerQuestions() {
                   }))
                 }
               >
-                <SelectTrigger className="bg-white border-gray-300">
+                <SelectTrigger className="bg-card border-gray-300">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-white border-gray-300">
+                <SelectContent className="bg-card border-gray-300">
                   <SelectItem value="none">{t("doNotHave")}</SelectItem>
                   {chapters
                     .filter(
@@ -1334,7 +1334,7 @@ export default function LecturerQuestions() {
                     order: Number(event.target.value),
                   }))
                 }
-                className="bg-white border-gray-300"
+                className="bg-card border-gray-300"
               />
             </div>
           </div>
@@ -1351,7 +1351,7 @@ export default function LecturerQuestions() {
                   toast.error(t("unableToSaveChapter")),
                 )
               }
-              className="bg-[#0066cc] hover:bg-[#0052a3] text-white hover:cursor-pointer"
+              className="bg-brand-action hover:bg-brand-hover text-white hover:cursor-pointer"
             >
               {t("save")}</Button>
           </DialogFooter>

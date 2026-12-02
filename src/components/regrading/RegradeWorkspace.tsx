@@ -185,7 +185,7 @@ export function RegradeWorkspace({ examId, submissionId }: { examId: string; sub
   if (!workspace && busy === "load") {
     return (
       <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-label={t("loading")}>
-        <Loader2 className="h-8 w-8 animate-spin text-accent-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-brand-600" />
       </div>
     );
   }
@@ -209,7 +209,7 @@ export function RegradeWorkspace({ examId, submissionId }: { examId: string; sub
     );
   }
 
-  const cardClass = "border-gray-300 bg-white shadow-sm";
+  const cardClass = "border-gray-300 bg-card shadow-sm";
 
   return (
     <div className="space-y-6" aria-busy={busy !== null}>
@@ -227,7 +227,7 @@ export function RegradeWorkspace({ examId, submissionId }: { examId: string; sub
           <h2 className="text-2xl font-bold text-neutral-900">{t("title")}</h2>
           <p className="mt-1 break-words text-sm text-neutral-500">{workspace.submission.exam.title} · {workspace.submission.student?.full_name}</p>
         </div>
-        <Button variant="outline" className="cursor-pointer gap-1.5 border-gray-300 bg-white" disabled={!!busy} onClick={() => dirty ? setDialog("reload") : void load()}>
+        <Button variant="outline" className="cursor-pointer gap-1.5 border-gray-300 bg-card" disabled={!!busy} onClick={() => dirty ? setDialog("reload") : void load()}>
           <RefreshCw className={`h-4 w-4 ${busy === "load" ? "animate-spin" : ""}`} />{t("reload")}
         </Button>
       </div>
@@ -294,15 +294,15 @@ export function RegradeWorkspace({ examId, submissionId }: { examId: string; sub
               {!ids.length && <p role="alert">{t("noQuestions")}</p>}
               <div className="space-y-2">
                 <Label htmlFor="regrade-reason">{t("reason")}</Label>
-                <Textarea id="regrade-reason" value={reason} rows={3} maxLength={2000} aria-describedby="reason-help" className="bg-white" onChange={(event) => setReason(event.target.value)} />
+                <Textarea id="regrade-reason" value={reason} rows={3} maxLength={2000} aria-describedby="reason-help" className="bg-card" onChange={(event) => setReason(event.target.value)} />
                 <p id="reason-help" className="text-sm text-muted-foreground">{t("reasonHelp", { count: reason.length })}</p>
               </div>
             </fieldset>
             <div className="flex flex-wrap items-center gap-3">
-              <Button type="submit" variant="outline" className="cursor-pointer gap-1.5 border-gray-300 bg-white" disabled={!canSave}>
+              <Button type="submit" variant="outline" className="cursor-pointer gap-1.5 border-gray-300 bg-card" disabled={!canSave}>
                 {busy === "save" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{t("save")}
               </Button>
-              <Button type="button" className="cursor-pointer gap-1.5 bg-[#0066cc] text-white hover:bg-[#0052a3]" disabled={!canPublish} onClick={() => setDialog("publish")}>
+              <Button type="button" className="cursor-pointer gap-1.5 bg-brand-action text-white hover:bg-brand-hover" disabled={!canPublish} onClick={() => setDialog("publish")}>
                 {busy === "publish" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{t("publish")}
               </Button>
               {dirty && <p className="text-sm text-muted-foreground">{t("saveBeforePublish")}</p>}
@@ -330,7 +330,7 @@ export function RegradeWorkspace({ examId, submissionId }: { examId: string; sub
           </Card>
       <AlertDialog open={dialog !== null} onOpenChange={(open) => { if (!open && !(dialog === "publish" && locked.current)) { setDialog(null); pendingHref.current = null; } }}>
         <AlertDialogContent
-          className="bg-white"
+          className="bg-card"
           onOpenAutoFocus={() => { dialogTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
           onCloseAutoFocus={(event) => { event.preventDefault(); dialogTrigger.current?.focus(); }}
         >
@@ -341,7 +341,7 @@ export function RegradeWorkspace({ examId, submissionId }: { examId: string; sub
           <AlertDialogFooter>
             <AlertDialogCancel className="cursor-pointer" disabled={dialog === "publish" && !!busy}>{t("cancel")}</AlertDialogCancel>
             <AlertDialogAction
-              className={dialog === "publish" ? "cursor-pointer gap-1.5 bg-[#0066cc] text-white hover:bg-[#0052a3]" : "cursor-pointer bg-red-600 text-white hover:bg-red-700"}
+              className={dialog === "publish" ? "cursor-pointer gap-1.5 bg-brand-action text-white hover:bg-brand-hover" : "cursor-pointer bg-red-600 text-white hover:bg-danger-hover"}
               disabled={(dialog === "publish" && (!!busy || !canPublish)) || ((dialog === "reload" || dialog === "leave") && !!busy)}
               onClick={(event) => {
                 event.preventDefault();

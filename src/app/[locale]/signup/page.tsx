@@ -14,6 +14,7 @@ import {
 import { Eye, EyeOff } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import { LanguageSwitcher } from "@/components/common/LanguageSwitcher";
 import { iconLabelProps, useIconLabels } from "@/lib/icon-button";
 import authServices from "@/services/authServices";
@@ -50,29 +51,30 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-20 bg-gradient-to-br from-[#a8c5e6] to-[#d4e4f7]">
-      <div className="absolute right-4 top-4 z-10 sm:right-6 sm:top-6">
-        <LanguageSwitcher className="border-accent-700 bg-white text-accent-800 shadow-sm hover:border-accent-800 hover:bg-accent-100 hover:text-accent-900 data-[state=open]:border-accent-800 data-[state=open]:bg-white data-[state=open]:text-accent-900 dark:border-accent-700 dark:bg-white dark:hover:border-accent-800 dark:hover:bg-accent-100 dark:data-[state=open]:border-accent-800 dark:data-[state=open]:bg-white [&_svg]:text-accent-700" />
+    <div className="relative min-h-screen flex items-center justify-center px-4 py-20 bg-gradient-to-br from-auth-start to-auth-end">
+      <div className="absolute right-4 top-4 z-10 flex items-center gap-2 sm:right-6 sm:top-6">
+        <LanguageSwitcher />
+        <ThemeSwitcher />
       </div>
       <div className="w-full max-w-md space-y-8">
         {/* Logo/Brand */}
         <div className="text-center">
-          <h1 className="text-5xl font-bold text-[#0066cc] tracking-tight">
+          <h1 className="text-5xl font-bold text-brand-link tracking-tight">
             TESTHUB
           </h1>
         </div>
 
         {/* Signup Card */}
-        <Card className="shadow-xl border-0 bg-white text-gray-500">
+        <Card className="shadow-xl border-0 bg-card text-gray-500">
           <CardHeader className="space-y-2 text-center pb-4">
-            <CardTitle className="text-2xl font-semibold text-black">
+            <CardTitle className="text-2xl font-semibold text-foreground">
               {t("signup.title")}
             </CardTitle>
             <CardDescription className="text-base">
               {t("signup.haveAccount")}{" "}
               <Link
                 href="/login"
-                className="text-[#0066cc] hover:underline font-medium"
+                className="text-brand-link hover:underline font-medium"
               >
                 {t("signup.loginNow")}
               </Link>
@@ -92,9 +94,9 @@ export default function SignupPage() {
               <div className="space-y-2">
                 <Label
                   htmlFor="fullname"
-                  className="text-sm font-medium text-black"
+                  className="text-sm font-medium text-foreground"
                 >
-                  {t("fullName")} <span className="text-red-500">*</span>
+                  {t("fullName")} <span className="text-danger-foreground">*</span>
                 </Label>
                 <Input
                   id="fullname"
@@ -110,8 +112,8 @@ export default function SignupPage() {
 
               {/* Email Field */}
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-sm font-medium text-black">
-                  {t("email")} <span className="text-red-500">*</span>
+                <Label htmlFor="email" className="text-sm font-medium text-foreground">
+                  {t("email")} <span className="text-danger-foreground">*</span>
                 </Label>
                 <Input
                   id="email"
@@ -127,9 +129,9 @@ export default function SignupPage() {
               <div className="space-y-2">
                 <Label
                   htmlFor="password"
-                  className="text-sm font-medium text-black"
+                  className="text-sm font-medium text-foreground"
                 >
-                  {t("password")} <span className="text-red-500">*</span>
+                  {t("password")} <span className="text-danger-foreground">*</span>
                 </Label>
                 <div className="relative">
                   <Input
@@ -165,9 +167,9 @@ export default function SignupPage() {
               <div className="space-y-2">
                 <Label
                   htmlFor="confirmPassword"
-                  className="text-sm font-medium text-black"
+                  className="text-sm font-medium text-foreground"
                 >
-                  {t("confirmPassword")} <span className="text-red-500">*</span>
+                  {t("confirmPassword")} <span className="text-danger-foreground">*</span>
                 </Label>
                 <div className="relative">
                   <Input
@@ -203,7 +205,7 @@ export default function SignupPage() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-12 rounded-full bg-[#0066cc] hover:bg-[#0052a3] hover:cursor-pointer text-white font-medium text-base mt-6"
+                className="w-full h-12 rounded-full bg-brand-action hover:bg-brand-hover hover:cursor-pointer text-white font-medium text-base mt-6"
               >
                 {t("signup.title")}
               </Button>

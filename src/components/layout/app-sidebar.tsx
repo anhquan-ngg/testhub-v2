@@ -47,14 +47,14 @@ function NavLinks({
               "group relative flex items-center gap-3 rounded-md border-l-2 border-transparent px-3 py-2.5 text-sm font-medium transition-colors",
               collapsed && "justify-center px-0",
               active
-                ? "border-accent-600 bg-accent-100 text-accent-800"
+                ? "border-accent-600 bg-accent-100 text-brand-800"
                 : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900",
             )}
           >
             <Icon className="h-[18px] w-[18px] shrink-0" />
             {!collapsed && <span className="truncate">{label}</span>}
             {collapsed && (
-              <span className="pointer-events-none absolute left-full z-50 ml-2 hidden whitespace-nowrap rounded-md bg-neutral-900 px-2 py-1 text-xs font-medium text-white group-hover:block">
+              <span className="pointer-events-none absolute left-full z-50 ml-2 hidden whitespace-nowrap rounded-md bg-fixed-dark px-2 py-1 text-xs font-medium text-white group-hover:block">
                 {label}
               </span>
             )}
@@ -105,7 +105,7 @@ export function AppSidebar({ role }: { role: AppRole }) {
     <>
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-neutral-200 bg-white transition-[width] duration-200 md:flex",
+          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-neutral-200 bg-card transition-[width] duration-200 md:flex",
           collapsed ? "w-[72px]" : "w-60",
         )}
       >
@@ -156,7 +156,7 @@ export function AppSidebar({ role }: { role: AppRole }) {
             role="dialog"
             aria-modal="true"
             aria-label={t(MENU_LABEL_KEY[role])}
-            className="absolute inset-y-0 left-0 flex h-full w-72 max-w-[80vw] flex-col bg-white shadow-xl"
+            className="absolute inset-y-0 left-0 flex h-full w-72 max-w-[80vw] flex-col bg-card shadow-xl"
           >
             <div className="flex h-16 items-center justify-between border-b border-neutral-200 px-4">
               <BrandLogo collapsed={false} subtitle={subtitle} />

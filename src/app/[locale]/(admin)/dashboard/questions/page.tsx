@@ -87,7 +87,7 @@ export default function QuestionsPage() {
         <p className="mt-1 text-sm text-neutral-500">{t("seeListOfQuestionsInThe")}</p>
       </div>
 
-      <Card className="border-gray-300 bg-white shadow-sm">
+      <Card className="border-gray-300 bg-card shadow-sm">
         <CardHeader>
           <CardTitle className="text-lg font-semibold text-neutral-900">
             {t("questionBank")}
@@ -99,7 +99,7 @@ export default function QuestionsPage() {
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
               <Input
                 placeholder={t("searchQuestions")}
-                className="pl-10 bg-white border-gray-300"
+                className="pl-10 bg-card border-gray-300"
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
@@ -109,7 +109,7 @@ export default function QuestionsPage() {
             </div>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-lg border border-gray-300 bg-white">
+          <div className="w-full overflow-x-auto rounded-lg border border-gray-300 bg-card">
             <Table className="w-full table-fixed">
               <TableHeader>
                 <TableRow className="border-gray-300 bg-gray-50">
@@ -183,7 +183,7 @@ export default function QuestionsPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 disabled={currentPage === 1}
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -197,7 +197,7 @@ export default function QuestionsPage() {
                 onClick={() =>
                   setCurrentPage((prev) => Math.min(prev + 1, totalPages))
                 }
-                className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+                className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
                 disabled={currentPage === totalPages}
               >
                 {t("next")}

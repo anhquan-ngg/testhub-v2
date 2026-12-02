@@ -31,7 +31,7 @@ function GoogleCallbackContent() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50">
       <div className="text-center space-y-4">
-        <Loader2 className="h-10 w-10 animate-spin text-[#0066cc] mx-auto" />
+        <Loader2 className="h-10 w-10 animate-spin text-brand-link mx-auto" />
         <p className="text-lg text-gray-600">{t("signingIn")}</p>
       </div>
     </div>
@@ -46,7 +46,7 @@ export default function GoogleCallbackPage() {
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-gray-50">
           <div className="text-center space-y-4">
-            <Loader2 className="h-10 w-10 animate-spin text-[#0066cc] mx-auto" />
+            <Loader2 className="h-10 w-10 animate-spin text-brand-link mx-auto" />
             <p className="text-lg text-gray-600">{t("loading")}</p>
           </div>
         </div>

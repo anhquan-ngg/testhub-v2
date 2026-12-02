@@ -137,8 +137,8 @@ export function ChapterTreeView({
     const dropIndicator =
       isDropCandidate && dropTarget?.id === chapter.id
         ? dropTarget.position === "before"
-          ? "border-t-2 border-t-[#0066cc]"
-          : "border-b-2 border-b-[#0066cc]"
+          ? "border-t-2 border-t-brand-link"
+          : "border-b-2 border-b-brand-link"
         : "";
     const children = (childrenByParent.get(chapter.id) ?? []).filter(
       (child) => !visibleIds || visibleIds.has(child.id),
@@ -176,7 +176,7 @@ export function ChapterTreeView({
               tabIndex={-1}
               aria-label={iconLabels.reorder}
               title={iconLabels.reorder}
-              className="flex h-6 w-4 shrink-0 cursor-grab items-center justify-center text-gray-400 hover:text-[#0066cc] active:cursor-grabbing"
+              className="flex h-6 w-4 shrink-0 cursor-grab items-center justify-center text-gray-400 hover:text-brand-link active:cursor-grabbing"
               onClick={(event) => event.stopPropagation()}
               onDragStart={(event) => {
                 event.dataTransfer.effectAllowed = "move";
@@ -192,7 +192,7 @@ export function ChapterTreeView({
             {hasChildren && (
               <button
                 type="button"
-                className="rounded-sm text-gray-500 hover:cursor-pointer hover:text-[#0066cc]"
+                className="rounded-sm text-gray-500 hover:cursor-pointer hover:text-brand-link"
                 aria-label={isOpen ? iconLabels.collapse : iconLabels.expand}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -207,7 +207,7 @@ export function ChapterTreeView({
               </button>
             )}
           </span>
-          <NodeIcon className="h-4 w-4 shrink-0 text-[#0066cc]" aria-hidden="true" />
+          <NodeIcon className="h-4 w-4 shrink-0 text-brand-link" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-sm font-medium" title={chapter.name}>
             {chapter.name}
           </span>
@@ -285,7 +285,7 @@ export function ChapterTreeView({
         <Button
           variant="ghost"
           size="sm"
-          className="cursor-pointer text-[#0066cc] hover:bg-primary/10 hover:text-[#0066cc]"
+          className="cursor-pointer text-brand-link hover:bg-primary/10 hover:text-brand-link"
           onClick={expandAll}
         >
           {t("expandAll")}

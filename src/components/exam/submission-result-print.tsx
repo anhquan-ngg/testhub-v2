@@ -123,7 +123,7 @@ export function SubmissionResultPrint({
         <Button
           asChild
           variant="outline"
-          className="cursor-pointer border-gray-300 bg-white"
+          className="cursor-pointer border-gray-300 bg-card"
         >
           <Link href={reportHref}>
             <ArrowLeft className="h-4 w-4" />
@@ -133,7 +133,7 @@ export function SubmissionResultPrint({
         <Button
           onClick={() => void handleDownload()}
           disabled={!submission || !hasScore || isPrinting || !isStaff || error !== null}
-          className="cursor-pointer bg-[#0066cc] hover:bg-[#0052a3]"
+          className="cursor-pointer bg-brand-action hover:bg-brand-hover"
         >
           {isPrinting ? (
             <Loader2 className="h-4 w-4 animate-spin" />

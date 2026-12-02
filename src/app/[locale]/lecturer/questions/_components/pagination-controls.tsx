@@ -22,7 +22,7 @@ export function PaginationControls({
         variant="outline"
         size="sm"
         onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-        className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+        className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
         disabled={currentPage === 1}
       >
         <ChevronLeft className="h-4 w-4" />
@@ -34,7 +34,7 @@ export function PaginationControls({
         variant="outline"
         size="sm"
         onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-        className="bg-[#0066cc] hover:bg-[#0052a3] border-none text-white hover:cursor-pointer"
+        className="bg-brand-action hover:bg-brand-hover border-none text-white hover:cursor-pointer"
         disabled={currentPage === totalPages}
       >
         {t("next")}

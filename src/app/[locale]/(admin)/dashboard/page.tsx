@@ -44,7 +44,7 @@ type StatCardProps = {
 /** Thẻ thống kê với icon có màu nền riêng theo từng loại số liệu. */
 function StatCard({ title, value, icon: Icon, iconClass }: StatCardProps) {
   return (
-    <Card className="border-gray-300 bg-white shadow-sm">
+    <Card className="border-gray-300 bg-card shadow-sm">
       <CardContent className="flex items-center gap-4 p-5">
         <div
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${iconClass}`}
@@ -250,7 +250,7 @@ export default function AdminDashboard() {
         />
       </div>
 
-      <Card className="border-gray-300 bg-white shadow-sm">
+      <Card className="border-gray-300 bg-card shadow-sm">
         <CardHeader>
           <CardTitle className="text-lg font-semibold text-neutral-900">
             {t("scoreAnalysis")}
@@ -263,38 +263,41 @@ export default function AdminDashboard() {
           <div className="h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={scoreData} barGap={4} barCategoryGap="24%">
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis
                   dataKey="range"
-                  tick={{ fill: "#6b7280", fontSize: 12 }}
-                  axisLine={{ stroke: "#d1d5db" }}
+                  tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                  axisLine={{ stroke: "var(--border)" }}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fill: "#6b7280", fontSize: 12 }}
+                  tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: "#f3f4f6" }}
+                  itemStyle={{ color: "var(--popover-foreground)" }}
+                  cursor={{ fill: "var(--muted)" }}
                   contentStyle={{
+                    backgroundColor: "var(--popover)",
+                    color: "var(--popover-foreground)",
                     borderRadius: 8,
-                    border: "1px solid #d1d5db",
+                    border: "1px solid var(--border)",
                     boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
                     fontSize: 13,
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: 13, color: "#4b5563", paddingTop: 8 }} />
+                <Legend formatter={(value) => <span className="text-foreground">{value}</span>} wrapperStyle={{ fontSize: 13, color: "var(--foreground)", paddingTop: 8 }} />
                 <Bar
                   dataKey="count"
-                  fill="#8b5cf6"
+                  fill="var(--chart-series-a)"
                   radius={[4, 4, 0, 0]}
                   name={t("numberOfOfficialExams")}
                 />
                 <Bar
                   dataKey="countPractice"
-                  fill="#0ea5e9"
+                  fill="var(--chart-series-b)"
                   radius={[4, 4, 0, 0]}
                   name={t("numberOfPracticeTests")}
                 />

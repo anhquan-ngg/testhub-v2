@@ -216,14 +216,14 @@ export default function LecturerProfile() {
         </p>
       </div>
 
-      <Card className="relative overflow-hidden border-blue-100 bg-white py-0 shadow-sm">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[#0066cc]" />
-        <CardContent className="relative isolate flex flex-col gap-6 overflow-hidden bg-gradient-to-br from-blue-50/80 via-white to-white p-5 sm:flex-row sm:items-center sm:p-7">
+      <Card className="relative overflow-hidden border-blue-100 bg-card py-0 shadow-sm">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-brand-action" />
+        <CardContent className="relative isolate flex flex-col gap-6 overflow-hidden bg-gradient-to-br from-blue-50/80 via-card to-card p-5 sm:flex-row sm:items-center sm:p-7">
           <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 -z-10 size-72 rounded-full border border-blue-100/80 bg-blue-50/40" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-24 -z-10 size-52 rounded-full border border-blue-100/60" />
           <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
             <div className="relative shrink-0">
-              <div className="flex size-20 items-center justify-center overflow-hidden rounded-full border-4 border-white bg-blue-100 shadow-sm sm:size-28">
+              <div className="flex size-20 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-blue-100 shadow-sm sm:size-28">
                 {profileImage ? (
                   <img
                     src={profileImage}
@@ -231,14 +231,14 @@ export default function LecturerProfile() {
                     className="size-full object-cover"
                   />
                 ) : (
-                  <UserRound className="size-11 text-[#0066cc]" aria-hidden="true" />
+                  <UserRound className="size-11 text-brand-link" aria-hidden="true" />
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
-                className="absolute bottom-0 right-0 flex size-9 items-center justify-center rounded-full border-2 border-white bg-[#0066cc] text-white shadow-sm transition-colors hover:bg-[#0052a3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066cc] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                className="absolute bottom-0 right-0 flex size-9 items-center justify-center rounded-full border-2 border-card bg-brand-action text-white shadow-sm transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 {...iconLabelProps(iconLabels.uploadPhoto)}
               >
                 {isUploading ? (
@@ -249,7 +249,7 @@ export default function LecturerProfile() {
               </button>
             </div>
             <div className="min-w-0 space-y-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-2.5 py-1 text-xs font-medium text-[#0066cc]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100/80 px-2.5 py-1 text-xs font-medium text-brand-link">
                 <GraduationCap className="size-3.5" aria-hidden="true" />
                 {t("lecturerRole")}
               </span>
@@ -276,7 +276,7 @@ export default function LecturerProfile() {
               variant="outline"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-              className="w-full border-blue-200 bg-white text-[#0066cc] hover:bg-blue-50 hover:text-[#0052a3]"
+              className="w-full border-blue-200 bg-card text-brand-link hover:bg-blue-50 hover:text-brand-link"
             >
               {isUploading ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -291,9 +291,9 @@ export default function LecturerProfile() {
       </Card>
 
       <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-2">
-        <Card className="gap-0 border-gray-200 bg-white py-0 shadow-sm">
+        <Card className="gap-0 border-gray-200 bg-card py-0 shadow-sm">
           <div className="flex items-start gap-3 border-b border-gray-100 p-5 sm:p-6">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0066cc]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-link">
               <UserRound className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -323,7 +323,7 @@ export default function LecturerProfile() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="username">
-                    {t("userName")} <span className="text-red-500" aria-hidden="true">*</span>
+                    {t("userName")} <span className="text-danger-foreground" aria-hidden="true">*</span>
                   </Label>
                   <Input
                     id="username"
@@ -332,7 +332,7 @@ export default function LecturerProfile() {
                     value={formData.username}
                     onChange={handleInputChange}
                     aria-describedby="name-help"
-                    className="h-10 border-gray-200 bg-white"
+                    className="h-10 border-gray-200 bg-card"
                     required
                   />
                   <p id="name-help" className="text-xs leading-5 text-gray-500">{t("nameHelp")}</p>
@@ -340,7 +340,7 @@ export default function LecturerProfile() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl border-t border-gray-100 bg-gray-50/70 p-5 sm:px-6 sm:py-4">
                 <p className="text-xs text-gray-500">{t("requiredFields")}</p>
-                <Button type="submit" className="w-full bg-[#0066cc] text-white hover:bg-[#0052a3] sm:w-auto">
+                <Button type="submit" className="w-full bg-brand-action text-white hover:bg-brand-hover sm:w-auto">
                   <Save className="size-4" aria-hidden="true" />
                   {t("updateInformation")}
                 </Button>
@@ -349,9 +349,9 @@ export default function LecturerProfile() {
           </CardContent>
         </Card>
 
-        <Card className="gap-0 border-gray-200 bg-white py-0 shadow-sm">
+        <Card className="gap-0 border-gray-200 bg-card py-0 shadow-sm">
           <div className="flex items-start gap-3 border-b border-gray-100 p-5 sm:p-6">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#0066cc]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-brand-link">
               <ShieldCheck className="size-5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -377,7 +377,7 @@ export default function LecturerProfile() {
                         autoComplete={autoComplete}
                         value={passwordData[name]}
                         onChange={handlePasswordChange}
-                        className="h-10 border-gray-200 bg-white pr-12"
+                        className="h-10 border-gray-200 bg-card pr-12"
                         required
                       />
                       <button
@@ -388,7 +388,7 @@ export default function LecturerProfile() {
                         }))}
                         aria-pressed={showPasswords[visibility]}
                         aria-controls={name}
-                        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-gray-400 transition-colors hover:text-[#0066cc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-gray-400 transition-colors hover:text-brand-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         {...iconLabelProps(showPasswords[visibility] ? iconLabels.hidePassword : iconLabels.showPassword)}
                       >
                         {showPasswords[visibility] ? (
@@ -406,7 +406,7 @@ export default function LecturerProfile() {
                   <KeyRound className="size-3.5 shrink-0" aria-hidden="true" />
                   {t("passwordHelp")}
                 </p>
-                <Button type="submit" className="w-full bg-[#0066cc] text-white hover:bg-[#0052a3] sm:w-auto">
+                <Button type="submit" className="w-full bg-brand-action text-white hover:bg-brand-hover sm:w-auto">
                   <LockKeyhole className="size-4" aria-hidden="true" />
                   {t("changePassword")}
                 </Button>
@@ -417,7 +417,7 @@ export default function LecturerProfile() {
       </div>
 
       <aside aria-labelledby="profile-security-note" className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/60 p-4 sm:p-5">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0066cc]">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-card text-brand-link">
           <ShieldCheck className="size-4" aria-hidden="true" />
         </span>
         <div className="min-w-0">

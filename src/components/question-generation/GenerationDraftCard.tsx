@@ -50,7 +50,7 @@ type Props = {
 
 const REVISE_ACTIONS: ReviseAction[] = ["EASIER", "HARDER", "NEW_DISTRACTORS", "STANDALONE"];
 
-const outlineAction = "h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-border bg-card text-accent-800 hover:bg-accent-100 hover:text-accent-900 dark:border-border dark:bg-card dark:hover:bg-accent-100";
+const outlineAction = "h-auto min-h-9 max-w-full cursor-pointer whitespace-normal border-border bg-card text-brand-800 hover:bg-accent-100 hover:text-brand-900 dark:border-border dark:bg-card dark:hover:bg-accent-100";
 
 /** One explicit edit/review unit. Editing never auto-approves the new revision. */
 export function GenerationDraftCard({
@@ -102,7 +102,7 @@ export function GenerationDraftCard({
             }
             onCheckedChange={(value) => onSelect(value === true)}
           />
-          <h3 className="rounded-md bg-accent-100 px-2 py-1 text-sm font-semibold text-accent-900">
+          <h3 className="rounded-md bg-accent-100 px-2 py-1 text-sm font-semibold text-brand-900">
             {t("questionNumber", { number: item.source_index })}
           </h3>
           <Badge variant="outline" className={itemStatusClass(item.status)}>
@@ -160,15 +160,15 @@ export function GenerationDraftCard({
         )}
         {item.provenance?.knowledge_title && (
           <aside aria-label={t("planContext.title")} className="rounded-lg border border-accent-200 border-l-4 border-l-accent-400 bg-accent-100/50 p-3 [overflow-wrap:anywhere]">
-            <p className="flex items-center gap-2 text-xs font-semibold text-accent-900">
-              <FileText className="size-4 shrink-0 text-accent-700" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-xs font-semibold text-brand-900">
+              <FileText className="size-4 shrink-0 text-brand-700" aria-hidden="true" />
               {t("planContext.title")}
             </p>
             <p className="mt-1 text-xs leading-5 text-neutral-700">{t("planContext.hint")}</p>
             <dl className="mt-2 grid gap-2 text-sm leading-5 @min-[36rem]/draft:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
               <div className="min-w-0">
                 <dt className="text-xs font-medium text-neutral-700">{t("planContext.topic")}</dt>
-                <dd className="font-semibold text-accent-900">{item.provenance.knowledge_title}</dd>
+                <dd className="font-semibold text-brand-900">{item.provenance.knowledge_title}</dd>
               </div>
               {item.provenance.objective && (
                 <div className="min-w-0">
@@ -188,10 +188,10 @@ export function GenerationDraftCard({
         )}
         {item.provenance && (
           <details className="group rounded-lg border border-accent-200 bg-accent-100/60 text-sm">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 font-medium text-accent-900 hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-              <FileText className="size-4 shrink-0 text-accent-700" aria-hidden="true" />
+            <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 font-medium text-brand-900 hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              <FileText className="size-4 shrink-0 text-brand-700" aria-hidden="true" />
               <span className="min-w-0 flex-1">{t("citationsTitle")}</span>
-              <ChevronDown className="size-4 shrink-0 text-accent-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
+              <ChevronDown className="size-4 shrink-0 text-brand-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
             <div className="space-y-2 border-t border-accent-200 p-3 [overflow-wrap:anywhere]">
               <p className="text-neutral-700">{t("citationsHint")}</p>
@@ -399,10 +399,10 @@ export function GenerationDraftCard({
             )}
             {canEdit && (
               <details className="group rounded-lg border border-border bg-neutral-50 text-sm">
-                <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 font-medium text-accent-900 hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 font-medium text-brand-900 hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                   {reviseWorking ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Wand2 className="size-4" aria-hidden="true" />}
                   <span className="min-w-0 flex-1">{reviseWorking ? t("revise.working") : t("revise.title")}</span>
-                  <ChevronDown className="size-4 shrink-0 text-accent-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
+                  <ChevronDown className="size-4 shrink-0 text-brand-700 motion-safe:transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>
                 <div className="space-y-2 border-t border-border p-3">
                   <p className="text-xs leading-5 text-neutral-700">{t("revise.hint")}</p>
