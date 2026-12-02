@@ -19,9 +19,9 @@ export function MathRenderer({ content, className = "" }: MathRendererProps) {
     let lastIndex = 0;
     let key = 0;
 
-    // A price followed by prose must not consume a later math opener.
+    // A price followed by prose or an open parenthetical must not consume a later math opener.
     const mathPattern =
-      /(?<![\\$])\$\$(.+?)\$\$|(?<![\\$])\$(?=\d)(?!\d+(?:[.,]\d+)*[.,]?[ \t]+(?:\p{L}[^$\r\n]*\$(?=[\p{L}\\({])|\$(?=[\p{L}\\({][^$\r\n]*\$(?![\d$]))))((?:\\\$|[^$\r\n])+?)\$(?![\d$])|(?<![\\$])\$(?![\d$])((?:\\\$|[^$\r\n])+?)\$(?![\d$])/gu;
+      /(?<![\\$])\$\$(.+?)\$\$|(?<![\\$])\$(?=\d)(?!\d+(?:[.,]\d+)*[.,]?[ \t]+(?:\p{L}[^$\r\n]*\$(?=[\p{L}\\({])|(?:\p{L}[^$\r\n]*|\([^)$\r\n]*)?\$(?=[\p{L}\\({-][^$\r\n]*\$(?![\d$]))))((?:\\\$|[^$\r\n])+?)\$(?![\d$])|(?<![\\$])\$(?![\d$])((?:\\\$|[^$\r\n])+?)\$(?![\d$])/gu;
     const allMatches = Array.from(content.matchAll(mathPattern), (match) => ({
       index: match.index,
       length: match[0].length,
