@@ -85,6 +85,7 @@ export function GenerationExportShare({ batchId, exportable, disabled }: Props) 
   async function revoke(id: string) {
     try {
       await api.revokeShare(batchId, id);
+      setLinks((current) => current.filter((link) => link.id !== id));
       setFresh((current) => current?.id === id ? null : current);
       toast.success(t("share.revoked"));
       await load();

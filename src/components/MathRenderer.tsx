@@ -19,10 +19,9 @@ export function MathRenderer({ content, className = "" }: MathRendererProps) {
     let lastIndex = 0;
     let key = 0;
 
-    // A numeric inline opener can also be a price. Don't pair it with
-    // the opener of a later formula or price (e.g. "$5 to $10").
+    // A price followed by prose must not consume a later math opener.
     const mathPattern =
-      /(?<![\\$])\$\$(.+?)\$\$|(?<![\\$])\$(?=\d)((?:\\\$|[^$\r\n])+?)(?<=\S)\$(?![\p{L}\d$\\({])|(?<![\\$])\$(?![\d$])((?:\\\$|[^$\r\n])+?)\$(?![\d$])/gu;
+      /(?<![\\$])\$\$(.+?)\$\$|(?<![\\$])\$(?=\d)(?!\d+(?:[.,]\d+)*[.,]?[ \t]+(?:\p{L}[^$\r\n]*\$(?=[\p{L}\\({])|\$(?=[\p{L}\\({][^$\r\n]*\$(?![\d$]))))((?:\\\$|[^$\r\n])+?)\$(?![\d$])|(?<![\\$])\$(?![\d$])((?:\\\$|[^$\r\n])+?)\$(?![\d$])/gu;
     const allMatches = Array.from(content.matchAll(mathPattern), (match) => ({
       index: match.index,
       length: match[0].length,
