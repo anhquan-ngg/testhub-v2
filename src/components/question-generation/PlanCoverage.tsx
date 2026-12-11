@@ -1,11 +1,11 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { ChevronDown, ClipboardCheck } from "lucide-react";
-import { useEnumLabels } from "@/i18n/useEnumLabels";
+import { useGenerationLabels } from "./useGenerationLabels";
 import type { FrozenPlan } from "@/types/knowledge-plan";
 import type { QuestionGenerationItem } from "@/types/question-generation";
 import { Badge } from "@/components/ui/badge";
-import { formatClass } from "./generation-style";
+import { formatClass, questionTypeClass } from "./generation-style";
 
 /** Compare frozen requested cells with validated drafts and explicit bank commits. */
 export function PlanCoverage({
@@ -16,7 +16,7 @@ export function PlanCoverage({
   items: QuestionGenerationItem[];
 }) {
   const t = useTranslations("shared.questionGeneration.plan");
-  const { questionFormat } = useEnumLabels();
+  const { questionFormat, questionType } = useGenerationLabels();
   const path = (id: string) => {
     const names: string[] = [],
       seen = new Set<string>();
@@ -45,6 +45,12 @@ export function PlanCoverage({
             >
               <p className="flex flex-wrap items-center gap-2 font-medium text-neutral-900">
                 {path(cell.node_id)}
+                <Badge
+                  variant="outline"
+                  className={questionTypeClass(cell.question_type)}
+                >
+                  {questionType(cell.question_type)}
+                </Badge>
                 <Badge
                   variant="outline"
                   className={formatClass(cell.question_format)}

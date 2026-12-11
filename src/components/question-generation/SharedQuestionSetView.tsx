@@ -13,7 +13,6 @@ import type { SharedQuestionSet } from "@/types/question-generation";
 /** Read-only view for a token link; no login, no sources, answers only when the link allows. */
 export function SharedQuestionSetView({ token }: { token: string }) {
   const t = useTranslations("shared.questionGeneration");
-  const locale = useLocale();
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<({ token: string } & (
     | { set: SharedQuestionSet | null }
@@ -55,6 +54,14 @@ export function SharedQuestionSetView({ token }: { token: string }) {
   if (!set)
     return <p role="alert" className="mx-auto max-w-xl p-8 text-center text-sm text-neutral-700">{t("shared.notFound")}</p>;
 
+  return <SharedQuestionSetContent set={set} />;
+}
+
+/** Render only the questions and answers exposed by the read-only share. */
+export function SharedQuestionSetContent({ set }: { set: SharedQuestionSet }) {
+  const t = useTranslations("shared.questionGeneration");
+  const locale = useLocale();
+
   return (
     <main className="mx-auto max-w-3xl space-y-5 px-4 py-8">
       <header className="space-y-1">
@@ -71,29 +78,44 @@ export function SharedQuestionSetView({ token }: { token: string }) {
             <span>{question.number}.</span>
             <MathRenderer content={question.text} className="min-w-0 flex-1 whitespace-pre-wrap [overflow-wrap:anywhere]" />
           </div>
-          {question.multiple && <p className="text-xs italic text-neutral-600">{t("shared.multiple")}</p>}
-          <ol className="grid gap-2" role="list">
-            {question.options.map((option, index) => (
-              <li
-                key={index}
-                className={cn(
-                  "flex min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-sm",
-                  option.isCorrect ? "border-emerald-200 bg-emerald-50" : "border-border bg-neutral-50",
-                )}
-              >
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-card text-xs font-semibold">
-                  {String.fromCharCode(65 + index)}
-                </span>
-                <MathRenderer content={option.text} className="min-w-0 flex-1 [overflow-wrap:anywhere]" />
-                {option.isCorrect && (
-                  <>
-                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
-                    <span className="sr-only">{t("correctAnswer")}</span>
-                  </>
-                )}
-              </li>
-            ))}
-          </ol>
+          {question.options.length === 0 ? (
+            <div className="space-y-2">
+              <p className="text-xs italic text-neutral-600">{t("shared.shortAnswerPrompt")}</p>
+              <div aria-hidden="true" className="h-7 border-b border-dashed border-border" />
+              {set.include_answers && question.correct_answer && (
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-sm text-emerald-950">
+                  <p className="font-semibold">{t("shared.answerKey")}</p>
+                  <MathRenderer content={question.correct_answer} className="overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere]" />
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              {question.multiple && <p className="text-xs italic text-neutral-600">{t("shared.multiple")}</p>}
+              <ol className="grid gap-2" role="list">
+                {question.options.map((option, index) => (
+                  <li
+                    key={index}
+                    className={cn(
+                      "flex min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-sm",
+                      set.include_answers && option.isCorrect ? "border-emerald-200 bg-emerald-50" : "border-border bg-neutral-50",
+                    )}
+                  >
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-card text-xs font-semibold">
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    <MathRenderer content={option.text} className="min-w-0 flex-1 [overflow-wrap:anywhere]" />
+                    {set.include_answers && option.isCorrect && (
+                      <>
+                        <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                        <span className="sr-only">{t("correctAnswer")}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
         </section>
       ))}
     </main>

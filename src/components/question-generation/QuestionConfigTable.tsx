@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Plus, Trash2 } from "lucide-react";
-import { useEnumLabels } from "@/i18n/useEnumLabels";
+import { useGenerationLabels } from "./useGenerationLabels";
 import { cn } from "@/lib/utils";
 import { ICON_TONE, useIconLabels } from "@/lib/icon-button";
 import { Button } from "@/components/ui/button";
@@ -49,7 +49,7 @@ type Props = {
 export function QuestionConfigTable({ rows, disabled, onChange }: Props) {
   const t = useTranslations("shared.questionGeneration.config");
   const iconLabels = useIconLabels();
-  const { questionType, questionFormat } = useEnumLabels();
+  const { questionType, questionFormat } = useGenerationLabels();
   const total = rows.reduce(
     (sum, row) => sum + (Number.isNaN(row.count) ? 0 : row.count),
     0,

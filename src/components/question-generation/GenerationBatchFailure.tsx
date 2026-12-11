@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEnumLabels } from "@/i18n/useEnumLabels";
+import { useGenerationLabels } from "./useGenerationLabels";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import type { QuestionGenerationBatch } from "@/types/question-generation";
@@ -25,7 +25,7 @@ export function GenerationBatchFailure({
   batch: QuestionGenerationBatch;
 }) {
   const t = useTranslations("shared.questionGeneration");
-  const { questionType, questionFormat } = useEnumLabels();
+  const { questionType, questionFormat } = useGenerationLabels();
   if (batch.status !== "FAILED") return null;
 
   if (batch.error_code === "AI_EMBEDDING_QUOTA_EXHAUSTED") {

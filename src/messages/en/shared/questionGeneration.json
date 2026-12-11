@@ -196,7 +196,7 @@
   "title": "AI question generation",
   "description": "Attach a learning document to generate questions from its content, then review and approve each draft before adding it to the bank.",
   "back": "Back to question bank",
-  "textOnly": "PDF/PPTX · RAG · Single/multiple choice · Vietnamese",
+  "textOnly": "PDF/PPTX · RAG · Choice and short fill-in · Vietnamese",
   "fileSource": "Source document",
   "sourceMode": {
     "upload": "Upload new document",
@@ -319,6 +319,12 @@
   "correctOption": "Mark {option} as correct",
   "optionLabel": "Option {option}",
   "correctAnswer": "Correct answer",
+  "shortAnswer": {
+    "type": "Short fill-in",
+    "label": "Expected short answer",
+    "hint": "Enter one exact answer on a single line, up to {max} characters. Do not include alternate answers.",
+    "invalidDraft": "Enter question text (up to 2,000 characters) and one nonempty, single-line short answer (up to {max} characters)."
+  },
   "bankId": "Question bank ID: {id}",
   "edit": "Edit",
   "approve": "Approve question",
@@ -452,6 +458,7 @@
     "expires": "Link expires {date}",
     "multiple": "Select all correct answers",
     "answerKey": "Answer key",
+    "shortAnswerPrompt": "Fill in one short answer",
     "notFound": "This link does not exist, has expired or was revoked.",
     "loadFailed": "Could not load the shared question set.",
     "retry": "Try again",

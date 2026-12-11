@@ -1,13 +1,9 @@
 import { z } from "zod";
-import type { GenerationQuestionType } from "@/types/question-generation";
-
 // Keep these limits and rules aligned with the backend question-generation contract.
 export const MAX_GENERATION_QUESTIONS = 20;
 export const MAX_GENERATION_CONFIGS = 20;
-export const GENERATION_QUESTION_TYPES = [
-  "SINGLE_CHOICE",
-  "MULTIPLE_CHOICE",
-] as const;
+const choiceTypes = ["SINGLE_CHOICE", "MULTIPLE_CHOICE"] as const;
+export const GENERATION_QUESTION_TYPES = [...choiceTypes, "ESSAY"] as const;
 export const GENERATION_QUESTION_FORMATS = [
   "KNOWLEDGE",
   "UNDERSTANDING",
@@ -16,8 +12,8 @@ export const GENERATION_QUESTION_FORMATS = [
 ] as const;
 
 /** SINGLE_CHOICE has one correct option; MULTIPLE_CHOICE has two or more, never all. */
-export function hasValidAnswers(
-  questionType: GenerationQuestionType,
+function hasValidChoiceAnswers(
+  questionType: (typeof choiceTypes)[number],
   options: { isCorrect: boolean }[],
 ) {
   const correct = options.filter((option) => option.isCorrect).length;
@@ -35,22 +31,41 @@ const text = (max: number, min = 1) =>
         Array.from(value).length >= min && Array.from(value).length <= max,
     );
 
-export const generationDraftSchema = z
-  .object({
-    question_text: text(2_000),
+export const MAX_SHORT_ANSWER_LENGTH = 200;
+
+const draftFields = {
+  question_text: text(2_000),
+  question_format: z.enum(GENERATION_QUESTION_FORMATS),
+};
+
+const choiceDraftSchema = z
+  .strictObject({
+    ...draftFields,
     options: z
       .array(z.object({ text: text(500), isCorrect: z.boolean() }).strict())
       .length(4),
-    question_type: z.enum(GENERATION_QUESTION_TYPES),
-    question_format: z.enum(GENERATION_QUESTION_FORMATS),
+    question_type: z.enum(choiceTypes),
     correct_answer: z.null(),
   })
-  .strict()
   .refine(
     ({ question_type, options }) =>
-      hasValidAnswers(question_type, options) &&
+      hasValidChoiceAnswers(question_type, options) &&
       new Set(options.map((option) => option.text.toLowerCase())).size === 4,
   );
+
+const shortAnswerDraftSchema = z.strictObject({
+  ...draftFields,
+  question_type: z.literal("ESSAY"),
+  options: z.tuple([]),
+  correct_answer: text(MAX_SHORT_ANSWER_LENGTH).refine(
+    (value) => !/[\n\r\v\f\u0085\u2028\u2029]/u.test(value),
+  ),
+});
+
+export const generationDraftSchema = z.discriminatedUnion("question_type", [
+  choiceDraftSchema,
+  shortAnswerDraftSchema,
+]);
 
 export const questionConfigsSchema = z
   .array(

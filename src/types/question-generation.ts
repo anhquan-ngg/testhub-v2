@@ -1,6 +1,7 @@
 import type { QuestionFormat } from "./backend-enums";
 
-export type GenerationQuestionType = "SINGLE_CHOICE" | "MULTIPLE_CHOICE";
+type GenerationChoiceType = "SINGLE_CHOICE" | "MULTIPLE_CHOICE";
+export type GenerationQuestionType = GenerationChoiceType | "ESSAY";
 
 /** One requested row; questions are generated in row order. */
 export type QuestionGenerationConfig = {
@@ -40,6 +41,8 @@ export type SharedQuestionSet = {
     text: string;
     multiple: boolean;
     options: { text: string; isCorrect?: boolean }[];
+    /** Short-answer questions have no options; the answer is omitted on links without answers. */
+    correct_answer?: string;
   }[];
 };
 
@@ -85,13 +88,21 @@ export type QuestionProvenance = {
 };
 
 /** Review payload uses arrays; NestJS serializes choices only for bank writes. */
-export type GeneratedChoiceQuestion = {
+export type GeneratedQuestion = {
   question_text: string;
-  options: { text: string; isCorrect: boolean }[];
-  question_type: GenerationQuestionType;
   question_format: QuestionFormat;
-  correct_answer: null;
-};
+} & (
+  | {
+      question_type: GenerationChoiceType;
+      options: { text: string; isCorrect: boolean }[];
+      correct_answer: null;
+    }
+  | {
+      question_type: "ESSAY";
+      options: [];
+      correct_answer: string;
+    }
+);
 
 // Current persisted states. Extra states must be added with backend transitions.
 export type QuestionGenerationBatchStatus =
@@ -147,7 +158,7 @@ export type QuestionGenerationItem = {
   source_index: number;
   revision: number;
   status: QuestionGenerationDraftStatus;
-  data: GeneratedChoiceQuestion;
+  data: GeneratedQuestion;
   provenance?: QuestionProvenance | null;
   errors: string[];
   warnings: string[];

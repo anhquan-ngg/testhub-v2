@@ -1,7 +1,7 @@
 import apiClient from "@/lib/api-client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import type {
-  GeneratedChoiceQuestion,
+  GeneratedQuestion,
   GenerationCommitResult,
   GenerationPage,
   QuestionGenerationBatch,
@@ -51,7 +51,7 @@ export const questionGenerationService = {
   async edit(
     id: string,
     item: QuestionGenerationItem,
-    data: GeneratedChoiceQuestion,
+    data: GeneratedQuestion,
   ) {
     return (
       await apiClient.patch<QuestionGenerationItem>(routes.ITEM(id, item.id), {
