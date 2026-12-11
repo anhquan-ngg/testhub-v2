@@ -23,7 +23,7 @@ import axios from "axios";
 import { toast } from "sonner";
 import { Link, useRouter } from "@/i18n/navigation";
 import { intlLocales } from "@/i18n/config";
-import { useEnumLabels } from "@/i18n/useEnumLabels";
+import { useGenerationLabels } from "./useGenerationLabels";
 import { cn } from "@/lib/utils";
 import apiClient from "@/lib/api-client";
 import { ENDPOINTS } from "@/constants/endpoints";
@@ -167,7 +167,7 @@ export function QuestionGenerationScreen() {
   const t = useTranslations("shared.questionGeneration");
   const documentText = useTranslations("shared.learningDocuments");
   const locale = useLocale();
-  const { questionFormat, questionType } = useEnumLabels();
+  const { questionFormat, questionType } = useGenerationLabels();
   const params = useSearchParams();
   const router = useRouter();
   const batchId = params.get("batch");

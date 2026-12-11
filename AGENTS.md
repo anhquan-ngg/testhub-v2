@@ -51,7 +51,11 @@ Hướng dẫn chung cho mọi AI agent (Claude Code, Codex, Cursor, Copilot…)
   The creation card is full width; history and review stay in the two-column grid.
 - Limits/rules live in generation-validation.ts and mirror the backend contract.
   GenerationDraftCard edits MULTIPLE_CHOICE with checkboxes (2-3 correct answers)
-  and shows the type label. Labels: shared/questionGeneration.json config.*.
+  and uses one trimmed, nonempty, single-line answer (max 200 Unicode code points)
+  with no options for ESSAY. The generation-specific short fill-in label does not
+  change the bank label or grading; AI rewrite remains choice-only. Public shares
+  distinguish short fill-in by empty options and show its answer only when present
+  and enabled. Keep shared/questionGeneration.json labels aligned in vi/en.
 
 ## Attached-file question generation (2026-10-22)
 

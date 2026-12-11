@@ -196,7 +196,7 @@
   "title": "Sinh câu hỏi bằng AI",
   "description": "Đính kèm tài liệu để sinh câu hỏi dựa trên nội dung tệp, sau đó kiểm tra và duyệt từng câu trước khi đưa vào ngân hàng.",
   "back": "Về ngân hàng câu hỏi",
-  "textOnly": "PDF/PPTX · RAG · Một/nhiều đáp án · Tiếng Việt",
+  "textOnly": "PDF/PPTX · RAG · Trắc nghiệm và điền đáp án ngắn · Tiếng Việt",
   "fileSource": "Tài liệu nguồn",
   "sourceMode": {
     "upload": "Tải tài liệu mới",
@@ -319,6 +319,12 @@
   "correctOption": "Chọn {option} làm đáp án đúng",
   "optionLabel": "Lựa chọn {option}",
   "correctAnswer": "Đáp án đúng",
+  "shortAnswer": {
+    "type": "Điền đáp án ngắn",
+    "label": "Đáp án ngắn chuẩn",
+    "hint": "Nhập đúng một đáp án trên một dòng, tối đa {max} ký tự. Không nhập đáp án thay thế.",
+    "invalidDraft": "Nhập nội dung câu hỏi (tối đa 2.000 ký tự) và một đáp án ngắn không để trống, chỉ trên một dòng (tối đa {max} ký tự)."
+  },
   "bankId": "Mã câu hỏi trong ngân hàng: {id}",
   "edit": "Chỉnh sửa",
   "approve": "Duyệt câu",
@@ -452,6 +458,7 @@
     "expires": "Liên kết hết hạn {date}",
     "multiple": "Chọn tất cả đáp án đúng",
     "answerKey": "Đáp án",
+    "shortAnswerPrompt": "Điền một đáp án ngắn",
     "notFound": "Liên kết không tồn tại, đã hết hạn hoặc đã bị thu hồi.",
     "loadFailed": "Không tải được bộ câu hỏi được chia sẻ.",
     "retry": "Thử lại",

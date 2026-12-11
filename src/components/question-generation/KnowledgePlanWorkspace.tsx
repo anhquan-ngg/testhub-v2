@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Link } from "@/i18n/navigation";
 import { ICON_TONE, iconLabelProps, useIconLabels } from "@/lib/icon-button";
-import { useEnumLabels } from "@/i18n/useEnumLabels";
+import { useGenerationLabels } from "./useGenerationLabels";
 import { knowledgePlanService as api } from "@/services/knowledgePlanService";
 import type {
   KnowledgePlan,
@@ -126,7 +126,7 @@ export function KnowledgePlanWorkspace({
 }) {
   const t = useTranslations("shared.questionGeneration.plan");
   const iconLabels = useIconLabels();
-  const { questionType, questionFormat } = useEnumLabels();
+  const { questionType, questionFormat } = useGenerationLabels();
   const planErrorMessage = (code: string) => {
     switch (code) {
       case "PLAN_OUTLINE_INVALID":

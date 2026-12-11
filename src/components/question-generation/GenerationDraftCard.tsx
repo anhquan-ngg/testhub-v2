@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check, ChevronDown, FileText, Loader2, Pencil, Wand2, X } from "lucide-react";
-import { useEnumLabels } from "@/i18n/useEnumLabels";
+import { useGenerationLabels } from "./useGenerationLabels";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -21,13 +21,14 @@ import {
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { MathRenderer } from "@/components/MathRenderer";
 import type {
-  GeneratedChoiceQuestion,
+  GeneratedQuestion,
   QuestionGenerationItem,
   ReviseAction,
 } from "@/types/question-generation";
 import type { QuestionFormat } from "@/types/backend-enums";
 import {
   GENERATION_QUESTION_FORMATS,
+  MAX_SHORT_ANSWER_LENGTH,
   generationDraftSchema,
 } from "./generation-validation";
 import {
@@ -42,7 +43,7 @@ type Props = {
   busy: boolean;
   editable: boolean;
   onSelect: (selected: boolean) => void;
-  onEdit: (data: GeneratedChoiceQuestion) => Promise<boolean>;
+  onEdit: (data: GeneratedQuestion) => Promise<boolean>;
   onReview: (decision: "APPROVE" | "REJECT") => Promise<boolean>;
   onRevise: (action: ReviseAction) => Promise<boolean>;
   onEditingChange: (id: string, editing: boolean) => void;
@@ -67,7 +68,7 @@ export function GenerationDraftCard({
   const t = useTranslations("shared.questionGeneration");
   const documentText = useTranslations("shared.learningDocuments");
   const qualityWarnings = (["AI_STEM_REFERS_TO_SOURCE", "AI_CORRECT_OPTION_STANDS_OUT", "AI_OPTIONS_NOT_DISTINCT"] as const).filter((warning) => item.warnings.includes(warning));
-  const { questionFormat, questionType } = useEnumLabels();
+  const { questionFormat, questionType } = useGenerationLabels();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(item.data);
   const [invalid, setInvalid] = useState(false);
@@ -120,28 +121,38 @@ export function GenerationDraftCard({
               content={item.data.question_text}
               className="overflow-x-auto font-semibold whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]"
             />
-            <ul className="grid min-w-0 gap-2 @min-[36rem]/draft:grid-cols-2" role="list">
-              {item.data.options.map((option, index) => (
-                <li key={index} className={cn(
-                  "flex min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-sm",
-                  option.isCorrect ? "border-emerald-200 bg-emerald-50 text-emerald-950" : "border-border bg-neutral-50 text-foreground",
-                )}>
-                  <span className={cn(
-                    "flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold",
-                    option.isCorrect ? "bg-emerald-100 text-emerald-900" : "bg-card text-neutral-700",
+            {item.data.question_type === "ESSAY" ? (
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-2.5 text-sm text-emerald-950">
+                <p className="font-semibold">{t("shortAnswer.label")}</p>
+                <MathRenderer
+                  content={item.data.correct_answer}
+                  className="min-w-0 overflow-x-auto whitespace-pre-wrap [overflow-wrap:anywhere]"
+                />
+              </div>
+            ) : (
+              <ul className="grid min-w-0 gap-2 @min-[36rem]/draft:grid-cols-2" role="list">
+                {item.data.options.map((option, index) => (
+                  <li key={index} className={cn(
+                    "flex min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-sm",
+                    option.isCorrect ? "border-emerald-200 bg-emerald-50 text-emerald-950" : "border-border bg-neutral-50 text-foreground",
                   )}>
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  <MathRenderer content={option.text} className="min-w-0 flex-1 overflow-x-auto [overflow-wrap:anywhere]" />
-                  {option.isCorrect && (
-                    <>
-                      <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
-                      <span className="sr-only">{t("correctAnswer")}</span>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
+                    <span className={cn(
+                      "flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold",
+                      option.isCorrect ? "bg-emerald-100 text-emerald-900" : "bg-card text-neutral-700",
+                    )}>
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    <MathRenderer content={option.text} className="min-w-0 flex-1 overflow-x-auto [overflow-wrap:anywhere]" />
+                    {option.isCorrect && (
+                      <>
+                        <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                        <span className="sr-only">{t("correctAnswer")}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="flex flex-wrap gap-2">
               <Badge
                 variant="outline"
@@ -227,64 +238,82 @@ export function GenerationDraftCard({
               }
               rows={3}
             />
-            <fieldset className="space-y-3" disabled={busy}>
-              <legend className="mb-2 text-sm font-medium">
-                {t(`optionsHint.${draft.question_type}`)}
-              </legend>
-              {draft.options.map((option, index) => (
-                <div key={index} className="flex min-w-0 items-center gap-2">
-                  <input
-                    type={multiple ? "checkbox" : "radio"}
-                    className="size-4 shrink-0 cursor-pointer accent-accent-700 disabled:cursor-not-allowed"
-                    name={`answer-${item.id}`}
-                    aria-label={t("correctOption", {
-                      option: String.fromCharCode(65 + index),
-                    })}
-                    checked={option.isCorrect}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        // Single choice keeps exactly one answer; multiple choice toggles.
-                        options: draft.options.map(
-                          (candidate, candidateIndex) => ({
-                            ...candidate,
-                            isCorrect: multiple
-                              ? candidateIndex === index
-                                ? event.target.checked
-                                : candidate.isCorrect
-                              : candidateIndex === index,
-                          }),
-                        ),
-                      })
-                    }
-                  />
-                  <Label
-                    className="sr-only"
-                    htmlFor={`${item.id}-option-${index}`}
-                  >
-                    {t("optionLabel", {
-                      option: String.fromCharCode(65 + index),
-                    })}
-                  </Label>
-                  <Input
-                    id={`${item.id}-option-${index}`}
-                    className="min-w-0 bg-card dark:bg-card"
-                    value={option.text}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        options: draft.options.map(
-                          (candidate, candidateIndex) =>
-                            candidateIndex === index
-                              ? { ...candidate, text: event.target.value }
-                              : candidate,
-                        ),
-                      })
-                    }
-                  />
-                </div>
-              ))}
-            </fieldset>
+            {draft.question_type === "ESSAY" ? (
+              <div className="space-y-2">
+                <Label htmlFor={`answer-${item.id}`}>{t("shortAnswer.label")}</Label>
+                <Textarea
+                  id={`answer-${item.id}`}
+                  aria-describedby={`answer-hint-${item.id}`}
+                  className="min-h-9 bg-card dark:bg-card"
+                  disabled={busy}
+                  rows={1}
+                  value={draft.correct_answer}
+                  onChange={(event) => setDraft({ ...draft, correct_answer: event.target.value })}
+                />
+                <p id={`answer-hint-${item.id}`} className="text-xs text-neutral-700">
+                  {t("shortAnswer.hint", { max: MAX_SHORT_ANSWER_LENGTH })}
+                </p>
+              </div>
+            ) : (
+              <fieldset className="space-y-3" disabled={busy}>
+                <legend className="mb-2 text-sm font-medium">
+                  {t(`optionsHint.${draft.question_type}`)}
+                </legend>
+                {draft.options.map((option, index) => (
+                  <div key={index} className="flex min-w-0 items-center gap-2">
+                    <input
+                      type={multiple ? "checkbox" : "radio"}
+                      className="size-4 shrink-0 cursor-pointer accent-accent-700 disabled:cursor-not-allowed"
+                      name={`answer-${item.id}`}
+                      aria-label={t("correctOption", {
+                        option: String.fromCharCode(65 + index),
+                      })}
+                      checked={option.isCorrect}
+                      onChange={(event) =>
+                        setDraft({
+                          ...draft,
+                          // Single choice keeps exactly one answer; multiple choice toggles.
+                          options: draft.options.map(
+                            (candidate, candidateIndex) => ({
+                              ...candidate,
+                              isCorrect: multiple
+                                ? candidateIndex === index
+                                  ? event.target.checked
+                                  : candidate.isCorrect
+                                : candidateIndex === index,
+                            }),
+                          ),
+                        })
+                      }
+                    />
+                    <Label
+                      className="sr-only"
+                      htmlFor={`${item.id}-option-${index}`}
+                    >
+                      {t("optionLabel", {
+                        option: String.fromCharCode(65 + index),
+                      })}
+                    </Label>
+                    <Input
+                      id={`${item.id}-option-${index}`}
+                      className="min-w-0 bg-card dark:bg-card"
+                      value={option.text}
+                      onChange={(event) =>
+                        setDraft({
+                          ...draft,
+                          options: draft.options.map(
+                            (candidate, candidateIndex) =>
+                              candidateIndex === index
+                                ? { ...candidate, text: event.target.value }
+                                : candidate,
+                          ),
+                        })
+                      }
+                    />
+                  </div>
+                ))}
+              </fieldset>
+            )}
             <Label htmlFor={`level-${item.id}`}>{t("level")}</Label>
             <Select
               disabled={busy}
@@ -315,7 +344,9 @@ export function GenerationDraftCard({
                 role="alert"
                 className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
               >
-                {t("invalidDraft")}
+                {draft.question_type === "ESSAY"
+                  ? t("shortAnswer.invalidDraft", { max: MAX_SHORT_ANSWER_LENGTH })
+                  : t("invalidDraft")}
               </p>
             )}
             <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
@@ -397,7 +428,7 @@ export function GenerationDraftCard({
                 </Button>
               </div>
             )}
-            {canEdit && (
+            {canEdit && item.data.question_type !== "ESSAY" && (
               <details className="group rounded-lg border border-border bg-neutral-50 text-sm">
                 <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 font-medium text-brand-900 hover:bg-accent-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&::-webkit-details-marker]:hidden">
                   {reviseWorking ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Wand2 className="size-4" aria-hidden="true" />}

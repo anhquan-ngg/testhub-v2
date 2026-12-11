@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { GENERATION_QUESTION_FORMATS as levels } from "./generation-validation";
+import {
+  GENERATION_QUESTION_FORMATS as levels,
+  GENERATION_QUESTION_TYPES,
+} from "./generation-validation";
 const units = z
   .array(
     z.object({
@@ -28,7 +31,7 @@ export const planMatrixSchema = z
           id: z.uuid(),
           node_id: z.uuid(),
           objective: z.string().trim().min(1).max(400),
-          question_type: z.enum(["SINGLE_CHOICE", "MULTIPLE_CHOICE"]),
+          question_type: z.enum(GENERATION_QUESTION_TYPES),
           source_units: units,
           counts: z.object({
             KNOWLEDGE: z.number().int().min(0).max(20),
