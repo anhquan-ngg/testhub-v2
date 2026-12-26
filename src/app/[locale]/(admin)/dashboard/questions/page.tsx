@@ -40,7 +40,7 @@ type PageResult<T> = {
 export default function QuestionsPage() {
   const t = useTranslations("admin.questions");
   const enumLabel = useEnumLabels();
-  const [questions, setQuestions] = useState([] as any);
+  const [questions, setQuestions] = useState<IQuestion[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [totalCount, setTotalCount] = useState(0);
 
@@ -51,7 +51,7 @@ export default function QuestionsPage() {
   const fetchQuestions = useCallback(
     async (page = currentPage, limit = itemsPerPage, search = searchTerm) => {
       try {
-        const response = await apiClient.get<PageResult<any>>(
+        const response = await apiClient.get<PageResult<IQuestion>>(
           ENDPOINTS.QUESTIONS.BASE,
           {
             params: {
@@ -133,7 +133,7 @@ export default function QuestionsPage() {
                     <TableCell>
                       {typeof question.topic === "string"
                         ? question.topic
-                        : (question.topic as any)?.name ?? "N/A"}
+                        : (question.topic as { name?: string } | null)?.name ?? "N/A"}
                     </TableCell>
                     <TableCell>
                       <Badge

@@ -95,7 +95,7 @@ Versions are resolutions in the committed [npm lockfile](package-lock.json), not
 | Lint | ESLint 9.36.0; **eslint-config-next 15.5.4** |
 | Package management | npm; `package-lock.json` lockfile version 3 |
 
-**Known tooling mismatch:** Next.js is 16.1.1 while `eslint-config-next` is 15.5.4. This README documents the existing state; it does not upgrade dependencies or claim lint is clean. Prisma 6.18.0 packages remain in this frontend manifest, but application code does not import Prisma Client or access the database. The separate backend uses NestJS 11 / Prisma 7 and npm.
+**Known tooling mismatch:** Next.js is 16.1.1 while `eslint-config-next` is 15.5.4. The lint configuration version is unchanged. Prisma 6.18.0 packages remain in this frontend manifest, but application code does not import Prisma Client or access the database. The separate backend uses NestJS 11 / Prisma 7 and npm.
 
 ## Architecture and Project Structure
 
@@ -210,7 +210,7 @@ Only `dev`, `build`, `start` and `lint` are package scripts. Commands below are 
 | `npm run dev` | Turbopack development server on default port 3000; sets an 8192 MiB Node heap ceiling |
 | `npm run build` | Turbopack production build; configure public API URL and server JWT secret first |
 | `npm run start` | Serve an existing production build; default port 3000 |
-| `npm run lint` | Standalone ESLint, without auto-fix; existing lint debt may fail it |
+| `npm run lint` | Standalone ESLint, without auto-fix; add `-- --max-warnings=0` to fail on warnings |
 | `npx tsc --noEmit --incremental false` | Direct type check, not an npm script; disables incremental-cache writes |
 | `git diff --check` | Check patch whitespace; suitable for README-only verification |
 

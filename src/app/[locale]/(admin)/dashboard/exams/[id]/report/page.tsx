@@ -25,7 +25,6 @@ import {
   Loader2,
   ChevronLeft,
   Printer,
-  FileText,
   CheckCircle2,
   XCircle,
   CircleDashed,
@@ -36,6 +35,7 @@ import {
 import { calculateTotalQuesions } from "@/lib/exam-utils";
 import { toast } from "sonner";
 import { ENDPOINTS } from "@/constants/endpoints";
+import type { ReportSubmission } from "@/types/submission-report";
 import { ratingClass } from "@/lib/exam-style";
 import { ICON_TONE, iconLabelProps, useIconLabels } from "@/lib/icon-button";
 
@@ -53,8 +53,8 @@ export default function AdminExamReportPage() {
   const router = useRouter();
   const examId = params.id as string;
   const [isPrinting, setIsPrinting] = React.useState(false);
-  const [exam, setExam] = React.useState<any>(null);
-  const [submissions, setSubmissions] = React.useState<any[]>([]);
+  const [exam, setExam] = React.useState<{ title: string } | null>(null);
+  const [submissions, setSubmissions] = React.useState<ReportSubmission[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
@@ -64,10 +64,10 @@ export default function AdminExamReportPage() {
         const fetchAllSubmissions = async () => {
           const limit = 100;
           let page = 1;
-          const allSubmissions: any[] = [];
+          const allSubmissions: ReportSubmission[] = [];
 
           while (true) {
-            const response = await apiClient.get<PageResult<any>>(
+            const response = await apiClient.get<PageResult<ReportSubmission>>(
               ENDPOINTS.SUBMISSIONS.BASE,
               {
                 params: {
@@ -137,12 +137,12 @@ export default function AdminExamReportPage() {
     }
   };
 
-  const calculateStats = (submission: any) => {
+  const calculateStats = (submission: ReportSubmission) => {
     let correct = 0;
     let incorrect = 0;
     let skipped = 0;
 
-    submission.questions?.forEach((sq: any) => {
+    submission.questions?.forEach((sq) => {
       if (sq.is_correct) {
         correct++;
       } else {
@@ -155,7 +155,7 @@ export default function AdminExamReportPage() {
     return { correct, incorrect, skipped };
   };
 
-  const calculateTimeTaken = (start: Date | null, end: Date | null) => {
+  const calculateTimeTaken = (start: string | null, end: string | null) => {
     if (!start || !end) return "N/A";
     const diff = new Date(end).getTime() - new Date(start).getTime();
     const minutes = Math.floor(diff / 60000);
@@ -250,7 +250,7 @@ export default function AdminExamReportPage() {
             </TableHeader>
             <TableBody>
               {submissions && submissions.length > 0 ? (
-                submissions.map((sub: any) => {
+                submissions.map((sub) => {
                   const stats = calculateStats(sub);
                   return (
                     <TableRow

@@ -12,14 +12,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
   Table,
   TableBody,
   TableCell,
@@ -31,7 +23,6 @@ import { Badge } from "@/components/ui/badge";
 import { ICON_TONE, iconLabelProps, useIconLabels } from "@/lib/icon-button";
 import {
   Search,
-  Users,
   ChevronLeft,
   ChevronRight,
   BarChart3,
@@ -50,12 +41,24 @@ type PageResult<T> = {
   limit: number;
 };
 
+type AdminExam = {
+  id: string;
+  title: string;
+  lecturer?: { full_name: string } | null;
+  topic?: string | { name: string } | null;
+  exam_start_time: string;
+  exam_end_time: string;
+  duration: number;
+  practice: boolean;
+  status: string;
+};
+
 export default function ExamsPage() {
   const t = useTranslations("admin.exams");
   const iconLabels = useIconLabels();
   const locale = useLocale();
   const router = useRouter();
-  const [exams, setExams] = useState([] as any);
+  const [exams, setExams] = useState<AdminExam[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
   const requestId = useRef(0);
@@ -78,7 +81,7 @@ export default function ExamsPage() {
       const id = ++requestId.current;
       setIsLoading(true);
       try {
-        const response = await apiClient.get<PageResult<any>>(
+        const response = await apiClient.get<PageResult<AdminExam>>(
           ENDPOINTS.EXAMS.BASE,
           {
             params: {
@@ -166,7 +169,7 @@ export default function ExamsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {paginatedExams.map((exam: any) => (
+              {paginatedExams.map((exam) => (
                 <TableRow key={exam.id} className="border-gray-300">
                   <TableCell className="font-medium">{exam.title}</TableCell>
                   <TableCell>{exam.lecturer?.full_name ?? "—"}</TableCell>

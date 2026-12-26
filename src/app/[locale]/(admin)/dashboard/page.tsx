@@ -147,7 +147,7 @@ export default function AdminDashboard() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [fetchAllCompletedSubmissions]);
 
   useEffect(() => {
     void fetchDashboardData(true);

@@ -73,11 +73,19 @@ type PageResult<T> = {
   limit: number;
 };
 
+type AdminUser = {
+  id: string;
+  full_name: string;
+  email: string;
+  phone?: string | null;
+  role: UserRole;
+};
+
 export default function UsersPage() {
   const t = useTranslations("admin.users");
   const iconLabels = useIconLabels();
   const enumLabel = useEnumLabels();
-  const [users, setUsers] = useState([] as any);
+  const [users, setUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
   const requestId = useRef(0);
@@ -118,7 +126,7 @@ export default function UsersPage() {
       const id = ++requestId.current;
       setIsLoading(true);
       try {
-        const response = await apiClient.get<PageResult<any>>(
+        const response = await apiClient.get<PageResult<AdminUser>>(
           ENDPOINTS.USERS.BASE,
           {
             params: {
@@ -405,7 +413,7 @@ export default function UsersPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {paginatedUsers.map((user: any) => (
+              {paginatedUsers.map((user) => (
                 <TableRow key={user.id} className="border-gray-300">
                   <TableCell className="font-medium">
                     {user.full_name}
