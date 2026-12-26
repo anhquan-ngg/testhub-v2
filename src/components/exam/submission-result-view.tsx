@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useFormatter, useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -118,10 +120,14 @@ function QuestionFiles({ files }: { files?: ResultSubmissionQuestionFile[] }) {
             .filter((file) => file.type === "IMAGE")
             .map((file) => (
               <div key={file.id} className="relative max-w-full">
-                <img
+                <Image
                   src={file.url}
                   alt={file.name || "Question file"}
-                  className="max-h-80 w-auto object-contain rounded-lg shadow-sm border border-gray-200"
+                  width={640}
+                  height={320}
+                  unoptimized
+                  loading="eager"
+                  className="h-auto w-auto max-h-80 max-w-full object-contain rounded-lg shadow-sm border border-gray-200"
                 />
               </div>
             ))}

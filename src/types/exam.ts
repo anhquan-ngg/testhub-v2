@@ -36,7 +36,7 @@ export interface ExamData {
   practice: boolean;
   mode: "MANUAL" | string; // Add other modes if known
   sample_size: number | null;
-  distribution: any | null; // Update type if distribution structure is known
+  distribution: string | null; // JSON string
   status: "ACTIVE" | string; // Add other statuses if known
   questions: ExamQuestion[];
   submissionId: string;

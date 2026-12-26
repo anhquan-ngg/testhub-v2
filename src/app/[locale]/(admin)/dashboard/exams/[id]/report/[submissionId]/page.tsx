@@ -7,14 +7,13 @@ import apiClient from "@/lib/api-client";
 import React, { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useRouter } from "@/i18n/navigation";
-import { use } from "react";
+import Image from "next/image";
 import { useS3 } from "@/hooks/useS3";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
-  Award,
   Clock,
   CheckCircle,
   XCircle,
@@ -32,13 +31,15 @@ import {
 } from "@/lib/exam-utils";
 import { toast } from "sonner";
 import { ENDPOINTS } from "@/constants/endpoints";
+import type { QuestionOption } from "@/types/question";
+import type { ReportSubmission } from "@/types/submission-report";
 import { ratingClass } from "@/lib/exam-style";
 import { questionTypeClass } from "@/lib/regrading";
 
 // Helper function to calculate time taken
 function calculateTimeTaken(
-  startTime: Date | null,
-  endTime: Date | null,
+  startTime: string | null,
+  endTime: string | null,
 ): { hours: number; minutes: number } | null {
   if (!startTime || !endTime) return null;
   const start = new Date(startTime);
@@ -55,7 +56,6 @@ export default function AdminResultDetailPage() {
   const enumLabels = useEnumLabels();
   const params = useParams();
   const id = params.submissionId as string;
-  const examId = params.id as string;
   const router = useRouter();
 
   const [isPrinting, setIsPrinting] = useState(false);
@@ -63,7 +63,7 @@ export default function AdminResultDetailPage() {
   const [resolvedImages, setResolvedImages] = useState<Record<string, string>>(
     {},
   );
-  const [submission, setSubmission] = useState<any>(null);
+  const [submission, setSubmission] = useState<ReportSubmission | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
 
@@ -93,7 +93,7 @@ export default function AdminResultDetailPage() {
 
       const newResolvedImages: Record<string, string> = {};
       await Promise.all(
-        submission.questions.map(async (sq: any) => {
+        submission.questions.map(async (sq) => {
           const imageUrl = sq.question.image_url;
           if (imageUrl) {
             if (imageUrl.startsWith("http")) {
@@ -161,7 +161,6 @@ export default function AdminResultDetailPage() {
     );
   }
 
-  const isPractice = submission.exam.practice;
   const duration = calculateTimeTaken(
     submission.start_time,
     submission.end_time,
@@ -267,9 +266,9 @@ export default function AdminResultDetailPage() {
                 <p className="text-xs text-gray-500 uppercase font-bold tracking-tight">
                   {t("status")}</p>
                 <p className="font-semibold text-gray-900">
-                  {(submission as any).status === "COMPLETED"
+                  {submission.status === "COMPLETED"
                     ? t("complete")
-                    : (submission as any).status || "N/A"}
+                    : submission.status || "N/A"}
                 </p>
               </div>
             </div>
@@ -296,9 +295,11 @@ export default function AdminResultDetailPage() {
             {t("detailedAnswer")}</h2>
         </div>
 
-        {submission.questions?.map((sq: any, index: number) => {
-          const questionOptions = parseOptions(sq.question.options);
-          const studentOptions = parseOptions(sq.options);
+        {submission.questions?.map((sq, index) => {
+          const questionOptions = parseOptions(
+            sq.question.options,
+          ) as QuestionOption[];
+          const studentOptions = parseOptions(sq.options) as QuestionOption[];
 
           return (
             <Card
@@ -341,7 +342,7 @@ export default function AdminResultDetailPage() {
                   <div className="bg-card px-3 py-1 rounded-full border border-gray-300 shadow-sm">
                     <span className="text-sm font-bold text-gray-700">
                       {(
-                        calculateScorePerQuestion(submission) * sq.score
+                        calculateScorePerQuestion(submission) * Number(sq.score)
                       ).toFixed(2)}{" "}
                       {t("point")}</span>
                   </div>
@@ -352,13 +353,17 @@ export default function AdminResultDetailPage() {
                 {sq.question.image_url && (
                   <div className="mb-6 flex justify-center w-full">
                     <div className="bg-card rounded-2xl border border-gray-100 p-3 shadow-sm max-w-fit flex justify-center">
-                      <img
+                      <Image
                         src={
                           resolvedImages[sq.question.id] ||
                           sq.question.image_url
                         }
                         alt={t("questionIllustration")}
-                        className="max-w-full max-h-[350px] object-contain rounded-xl"
+                        width={640}
+                        height={350}
+                        unoptimized
+                        loading="eager"
+                        className="h-auto w-auto max-w-full max-h-[350px] object-contain rounded-xl"
                       />
                     </div>
                   </div>
@@ -386,9 +391,9 @@ export default function AdminResultDetailPage() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-2">
-                    {questionOptions.map((option: any, optIndex: number) => {
+                    {questionOptions.map((option, optIndex) => {
                       const isStudentChoice = studentOptions.some(
-                        (so: any) =>
+                        (so) =>
                           so.text === option.text && so.isCorrect === true,
                       );
                       const isCorrect = option.isCorrect === true;

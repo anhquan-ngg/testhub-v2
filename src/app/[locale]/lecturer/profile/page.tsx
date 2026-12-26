@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useState, useRef, useEffect } from "react";
@@ -225,9 +227,13 @@ export default function LecturerProfile() {
             <div className="relative shrink-0">
               <div className="flex size-20 items-center justify-center overflow-hidden rounded-full border-4 border-card bg-blue-100 shadow-sm sm:size-28">
                 {profileImage ? (
-                  <img
+                  <Image
                     src={profileImage}
                     alt={t("avatarAlt")}
+                    width={112}
+                    height={112}
+                    unoptimized
+                    loading="eager"
                     className="size-full object-cover"
                   />
                 ) : (

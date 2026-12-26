@@ -141,7 +141,7 @@ export function MathInput({
           } else {
             parts.push(<InlineMath key={key++} math={match.math} />);
           }
-        } catch (e) {
+        } catch {
           parts.push(
             <span key={key++} className="text-danger-foreground" title={t("renderError")}>
               {processedValue.substring(

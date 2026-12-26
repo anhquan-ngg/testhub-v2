@@ -119,7 +119,6 @@ export default function SocketProvider({
       newSocket.disconnect();
       socketRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.isLoggedIn, user.id, user.role]);
 
   const markAsRead = useCallback((notificationId: string) => {

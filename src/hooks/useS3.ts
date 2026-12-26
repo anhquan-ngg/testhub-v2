@@ -5,7 +5,7 @@ import { toast } from "sonner";
 
 export const useS3 = (bucket: string) => {
   const t = useTranslations("shared.fileUpload");
-  const [list, setList] = useState<any[]>([]);
+  const [list, setList] = useState<unknown[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Upload file lên S3
@@ -36,7 +36,7 @@ export const useS3 = (bucket: string) => {
 
       await fetchList(); // reload danh sách
       return true;
-    } catch (error) {
+    } catch {
       toast.error(t("uploadFileFailed"));
       return false;
     } finally {
@@ -73,7 +73,7 @@ export const useS3 = (bucket: string) => {
 
       await fetchList(); // reload danh sách
       return true;
-    } catch (error) {
+    } catch {
       toast.error(t("uploadFileFailed"));
       return false;
     } finally {

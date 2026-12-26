@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useTranslations } from "next-intl";
 import type React from "react";
 
@@ -308,9 +310,13 @@ export default function StudentProfile() {
                   <div className="relative">
                     <div className="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center border-4 border-gray-300 overflow-hidden">
                       {avatarUrl ? (
-                        <img
+                        <Image
                           src={avatarUrl}
                           alt={t("avatarAlt")}
+                          width={96}
+                          height={96}
+                          unoptimized
+                          loading="eager"
                           className="w-full h-full object-cover"
                         />
                       ) : (
